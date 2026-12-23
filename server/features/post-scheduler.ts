@@ -2,6 +2,7 @@ import cron from "node-cron";
 import { storage } from "../storage";
 import { log } from "../vite";
 import { getAnalyticsWS } from "../websocket";
+import { getTokenHealth } from "../utils/token-health";
 
 async function processDuePostsForDemo(): Promise<void> {
   try {
@@ -11,6 +12,27 @@ async function processDuePostsForDemo(): Promise<void> {
     log(`[scheduler] Found ${duePosts.length} queued post(s) due for demo processing`);
 
     for (const post of duePosts) {
+      const accounts = await storage.getSocialAccountsByPlatform(post.userId, post.platform);
+      if (accounts.length > 0) {
+        const usableAccounts = [];
+        for (const account of accounts) {
+          if (getTokenHealth(account) === "expired") {
+            log(
+              `[scheduler] Skipping account ${account.id} (${account.accountName}, platform: ${account.platform}) for post ${post.id} — token expired, account needs reconnecting`
+            );
+          } else {
+            usableAccounts.push(account);
+          }
+        }
+
+        if (usableAccounts.length === 0) {
+          log(
+            `[scheduler] Skipping post ${post.id} (platform: ${post.platform}, user: ${post.userId}) — all connected ${post.platform} accounts have expired tokens and need reconnecting`
+          );
+          continue;
+        }
+      }
+
       let published = false;
       try {
         // Retain the existing storage status for schema compatibility only.

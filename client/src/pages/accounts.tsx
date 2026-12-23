@@ -30,7 +30,12 @@ function getPlatform(value: string) {
   };
 }
 
-type SafeAccount = SocialAccount & { hasCredentials?: boolean };
+type TokenHealth = "ok" | "expiring_soon" | "expired" | "unknown";
+type SafeAccount = SocialAccount & {
+  hasCredentials?: boolean;
+  tokenHealth?: TokenHealth;
+  reconnectRequired?: boolean;
+};
 
 function MetaConnectButton() {
   const { toast } = useToast();
@@ -76,7 +81,21 @@ function MetaConnectButton() {
   );
 }
 
-function StatusBadge({ status }: { status: string | null }) {
+function StatusBadge({ status, tokenHealth }: { status: string | null; tokenHealth?: TokenHealth }) {
+  if (status === "needs_reconnect" || tokenHealth === "expired") {
+    return (
+      <span className="flex items-center gap-1.5 text-xs font-medium text-red-400">
+        <AlertCircle className="w-3.5 h-3.5" /> Reconnect needed
+      </span>
+    );
+  }
+  if (tokenHealth === "expiring_soon") {
+    return (
+      <span className="flex items-center gap-1.5 text-xs font-medium text-amber-400">
+        <AlertCircle className="w-3.5 h-3.5" /> Expiring soon
+      </span>
+    );
+  }
   if (status === "active") {
     return (
       <span className="flex items-center gap-1.5 text-xs font-medium text-emerald-400">
@@ -314,7 +333,7 @@ function AccountCard({ account }: { account: SafeAccount }) {
               <p className="text-neutral-400 text-xs mt-0.5 truncate">@{account.accountHandle.replace(/^@/, "")}</p>
             )}
             <div className="flex items-center gap-3 mt-1.5">
-              <StatusBadge status={account.status} />
+              <StatusBadge status={account.status} tokenHealth={account.tokenHealth} />
               <span className="text-neutral-400/50 text-xs">{plat.label}</span>
               {account.lastVerified && (
                 <span className="text-neutral-400/40 text-xs hidden sm:block">

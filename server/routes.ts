@@ -10,6 +10,7 @@ import { insertBotSchema, insertBotTemplateSchema, insertAnalyticsSchema, insert
 import { authenticateToken, optionalAuth, type AuthRequest } from "./middleware/auth";
 import { registerAuthRoutes } from "./auth";
 import { encrypt, decrypt, validateEncryption } from "./utils/encryption";
+import { formatSafeSocialAccount, getTokenHealth } from "./utils/token-health";
 import aiStudioRoutes from "./routes/ai-studio";
 import { buildAuthUrl, verifyStateToken, exchangeCodeForToken, getLongLivedToken, getUserInfo, saveMetaAccount } from "./oauth/meta";
 import { generatePost, generateCaption, generateHashtags } from "./services/openai";
@@ -388,12 +389,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const userId = req.userId!;
       const accounts = await storage.getSocialAccountsByUserId(userId);
 
-      // Don't return encrypted credentials
-      const safeAccounts = accounts.map(account => ({
-        ...account,
-        encryptedCredentials: undefined, // Never expose credentials
-        hasCredentials: !!account.encryptedCredentials
-      }));
+      // Don't return encrypted credentials; include computed token health
+      const safeAccounts = accounts.map(account => formatSafeSocialAccount(account));
 
       res.json(safeAccounts);
     } catch (error: any) {
@@ -409,11 +406,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const accounts = await storage.getSocialAccountsByPlatform(userId, platform);
 
-      const safeAccounts = accounts.map(account => ({
-        ...account,
-        encryptedCredentials: undefined,
-        hasCredentials: !!account.encryptedCredentials
-      }));
+      const safeAccounts = accounts.map(account => formatSafeSocialAccount(account));
 
       res.json(safeAccounts);
     } catch (error: any) {
@@ -460,11 +453,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const account = await storage.createSocialAccount(accountData);
 
-      res.json({
-        ...account,
-        encryptedCredentials: undefined,
-        hasCredentials: true
-      });
+      res.json(formatSafeSocialAccount(account));
     } catch (error: any) {
       res.status(400).json({ message: error.message });
     }
@@ -503,11 +492,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const account = await storage.updateSocialAccount(accountId, updates);
 
-      res.json({
-        ...account,
-        encryptedCredentials: undefined,
-        hasCredentials: !!account.encryptedCredentials
-      });
+      res.json(formatSafeSocialAccount(account));
     } catch (error: any) {
       res.status(400).json({ message: error.message });
     }
@@ -685,12 +670,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
           if (bot.socialAccountId) {
             const account = await storage.getSocialAccount(bot.socialAccountId);
             if (account) {
+              const tokenHealth = getTokenHealth(account);
+              const reconnectRequired = tokenHealth === "expired";
               socialAccount = {
                 id: account.id,
                 accountName: account.accountName,
                 accountHandle: account.accountHandle,
                 platform: account.platform,
-                status: account.status
+                status: reconnectRequired ? "needs_reconnect" : account.status,
+                tokenHealth,
+                reconnectRequired,
               };
             }
           }
@@ -782,12 +771,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (bot.socialAccountId) {
         const account = await storage.getSocialAccount(bot.socialAccountId);
         if (account) {
+          const tokenHealth = getTokenHealth(account);
+          const reconnectRequired = tokenHealth === "expired";
           socialAccount = {
             id: account.id,
             accountName: account.accountName,
             accountHandle: account.accountHandle,
             platform: account.platform,
-            status: account.status
+            status: reconnectRequired ? "needs_reconnect" : account.status,
+            tokenHealth,
+            reconnectRequired,
           };
         }
       }
