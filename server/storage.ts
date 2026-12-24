@@ -62,8 +62,8 @@ export interface IStorage {
   // Scheduled Post methods
   getScheduledPostsByUserId(userId: number): Promise<ScheduledPost[]>;
   getDueScheduledPosts(): Promise<ScheduledPost[]>;
-  markScheduledPostPublished(id: number): Promise<void>;
-  markScheduledPostFailed(id: number): Promise<void>;
+  markScheduledPostPublished(id: number, platformPostId?: string): Promise<void>;
+  markScheduledPostFailed(id: number, error?: string): Promise<void>;
   retryScheduledPost(id: number, userId: number, scheduledAt?: string): Promise<ScheduledPost | undefined>;
   createScheduledPost(post: InsertScheduledPost): Promise<ScheduledPost>;
   updateScheduledPost(id: number, userId: number, updates: Partial<Pick<ScheduledPost, "platform" | "content" | "scheduledAt">>): Promise<ScheduledPost | undefined>;
@@ -380,14 +380,14 @@ export class DatabaseStorage implements IStorage {
     return all.filter(p => new Date(p.scheduledAt) <= new Date(now));
   }
 
-  async markScheduledPostPublished(id: number): Promise<void> {
+  async markScheduledPostPublished(id: number, platformPostId?: string): Promise<void> {
     await db
       .update(scheduledPosts)
-      .set({ status: "published" })
+      .set({ status: "published", ...(platformPostId ? { platformPostId } : {}) })
       .where(eq(scheduledPosts.id, id));
   }
 
-  async markScheduledPostFailed(id: number): Promise<void> {
+  async markScheduledPostFailed(id: number, _error?: string): Promise<void> {
     await db
       .update(scheduledPosts)
       .set({ status: "failed" })
@@ -1008,14 +1008,14 @@ export class MemStorage implements IStorage {
     );
   }
 
-  async markScheduledPostPublished(id: number): Promise<void> {
+  async markScheduledPostPublished(id: number, platformPostId?: string): Promise<void> {
     const post = this.scheduledPosts.get(id);
     if (post) {
-      this.scheduledPosts.set(id, { ...post, status: "published" });
+    this.scheduledPosts.set(id, { ...post, status: "published", ...(platformPostId ? { platformPostId } : {}) });
     }
   }
 
-  async markScheduledPostFailed(id: number): Promise<void> {
+  async markScheduledPostFailed(id: number, _error?: string): Promise<void> {
     const post = this.scheduledPosts.get(id);
     if (post) {
       this.scheduledPosts.set(id, { ...post, status: "failed" });
