@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, boolean, timestamp, decimal, jsonb } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, boolean, timestamp, decimal, jsonb, uniqueIndex } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -174,6 +174,30 @@ export const insertDraftSchema = createInsertSchema(drafts).omit({
 export type InsertDraft = z.infer<typeof insertDraftSchema>;
 export type Draft = typeof drafts.$inferSelect;
 
+// AI generation usage — one row per user per day, backing the free plan's
+// daily AI generation limit (the subscribe page sells Starter as "Up to 3
+// AI generations/day" and Pro/Agency as "Unlimited AI generations").
+// usageDate is the Europe/London calendar day as YYYY-MM-DD text, so the
+// limit resets at London midnight. Premium users are unlimited and are
+// never counted, so rows only ever exist for free-plan users.
+export const aiGenerationUsage = pgTable("ai_generation_usage", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull().references(() => users.id),
+  usageDate: text("usage_date").notNull(),
+  generationCount: integer("generation_count").notNull().default(0),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => [
+  uniqueIndex("ai_generation_usage_user_date_unique").on(table.userId, table.usageDate),
+]);
+
+export const insertAiGenerationUsageSchema = createInsertSchema(aiGenerationUsage).omit({
+  id: true,
+  updatedAt: true,
+});
+
+export type InsertAiGenerationUsage = z.infer<typeof insertAiGenerationUsageSchema>;
+export type AiGenerationUsage = typeof aiGenerationUsage.$inferSelect;
+
 // All pgTable objects — used by the startup health check to verify every
 // table exists in the database without maintaining a separate manual list.
 export const allTables = [
@@ -185,6 +209,7 @@ export const allTables = [
   analytics,
   scheduledPosts,
   drafts,
+  aiGenerationUsage,
 ] as const;
 
 // Types

@@ -1,4 +1,4 @@
-import { users, bots, botTemplates, analytics, clients, socialAccounts, scheduledPosts, drafts, type User, type InsertUser, type Bot, type InsertBot, type BotTemplate, type InsertBotTemplate, type Analytics, type InsertAnalytics, type Client, type InsertClient, type SocialAccount, type InsertSocialAccount, type ScheduledPost, type InsertScheduledPost, type Draft, type InsertDraft } from "@shared/schema";
+import { users, bots, botTemplates, analytics, clients, socialAccounts, scheduledPosts, drafts, aiGenerationUsage, type User, type InsertUser, type Bot, type InsertBot, type BotTemplate, type InsertBotTemplate, type Analytics, type InsertAnalytics, type Client, type InsertClient, type SocialAccount, type InsertSocialAccount, type ScheduledPost, type InsertScheduledPost, type Draft, type InsertDraft } from "@shared/schema";
 import { eq, and, sql, desc } from "drizzle-orm";
 import { db } from "./db";
 
@@ -78,6 +78,11 @@ export interface IStorage {
   createDraft(draft: InsertDraft): Promise<Draft>;
   updateDraft(id: number, userId: number, updates: Partial<Pick<Draft, "topic" | "content" | "platform" | "tone">>): Promise<Draft | undefined>;
   deleteDraft(id: number, userId: number): Promise<boolean>;
+
+  // AI generation usage methods (free-plan daily limit; usageDate is a
+  // Europe/London YYYY-MM-DD day string — see server/ai-generation-limit.ts)
+  getAiGenerationCount(userId: number, usageDate: string): Promise<number>;
+  incrementAiGenerationCount(userId: number, usageDate: string): Promise<number>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -480,6 +485,31 @@ export class DatabaseStorage implements IStorage {
     if (!draft) return false;
     await db.delete(drafts).where(eq(drafts.id, id));
     return true;
+  }
+
+  // AI generation usage methods — DB-backed. The counter row is the
+  // durable record: one row per user per day in ai_generation_usage.
+  async getAiGenerationCount(userId: number, usageDate: string): Promise<number> {
+    const [row] = await db
+      .select()
+      .from(aiGenerationUsage)
+      .where(and(eq(aiGenerationUsage.userId, userId), eq(aiGenerationUsage.usageDate, usageDate)));
+    return row?.generationCount ?? 0;
+  }
+
+  async incrementAiGenerationCount(userId: number, usageDate: string): Promise<number> {
+    const [row] = await db
+      .insert(aiGenerationUsage)
+      .values({ userId, usageDate, generationCount: 1 })
+      .onConflictDoUpdate({
+        target: [aiGenerationUsage.userId, aiGenerationUsage.usageDate],
+        set: {
+          generationCount: sql`${aiGenerationUsage.generationCount} + 1`,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return row.generationCount;
   }
 }
 
@@ -1091,6 +1121,7 @@ export class MemStorage implements IStorage {
 
   // Draft methods (in-memory)
   private draftsMap: Map<number, Draft> = new Map();
+  private aiGenerationUsageMap: Map<string, number> = new Map();
   private currentDraftId: number = 1;
 
   async getDraftsByUserId(userId: number): Promise<Draft[]> {
@@ -1117,6 +1148,20 @@ export class MemStorage implements IStorage {
     if (!draft || draft.userId !== userId) return false;
     this.draftsMap.delete(id);
     return true;
+  }
+
+  // AI generation usage methods (in-memory fallback, used only when the
+  // app runs without a database; with a database configured the counts
+  // live in the ai_generation_usage table via DatabaseStorage)
+  async getAiGenerationCount(userId: number, usageDate: string): Promise<number> {
+    return this.aiGenerationUsageMap.get(`${userId}:${usageDate}`) ?? 0;
+  }
+
+  async incrementAiGenerationCount(userId: number, usageDate: string): Promise<number> {
+    const key = `${userId}:${usageDate}`;
+    const next = (this.aiGenerationUsageMap.get(key) ?? 0) + 1;
+    this.aiGenerationUsageMap.set(key, next);
+    return next;
   }
 }
 
