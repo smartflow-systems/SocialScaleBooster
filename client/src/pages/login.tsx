@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { useAuth } from "@/lib/auth-context";
+import { routeAfterAuth } from "@/lib/onboarding";
 import { Bot, Eye, EyeOff, ArrowRight, CheckCircle2 } from "lucide-react";
 import { GlassCard, GoldButton, GoldHeading, SfsContainer } from "@/components/sfs";
 
@@ -45,8 +46,9 @@ export default function Login() {
         setError(googleError);
       } else if (token && userJson) {
         try {
-          login(token, JSON.parse(userJson));
-          setLocation("/dashboard");
+          const googleUser = JSON.parse(userJson);
+          login(token, googleUser);
+          setLocation(routeAfterAuth(googleUser));
           return;
         } catch {
           setError("Google sign-in failed. Please try again.");
@@ -82,8 +84,11 @@ export default function Login() {
         setError(data.message || data.error || "Something went wrong. Please try again.");
       } else {
         login(data.token, data.user);
-        // Always go to dashboard; onboarding is optional and can be accessed from settings
-        setLocation("/dashboard");
+        // First sign-ins with an incomplete profile (no business name
+        // saved yet) are offered onboarding once; everyone else — and
+        // anyone who skipped it — goes straight to the dashboard.
+        // See client/src/lib/onboarding.ts.
+        setLocation(routeAfterAuth(data.user));
       }
     } catch {
       setError("Unable to connect. Please check your internet connection.");
