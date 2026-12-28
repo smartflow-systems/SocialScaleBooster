@@ -268,123 +268,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Server-side rendered landing page for SEO crawlability
+  // Retired: this route used to serve a stale hard-coded marketing page
+  // whose claims the product does not meet. Nothing links to it; old
+  // links and search indexes now land on the real homepage instead.
   app.get("/landing-ssr", (req, res) => {
-    const html = `
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SmartFlow AI - 10x E-Com Sales with AI Bots | Premium Automation Platform</title>
-  <meta name="description" content="SmartFlow AI: 10x E-Com Sales with AI Bots. Premium no-code platform for e-commerce automation. Boost revenue, engagement, and conversions across all social platforms." />
-  <meta name="keywords" content="SmartFlow AI, e-commerce automation, AI sales bots, social media automation, no-code platform" />
-  <meta property="og:title" content="SmartFlow AI - 10x E-Com Sales with AI Bots" />
-  <meta property="og:description" content="Premium AI-powered e-commerce automation platform. 10x your sales with intelligent social media bots." />
-  <meta property="og:type" content="website" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Inter', sans-serif;
-      background: #000000;
-      color: #FFFFFF;
-      line-height: 1.6;
-    }
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 2rem;
-      background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
-    }
-    .hero h1 {
-      font-size: 4rem;
-      font-weight: 800;
-      margin-bottom: 1.5rem;
-      color: #FFD700;
-      text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
-    }
-    .hero p {
-      font-size: 1.5rem;
-      margin-bottom: 2rem;
-      color: #808080;
-      max-width: 600px;
-    }
-    .cta {
-      background: #FFD700;
-      color: #000000;
-      padding: 1rem 2rem;
-      font-size: 1.2rem;
-      font-weight: 700;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
-      transition: all 0.3s ease;
-    }
-    .cta:hover {
-      box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
-      transform: translateY(-2px);
-    }
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
-      margin: 4rem 0;
-      max-width: 1200px;
-    }
-    .feature {
-      background: #1a1a1a;
-      padding: 2rem;
-      border-radius: 12px;
-      border: 1px solid #3E2723;
-      transition: border-color 0.3s ease;
-    }
-    .feature:hover {
-      border-color: #FFD700;
-    }
-    .feature h3 {
-      color: #FFD700;
-      font-size: 1.5rem;
-      margin-bottom: 1rem;
-    }
-    @media (max-width: 768px) {
-      .hero h1 { font-size: 2.5rem; }
-      .hero p { font-size: 1.2rem; }
-    }
-  </style>
-</head>
-<body>
-  <div class="hero">
-    <div>
-      <h1>SmartFlow AI: 10x E-Com Sales with AI Bots</h1>
-      <p>Premium no-code platform for e-commerce automation. Boost revenue, engagement, and conversions across all social platforms with intelligent AI-powered bots.</p>
-      <button class="cta" onclick="window.location.href='/dashboard'">Start Free Trial</button>
-
-      <div class="features">
-        <div class="feature">
-          <h3>AI-Powered Automation</h3>
-          <p>Advanced AI algorithms optimize your social media presence for maximum e-commerce conversions and revenue growth.</p>
-        </div>
-        <div class="feature">
-          <h3>Analytics & ROI Tracking</h3>
-          <p>Real-time analytics dashboard with revenue tracking, engagement metrics, and ROI calculations for data-driven decisions.</p>
-        </div>
-        <div class="feature">
-          <h3>E-Commerce Templates</h3>
-          <p>Pre-built automation templates specifically designed for e-commerce success across TikTok, Instagram, Facebook, and more.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</body>
-</html>`;
-    res.send(html);
+    res.redirect(301, "/");
   });
 
   // ============================================
@@ -586,7 +474,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (credential) {
         const encryptionCheck = validateEncryption();
         if (!encryptionCheck.valid) {
-          return res.status(500).json({ message: "Encryption not configured" });
+          console.error("[Social Accounts] Encryption not configured:", encryptionCheck.error);
+          return res.status(500).json({ message: "Something went wrong while saving that account. Please try again later." });
         }
         updates.encryptedCredentials = encrypt(credential);
         updates.credentialType = apiKey ? "api_key" : "access_token";
