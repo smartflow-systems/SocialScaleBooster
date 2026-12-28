@@ -2,6 +2,7 @@ import { Express } from 'express';
 import bcrypt from 'bcryptjs';
 import { storage } from '../storage';
 import { generateToken } from '../middleware/auth';
+import { registerGoogleAuthRoutes } from './google';
 import { z } from 'zod';
 
 const registerSchema = z.object({
@@ -158,4 +159,7 @@ export function registerAuthRoutes(app: Express) {
   app.post('/api/auth/logout', (req, res) => {
     res.json({ success: true, message: 'Logout successful' });
   });
+
+  // Google OAuth sign-in (inert unless GOOGLE_CLIENT_ID/SECRET are set)
+  registerGoogleAuthRoutes(app);
 }

@@ -1,8 +1,19 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { useAuth } from "@/lib/auth-context";
 import { Bot, Eye, EyeOff, ArrowRight, CheckCircle2 } from "lucide-react";
 import { GlassCard, GoldButton, GoldHeading, SfsContainer } from "@/components/sfs";
+
+function GoogleIcon() {
+  return (
+    <svg className="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z" />
+      <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z" />
+      <path fill="#FBBC05" d="M5.27 14.29A7.2 7.2 0 0 1 4.89 12c0-.8.14-1.57.38-2.29V6.62H1.29a12 12 0 0 0 0 10.76l3.98-3.09z" />
+      <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42A11.98 11.98 0 0 0 12 0 12 12 0 0 0 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z" />
+    </svg>
+  );
+}
 
 export default function Login() {
   const [, setLocation] = useLocation();
@@ -12,7 +23,42 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [form, setForm] = useState({ username: "", email: "", password: "" });
+  const [googleEnabled, setGoogleEnabled] = useState(false);
   // For sign-in we send email; for register we send username + email + password
+
+  useEffect(() => {
+    // Google sign-in handoff: the server redirects back to
+    // /login#token=...&user=... (URL fragment, so it never reaches a
+    // server log) or /login#google_error=... when it fails.
+    const hash = window.location.hash.startsWith("#")
+      ? window.location.hash.slice(1)
+      : "";
+    if (hash) {
+      const params = new URLSearchParams(hash);
+      const googleError = params.get("google_error");
+      const token = params.get("token");
+      const userJson = params.get("user");
+      if (googleError || token || userJson) {
+        window.history.replaceState(null, "", window.location.pathname);
+      }
+      if (googleError) {
+        setError(googleError);
+      } else if (token && userJson) {
+        try {
+          login(token, JSON.parse(userJson));
+          setLocation("/dashboard");
+          return;
+        } catch {
+          setError("Google sign-in failed. Please try again.");
+        }
+      }
+    }
+    // Show the Google button only when the server has it configured
+    fetch("/api/auth/google/config")
+      .then((res) => res.json())
+      .then((data) => setGoogleEnabled(Boolean(data.enabled)))
+      .catch(() => setGoogleEnabled(false));
+  }, [login, setLocation]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -80,6 +126,23 @@ export default function Login() {
               </button>
             ))}
           </div>
+
+          {googleEnabled && (
+            <div className="mb-6">
+              <a
+                href="/api/auth/google"
+                className="w-full py-3 rounded-xl bg-white text-neutral-800 text-sm font-semibold flex items-center justify-center gap-3 hover:bg-neutral-100 transition-colors"
+              >
+                <GoogleIcon />
+                Continue with Google
+              </a>
+              <div className="flex items-center gap-3 mt-5">
+                <div className="flex-1 h-px bg-white/10" />
+                <span className="text-[11px] text-neutral-500 uppercase tracking-widest">or</span>
+                <div className="flex-1 h-px bg-white/10" />
+              </div>
+            </div>
+          )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {!isLogin && (
