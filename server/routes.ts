@@ -500,6 +500,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Platform and account name are required" });
       }
 
+      // Only Facebook Pages can be connected for now. Other platforms are
+      // fenced off in the UI; reject them here too so a direct API call
+      // cannot create an account the UI forbids.
+      if (platform !== "facebook") {
+        return res.status(400).json({ message: "Only Facebook Pages can be connected. Other platforms are not yet available." });
+      }
+
       // Get the credential to encrypt
       const credential = apiKey || accessToken;
       if (!credential) {

@@ -119,7 +119,7 @@ function StatusBadge({ status, tokenHealth }: { status: string | null; tokenHeal
 
 function AddAccountModal({ onClose }: { onClose: () => void }) {
   const { toast } = useToast();
-  const [platform, setPlatform] = useState("instagram");
+  const [platform, setPlatform] = useState("facebook");
   const [accountName, setAccountName] = useState("");
   const [accountHandle, setAccountHandle] = useState("");
   const [credentialType, setCredentialType] = useState("api_key");
@@ -169,20 +169,29 @@ function AddAccountModal({ onClose }: { onClose: () => void }) {
           <div>
             <label className="text-xs text-neutral-400 uppercase tracking-wider mb-2 block">Platform</label>
             <div className="grid grid-cols-3 gap-2">
-              {PLATFORMS.map(({ value, label, Icon, color }) => (
-                <button
-                  key={value}
-                  onClick={() => setPlatform(value)}
-                  className={`flex flex-col items-center gap-1.5 p-3 rounded-lg border transition-all text-xs font-medium ${
-                    platform === value
-                      ? "border-[var(--sf-gold)]/60 bg-[var(--sf-gold)]/10 text-white"
-                      : "border-white/10 text-neutral-400 hover:border-white/20 hover:text-white"
-                  }`}
-                >
-                  <Icon size={18} style={{ color: platform === value ? color : undefined }} />
-                  {label}
-                </button>
-              ))}
+              {PLATFORMS.map(({ value, label, Icon, color }) => {
+                const available = value === "facebook";
+                return (
+                  <button
+                    key={value}
+                    onClick={() => setPlatform(value)}
+                    disabled={!available}
+                    className={`flex flex-col items-center gap-1.5 p-3 rounded-lg border transition-all text-xs font-medium ${
+                      !available
+                        ? "border-white/5 text-neutral-600 cursor-not-allowed opacity-60"
+                        : platform === value
+                          ? "border-[var(--sf-gold)]/60 bg-[var(--sf-gold)]/10 text-white"
+                          : "border-white/10 text-neutral-400 hover:border-white/20 hover:text-white"
+                    }`}
+                  >
+                    <Icon size={18} style={{ color: available && platform === value ? color : undefined }} />
+                    {label}
+                    {!available && (
+                      <span className="text-[10px] font-normal text-neutral-500">(not yet available)</span>
+                    )}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -491,7 +500,7 @@ export default function Accounts() {
             </div>
             <GoldHeading level={2} className="text-xl font-semibold mb-2">No accounts connected yet</GoldHeading>
             <p className="text-neutral-400 max-w-sm mx-auto mb-6 text-sm">
-              Use "Connect with Meta" above to link Facebook Pages instantly, or add other platforms manually.
+              Use "Connect with Meta" above to link Facebook Pages instantly. Other platforms are not yet available.
             </p>
             <GoldButton
               onClick={() => setShowAdd(true)}
@@ -512,18 +521,25 @@ export default function Accounts() {
         {/* Platform tiles */}
         {accounts.length > 0 && (
           <div className="mt-10">
-            <h2 className="text-white font-semibold mb-4">Add More Platforms</h2>
+            <h2 className="text-white font-semibold mb-4">Platforms</h2>
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
               {PLATFORMS.map(({ value, label, Icon, color }) => {
                 const connected = byPlatform[value]?.length ?? 0;
+                const available = value === "facebook";
                 return (
                   <button
                     key={value}
                     onClick={() => setShowAdd(true)}
-                    className="flex flex-col items-center gap-2 p-4 border border-white/10 rounded-xl hover:border-[var(--sf-gold)]/30 hover:bg-[var(--sf-gold)]/5 transition-all group"
+                    disabled={!available}
+                    className={available
+                      ? "flex flex-col items-center gap-2 p-4 border border-white/10 rounded-xl hover:border-[var(--sf-gold)]/30 hover:bg-[var(--sf-gold)]/5 transition-all group"
+                      : "flex flex-col items-center gap-2 p-4 border border-white/5 rounded-xl opacity-60 cursor-not-allowed"}
                   >
-                    <Icon size={24} style={{ color }} className="opacity-80 group-hover:opacity-100 transition-opacity" />
-                    <span className="text-xs text-neutral-400 group-hover:text-white transition-colors">{label}</span>
+                    <Icon size={24} style={{ color }} className={available ? "opacity-80 group-hover:opacity-100 transition-opacity" : "opacity-50"} />
+                    <span className={`text-xs ${available ? "text-neutral-400 group-hover:text-white transition-colors" : "text-neutral-500"}`}>{label}</span>
+                    {!available && (
+                      <span className="text-[10px] text-neutral-500">(not yet available)</span>
+                    )}
                     {connected > 0 && (
                       <span className="text-[10px] text-emerald-400 font-medium">{connected} linked</span>
                     )}
