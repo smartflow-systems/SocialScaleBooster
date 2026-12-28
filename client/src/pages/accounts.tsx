@@ -471,7 +471,7 @@ export default function Accounts() {
           <p className="text-xs text-neutral-500 uppercase tracking-wider mb-3 font-medium">One-click connect</p>
           <MetaConnectButton />
           <p className="text-[11px] text-neutral-600 mt-2 px-1">
-            Securely authorise SmartFlow to manage your Facebook Pages and Instagram Business accounts via Meta's official OAuth.
+            Securely authorise SmartFlow to manage your Facebook Pages via Meta's official OAuth.
           </p>
         </div>
 
@@ -491,7 +491,7 @@ export default function Accounts() {
             </div>
             <GoldHeading level={2} className="text-xl font-semibold mb-2">No accounts connected yet</GoldHeading>
             <p className="text-neutral-400 max-w-sm mx-auto mb-6 text-sm">
-              Use "Connect with Meta" above to link Facebook Pages and Instagram Business accounts instantly, or add other platforms manually.
+              Use "Connect with Meta" above to link Facebook Pages instantly, or add other platforms manually.
             </p>
             <GoldButton
               onClick={() => setShowAdd(true)}
