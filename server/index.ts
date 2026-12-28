@@ -3,6 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import { registerRoutes } from "./routes";
+import { webhookRoutes } from "./routes/webhooks";
 import { setupVite, serveStatic, log } from "./vite";
 import { runMigrations } from "./migrate";
 import { seedBotTemplates } from "./seed";
@@ -22,6 +23,11 @@ app.use(rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
 }));
+// Stripe webhooks are mounted before the JSON body parser on purpose:
+// signature verification needs the raw request body, which the webhook
+// router reads via express.raw. Mounted after the parser, the body would
+// already be parsed and verification would always fail.
+app.use("/api/webhooks", webhookRoutes);
 app.use(express.json({ limit: "16kb" }));
 app.use(express.urlencoded({ extended: false, limit: "16kb" }));
 
