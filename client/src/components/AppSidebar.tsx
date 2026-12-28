@@ -128,7 +128,6 @@ export default function AppSidebar() {
         { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
         { label: "AI Studio", href: "/ai-studio", icon: Sparkles },
         { label: "Content Calendar", href: "/calendar", icon: Calendar },
-        { label: "Analytics", href: "/analytics", icon: Activity },
       ],
     },
     {
@@ -138,7 +137,6 @@ export default function AppSidebar() {
         { label: "Drafts", href: "/drafts", icon: BookmarkPlus, badge: draftsCount > 0 ? draftsCount : undefined },
         { label: "Caption Generator", href: "/captions", icon: MessageSquare },
         { label: "Hashtag Research", href: "/hashtags", icon: Hash },
-        { label: "Templates", href: "/templates", icon: BookOpen },
       ],
     },
     {
@@ -151,21 +149,25 @@ export default function AppSidebar() {
       ],
     },
     {
-      title: "Grow",
-      items: [
-        { label: "Competitor Tracker", href: "/competitors", icon: Target },
-        { label: "Trending Topics", href: "/trends", icon: TrendingUp },
-        { label: "Audience Builder", href: "/audience", icon: Users },
-        { label: "Performance Score", href: "/performance", icon: BarChart3 },
-      ],
-    },
-    {
       title: "Account",
       items: [
         { label: "Clients", href: "/clients", icon: Users },
         { label: "Marketplace", href: "/marketplace", icon: Share2 },
         { label: "Subscription", href: "/subscribe", icon: CreditCard },
         { label: "Settings", href: "/settings", icon: Settings },
+      ],
+    },
+    // "Coming Soon" stub pages, grouped apart from the working features so
+    // they don't pose as finished product. Routes and pages stay as they are.
+    {
+      title: "Coming soon",
+      items: [
+        { label: "Analytics", href: "/analytics", icon: Activity },
+        { label: "Templates", href: "/templates", icon: BookOpen },
+        { label: "Competitor Tracker", href: "/competitors", icon: Target },
+        { label: "Trending Topics", href: "/trends", icon: TrendingUp },
+        { label: "Audience Builder", href: "/audience", icon: Users },
+        { label: "Performance Score", href: "/performance", icon: BarChart3 },
       ],
     },
     {
@@ -212,7 +214,7 @@ export default function AppSidebar() {
         {sections.map((section) => (
           <div key={section.title}>
             {!collapsed && (
-              <p className="px-4 mb-1 text-[10px] font-bold uppercase tracking-widest text-neutral-600">
+              <p className={cn("px-4 mb-1 text-[10px] font-bold uppercase tracking-widest", section.title === "Coming soon" ? "text-neutral-700" : "text-neutral-600")}>
                 {section.title}
               </p>
             )}
@@ -232,7 +234,9 @@ export default function AppSidebar() {
                         collapsed && "justify-center",
                         active
                           ? "bg-[#FFD700]/15 text-[#FFD700] border-l-2 border-[#FFD700]"
-                          : "text-neutral-400 hover:text-white hover:bg-white/5"
+                          : section.title === "Coming soon"
+                            ? "text-neutral-500 hover:text-neutral-300 hover:bg-white/5"
+                            : "text-neutral-400 hover:text-white hover:bg-white/5"
                       )}
                     >
                       <div className="relative flex-shrink-0">
