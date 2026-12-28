@@ -530,10 +530,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "API key or access token is required" });
       }
 
-      // Validate encryption is configured
+      // Validate encryption is configured. The check's detail names
+      // server configuration, so it stays in the server log — the
+      // client gets a plain message.
       const encryptionCheck = validateEncryption();
       if (!encryptionCheck.valid) {
-        return res.status(500).json({ message: "Encryption not configured: " + encryptionCheck.error });
+        console.error("[Social Accounts] Encryption not configured:", encryptionCheck.error);
+        return res.status(500).json({ message: "Something went wrong while saving that account. Please try again later." });
       }
 
       // Encrypt the credentials
