@@ -15,6 +15,7 @@ import { formatSafeSocialAccount, getTokenHealth } from "./utils/token-health";
 import aiStudioRoutes from "./routes/ai-studio";
 import { buildAuthUrl, verifyStateToken, exchangeCodeForToken, getLongLivedToken, getUserInfo, saveMetaAccount } from "./oauth/meta";
 import { generatePost, generateCaption, generateHashtags } from "./services/openai";
+import { aiGenerationLimit, recordAiGeneration, type AiGenerationRequest } from "./ai-generation-limit";
 
 // Running count of posts generated via the public /api/boost endpoint
 let boostCount = 47_312;
@@ -71,7 +72,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.json({ count: boostCount });
   });
 
-  app.post("/api/boost", boostLimiter, async (req, res) => {
+  app.post("/api/boost", boostLimiter, authenticateToken, aiGenerationLimit, async (req: AiGenerationRequest, res) => {
     try {
       if (!process.env.OPENAI_API_KEY) {
         return res.status(500).json({ error: "AI service not configured" });
@@ -87,6 +88,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         industry: niche,
         targetAudience: `${niche} customers`,
       });
+      await recordAiGeneration(req);
       boostCount++;
       res.json({ content: result.content, count: boostCount });
     } catch (error: any) {
@@ -212,7 +214,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/ai/simple/generate-post", async (req, res) => {
+  app.post("/api/ai/simple/generate-post", authenticateToken, aiGenerationLimit, async (req: AiGenerationRequest, res) => {
     try {
       if (!process.env.OPENAI_API_KEY) {
         return res.status(500).json({ error: "OpenAI API key not configured" });
@@ -222,6 +224,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Missing required fields: topic, platform, tone" });
       }
       const result = await generatePost({ topic, platform, tone, industry, targetAudience });
+      await recordAiGeneration(req);
       res.json(result);
     } catch (error: any) {
       console.error("AI generate post error:", error);
@@ -229,7 +232,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/ai/simple/generate-caption", async (req, res) => {
+  app.post("/api/ai/simple/generate-caption", authenticateToken, aiGenerationLimit, async (req: AiGenerationRequest, res) => {
     try {
       if (!process.env.OPENAI_API_KEY) {
         return res.status(500).json({ error: "OpenAI API key not configured" });
@@ -239,6 +242,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Missing required fields: description, platform" });
       }
       const result = await generateCaption({ description, platform, tone, maxLength });
+      await recordAiGeneration(req);
       res.json(result);
     } catch (error: any) {
       console.error("AI generate caption error:", error);
@@ -246,7 +250,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/ai/simple/generate-hashtags", async (req, res) => {
+  app.post("/api/ai/simple/generate-hashtags", authenticateToken, aiGenerationLimit, async (req: AiGenerationRequest, res) => {
     try {
       if (!process.env.OPENAI_API_KEY) {
         return res.status(500).json({ error: "OpenAI API key not configured" });
@@ -256,6 +260,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Missing required fields: topic, count" });
       }
       const result = await generateHashtags({ topic, count: Number(count), platform, industry });
+      await recordAiGeneration(req);
       res.json(result);
     } catch (error: any) {
       console.error("AI generate hashtags error:", error);
