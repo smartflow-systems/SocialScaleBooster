@@ -20,6 +20,11 @@ import { generateToken } from '../middleware/auth';
  * GOOGLE_CLIENT_SECRET are both set. The config route reports
  * { enabled: false } so the client hides the Google button, and the
  * sign-in routes bounce back to /login with an error instead of failing.
+ *
+ * Diagnosability: every failure redirects with a short error CODE in the
+ * message (e.g. "(code: token_exchange)") and logs the specific reason
+ * server-side via console.error — never secret values or tokens — so a
+ * failure can be identified from the redirect URL and the server log.
  */
 
 const GOOGLE_AUTH_URL = 'https://accounts.google.com/o/oauth2/v2/auth';
@@ -45,14 +50,30 @@ function parseCookies(req: Request): Record<string, string> {
   for (const part of header.split(';')) {
     const idx = part.indexOf('=');
     if (idx > -1) {
-      cookies[part.slice(0, idx).trim()] = decodeURIComponent(part.slice(idx + 1).trim());
+      const raw = part.slice(idx + 1).trim();
+      let value = raw;
+      try {
+        value = decodeURIComponent(raw);
+      } catch {
+        // A malformed %-sequence in ANY cookie sent to this domain (not
+        // just ours) must not kill the whole callback — keep the raw
+        // value; the state comparison below will simply not match it.
+      }
+      cookies[part.slice(0, idx).trim()] = value;
     }
   }
   return cookies;
 }
 
-function errorRedirect(res: Response, message: string) {
-  return res.redirect(`/login#google_error=${encodeURIComponent(message)}`);
+function errorRedirect(res: Response, message: string, code?: string) {
+  const text = code ? `${message} (code: ${code})` : message;
+  return res.redirect(`/login#google_error=${encodeURIComponent(text)}`);
+}
+
+/** Log the specific failure server-side, then redirect with its code. */
+function failRedirect(res: Response, code: string, message: string, log?: string) {
+  console.error(`[google-auth] sign-in failed [${code}]${log ? `: ${log}` : ''}`);
+  return errorRedirect(res, message, code);
 }
 
 /** The user object shape the login/register responses (and client) use. */
@@ -113,7 +134,7 @@ export function registerGoogleAuthRoutes(app: Express) {
    */
   app.get('/api/auth/google', (req, res) => {
     if (!isGoogleAuthConfigured()) {
-      return errorRedirect(res, 'Google sign-in is not configured yet.');
+      return errorRedirect(res, 'Google sign-in is not configured yet.', 'not_configured');
     }
     const state = crypto.randomBytes(32).toString('hex');
     res.cookie(STATE_COOKIE, state, {
@@ -142,7 +163,7 @@ export function registerGoogleAuthRoutes(app: Express) {
   app.get(GOOGLE_CALLBACK_PATH, async (req, res) => {
     try {
       if (!isGoogleAuthConfigured()) {
-        return errorRedirect(res, 'Google sign-in is not configured yet.');
+        return errorRedirect(res, 'Google sign-in is not configured yet.', 'not_configured');
       }
 
       const code = typeof req.query.code === 'string' ? req.query.code : null;
@@ -151,10 +172,21 @@ export function registerGoogleAuthRoutes(app: Express) {
       res.clearCookie(STATE_COOKIE, { path: '/api/auth/google' });
 
       if (!code) {
-        return errorRedirect(res, 'Google sign-in was cancelled or failed. Please try again.');
+        const googleError = typeof req.query.error === 'string' ? req.query.error : null;
+        return failRedirect(
+          res,
+          'no_code',
+          'Google sign-in was cancelled or failed. Please try again.',
+          googleError ? `Google returned error "${googleError}"` : 'no authorization code in callback'
+        );
       }
       if (!state || !expectedState || state !== expectedState) {
-        return errorRedirect(res, 'Google sign-in could not be verified. Please try again.');
+        return failRedirect(
+          res,
+          'state_mismatch',
+          'Google sign-in could not be verified. Please try again.',
+          !expectedState ? 'state cookie missing' : 'state value mismatch'
+        );
       }
 
       // Exchange the authorization code for tokens
@@ -170,11 +202,31 @@ export function registerGoogleAuthRoutes(app: Express) {
         }),
       });
       if (!tokenResponse.ok) {
-        return errorRedirect(res, 'Google sign-in failed. Please try again.');
+        // Google's error body carries a machine-readable reason (e.g.
+        // "invalid_client", "redirect_uri_mismatch") — log it, never the
+        // secret or the code.
+        let detail = '';
+        try {
+          const errBody: any = await tokenResponse.json();
+          detail = [errBody.error, errBody.error_description].filter(Boolean).join(' — ');
+        } catch {
+          detail = '(unreadable error body)';
+        }
+        return failRedirect(
+          res,
+          'token_exchange',
+          'Google sign-in failed. Please try again.',
+          `token endpoint returned ${tokenResponse.status}${detail ? `: ${detail}` : ''}`
+        );
       }
       const tokens: any = await tokenResponse.json();
       if (!tokens.id_token) {
-        return errorRedirect(res, 'Google sign-in failed. Please try again.');
+        return failRedirect(
+          res,
+          'no_id_token',
+          'Google sign-in failed. Please try again.',
+          'token response contained no id_token'
+        );
       }
 
       // Verify the ID token with Google and read its claims
@@ -182,15 +234,30 @@ export function registerGoogleAuthRoutes(app: Express) {
         `${GOOGLE_TOKENINFO_URL}?id_token=${encodeURIComponent(tokens.id_token)}`
       );
       if (!infoResponse.ok) {
-        return errorRedirect(res, 'Google sign-in could not be verified. Please try again.');
+        return failRedirect(
+          res,
+          'token_verify',
+          'Google sign-in could not be verified. Please try again.',
+          `tokeninfo endpoint returned ${infoResponse.status}`
+        );
       }
       const info: any = await infoResponse.json();
       if (info.aud !== process.env.GOOGLE_CLIENT_ID) {
-        return errorRedirect(res, 'Google sign-in could not be verified. Please try again.');
+        return failRedirect(
+          res,
+          'aud_mismatch',
+          'Google sign-in could not be verified. Please try again.',
+          'ID token audience does not match the configured client ID'
+        );
       }
       const email = typeof info.email === 'string' ? info.email.toLowerCase() : null;
       if (!email || info.email_verified !== 'true') {
-        return errorRedirect(res, 'Google did not return a verified email address.');
+        return failRedirect(
+          res,
+          'email_unverified',
+          'Google did not return a verified email address.',
+          !email ? 'ID token had no email claim' : 'email_verified was not "true"'
+        );
       }
 
       // Same account store as email/password sign-up: match on email
@@ -201,18 +268,34 @@ export function registerGoogleAuthRoutes(app: Express) {
         // random, unknown password hash — it signs in with Google, not a
         // password, until a password flow exists for it.
         const unknownPassword = await bcrypt.hash(crypto.randomBytes(32).toString('hex'), 10);
-        user = await storage.createUser({
-          username,
-          email,
-          password: unknownPassword,
-          isPremium: false,
-          botCount: 0,
-        });
+        try {
+          user = await storage.createUser({
+            username,
+            email,
+            password: unknownPassword,
+            isPremium: false,
+            botCount: 0,
+          });
+        } catch (createError) {
+          // If the insert failed because the account now exists anyway
+          // (e.g. a duplicate/unique race), fall back to the stored row —
+          // the same end state the register handler would produce.
+          user = await storage.getUserByEmail(email);
+          if (!user) throw createError;
+          console.error(
+            '[google-auth] createUser failed but the account exists; continuing with the stored user:',
+            createError instanceof Error ? createError.message : createError
+          );
+        }
       }
 
       return successRedirect(res, user);
     } catch (error) {
-      return errorRedirect(res, 'Google sign-in failed. Please try again.');
+      console.error(
+        '[google-auth] callback failed [internal]:',
+        error instanceof Error ? `${error.name}: ${error.message}` : error
+      );
+      return errorRedirect(res, 'Google sign-in failed. Please try again.', 'internal');
     }
   });
 }
