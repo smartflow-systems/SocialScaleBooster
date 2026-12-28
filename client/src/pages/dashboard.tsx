@@ -10,7 +10,7 @@ import { GlassCard, GoldButton, GhostButton, GoldHeading, FadeInUp, SfsContainer
 const quickActions = [
   { label: "Generate a Caption", desc: "AI writes your post in seconds", icon: MessageSquare, href: "/captions", tone: "gold" },
   { label: "Find Hashtags", desc: "Discover hashtags that convert", icon: Hash, href: "/hashtags", tone: "blue" },
-  { label: "Create a Post", desc: "Full post with image & copy", icon: Sparkles, href: "/create", tone: "purple" },
+  { label: "Create a Post", desc: "Full post with AI-assisted copy", icon: Sparkles, href: "/create", tone: "purple" },
   { label: "Schedule Content", desc: "Queue posts at the best times", icon: Calendar, href: "/scheduler", tone: "green" },
   { label: "Connect Accounts", desc: "Link your Facebook Pages", icon: Globe, href: "/accounts", tone: "pink" },
   { label: "View Analytics", desc: "Review demo analytics views", icon: BarChart3, href: "/analytics", tone: "orange" },
