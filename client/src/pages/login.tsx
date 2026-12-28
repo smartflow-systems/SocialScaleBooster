@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useLocation } from "wouter";
+import { useLocation, Link } from "wouter";
 import { useAuth } from "@/lib/auth-context";
 import { routeAfterAuth } from "@/lib/onboarding";
 import { Bot, Eye, EyeOff, ArrowRight, CheckCircle2 } from "lucide-react";
@@ -236,9 +236,9 @@ export default function Login() {
 
         <p className="text-center text-xs text-neutral-600 mt-6">
           By continuing you agree to our{" "}
-          <span className="text-neutral-400 hover:text-[var(--sf-gold)] cursor-pointer transition-colors">Terms of Service</span>{" "}
+          <Link href="/terms" className="text-neutral-400 hover:text-[var(--sf-gold)] underline underline-offset-2 decoration-neutral-700 transition-colors">Terms of Service</Link>{" "}
           and{" "}
-          <span className="text-neutral-400 hover:text-[var(--sf-gold)] cursor-pointer transition-colors">Privacy Policy</span>.
+          <Link href="/privacy" className="text-neutral-400 hover:text-[var(--sf-gold)] underline underline-offset-2 decoration-neutral-700 transition-colors">Privacy Policy</Link>.
         </p>
       </SfsContainer>
     </div>

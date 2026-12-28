@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Check, Crown, Zap, Bot, BarChart3, Infinity, ArrowLeft, Star, Loader2 } from "lucide-react";
-import { useLocation } from "wouter";
+import { useLocation, Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/lib/auth-context";
 import { apiRequest } from "@/lib/queryClient";
@@ -276,6 +276,15 @@ export default function Subscribe() {
               >
                 Talk to us
               </button>
+            </p>
+            <p className="text-neutral-600 text-xs pt-2">
+              <Link href="/terms" className="hover:text-[var(--sf-gold)] transition-colors">
+                Terms of Service
+              </Link>
+              {" · "}
+              <Link href="/privacy" className="hover:text-[var(--sf-gold)] transition-colors">
+                Privacy Policy
+              </Link>
             </p>
           </div>
         </SfsContainer>

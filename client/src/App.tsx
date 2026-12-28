@@ -76,6 +76,8 @@ function SFSCircuitBackground() {
 import NotFound from "@/pages/not-found";
 import Landing from "@/pages/landing";
 import Login from "@/pages/login";
+import Terms from "@/pages/terms";
+import Privacy from "@/pages/privacy";
 import Onboarding from "@/pages/onboarding";
 import Dashboard from "@/pages/dashboard";
 import Checkout from "@/pages/checkout";
@@ -148,6 +150,8 @@ function AppRoutes() {
           {/* Public pages */}
           <Route path="/" component={Landing} />
           <Route path="/login" component={Login} />
+          <Route path="/terms" component={Terms} />
+          <Route path="/privacy" component={Privacy} />
           <Route path="/onboarding" component={Onboarding} />
 
           {/* App pages — redirect to login if not authenticated */}
