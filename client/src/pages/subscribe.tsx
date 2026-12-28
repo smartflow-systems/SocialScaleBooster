@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Check, Crown, Zap, Bot, BarChart3, Infinity, ArrowLeft, Star, Loader2 } from "lucide-react";
 import { useLocation } from "wouter";
 import { useAuth } from "@/lib/auth-context";
+import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { GlassCard, GoldButton, GhostButton, GoldHeading, GoldText, SfsContainer, SfsSection } from "@/components/sfs";
 
@@ -78,18 +79,19 @@ export default function Subscribe() {
   const handleCta = async (plan: typeof plans[0]) => {
     if (!plan.stripePlan || plan.ctaDisabled) return;
 
+    // Buying requires a signed-in account — the payment is tied to the
+    // account so the plan can be applied to it after checkout.
+    if (!user) {
+      setLocation("/login");
+      return;
+    }
+
     setLoadingPlan(plan.id);
     try {
-      const res = await fetch("/api/billing/simple/create-checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          plan: plan.stripePlan,
-          email: user?.email || undefined,
-        }),
+      const res = await apiRequest("POST", "/api/billing/simple/create-checkout", {
+        plan: plan.stripePlan,
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to start checkout");
       window.location.href = data.url;
     } catch (err: any) {
       toast({ title: "Checkout failed", description: err.message, variant: "destructive" });
