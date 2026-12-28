@@ -1,8 +1,6 @@
-import { useState } from "react";
 import { Link } from "wouter";
 import { MessageSquare, ArrowLeft, MessagesSquare, Bot, HelpCircle } from "lucide-react";
-import { GlassCard, GoldButton, GhostButton, GoldHeading, SfsContainer, FadeInUp, type FadeStagger } from "@/components/sfs";
-import { useToast } from "@/hooks/use-toast";
+import { GlassCard, GoldHeading, SfsContainer, FadeInUp, type FadeStagger } from "@/components/sfs";
 
 const FLOWS = [
   { id: "welcome", name: "Welcome Message", description: "Send a friendly greeting to every new follower.", Icon: MessagesSquare },
@@ -11,14 +9,6 @@ const FLOWS = [
 ];
 
 export default function DMAutomation() {
-  const { toast } = useToast();
-  const [enabled, setEnabled] = useState<Record<string, boolean>>({ welcome: true, keyword: true, faq: false });
-
-  const toggle = (id: string, on: boolean) => {
-    setEnabled((s) => ({ ...s, [id]: on }));
-    toast({ title: `${on ? "Enabled" : "Disabled"} ${id}`, description: `The ${id} flow is now ${on ? "active" : "paused"}.` });
-  };
-
   return (
     <div className="min-h-screen bg-[var(--sf-black)] text-white">
       <SfsContainer className="max-w-4xl mx-auto px-4 py-8">
@@ -32,14 +22,20 @@ export default function DMAutomation() {
           </div>
           <div>
             <GoldHeading level={1} className="text-2xl font-bold">DM Automation</GoldHeading>
-            <p className="text-neutral-400 text-sm">Automate direct messages for lead generation and customer support</p>
+            <p className="text-neutral-400 text-sm">Automated direct-message replies — not yet available</p>
           </div>
         </div>
+        <GlassCard className="p-6 mb-6">
+          <GoldHeading level={2} className="text-lg font-semibold mb-2">Not yet available</GoldHeading>
+          <p className="text-sm text-neutral-400">
+            DM Automation doesn't run yet. The flows below are a preview of what's planned — nothing here
+            sends or replies to messages, and no settings are saved.
+          </p>
+        </GlassCard>
         <div className="space-y-4">
           {FLOWS.map((f, i) => {
             const stagger = (Math.min(i + 1, 6) as FadeStagger);
             const Icon = f.Icon;
-            const isOn = enabled[f.id];
             return (
               <FadeInUp key={f.id} stagger={stagger}>
                 <GlassCard className="p-5">
@@ -53,11 +49,13 @@ export default function DMAutomation() {
                         <p className="text-sm text-neutral-400">{f.description}</p>
                       </div>
                     </div>
-                    {isOn ? (
-                      <GhostButton onClick={() => toggle(f.id, false)}>Disable</GhostButton>
-                    ) : (
-                      <GoldButton onClick={() => toggle(f.id, true)}>Enable</GoldButton>
-                    )}
+                    <button
+                      type="button"
+                      disabled
+                      className="px-4 py-2 rounded-lg border border-white/10 text-neutral-500 cursor-not-allowed text-sm whitespace-nowrap"
+                    >
+                      Enable (not yet available)
+                    </button>
                   </div>
                 </GlassCard>
               </FadeInUp>

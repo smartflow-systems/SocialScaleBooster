@@ -117,8 +117,8 @@ function UseTemplateModal({
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/bots"] });
       toast({
-        title: "Bot created",
-        description: `Your new bot "${name || template.name}" has been set up from this template.`,
+        title: "Bot saved",
+        description: `Your new bot "${name || template.name}" was saved from this template. Bot running is not yet available, so it won't act on its own.`,
       });
       onClose();
       navigate("/dashboard");
@@ -155,6 +155,11 @@ function UseTemplateModal({
         </div>
 
         <p className="text-sm text-neutral-400 mb-5">{template.description}</p>
+
+        <p className="text-xs text-neutral-500 mb-5">
+          Bot running is not yet available — saving this template creates a stored bot setup only.
+          It won't post, engage or message anyone.
+        </p>
 
         <div className="mb-5">
           <label className="block text-sm font-medium text-neutral-300 mb-1.5">

@@ -82,10 +82,10 @@ export default function BotCard({ bot }: BotCardProps) {
         </div>
         
         <div className="flex space-x-2 mb-4">
-          <Button 
+          <Button
             onClick={handleStatusToggle}
-            disabled={updateStatusMutation.isPending}
-            className={`flex-1 ${bot.status === 'active' ? 'bg-yellow-600 hover:bg-yellow-700' : 'bg-green-600 hover:bg-green-700'} text-white transition-colors`}
+            disabled
+            className={`flex-1 ${bot.status === 'active' ? 'bg-yellow-600' : 'bg-green-600'} text-white opacity-50 cursor-not-allowed`}
           >
             {bot.status === 'active' ? (
               <>
@@ -99,14 +99,19 @@ export default function BotCard({ bot }: BotCardProps) {
               </>
             )}
           </Button>
-          <Button 
+          <Button
             onClick={() => updateStatusMutation.mutate('stopped')}
-            disabled={updateStatusMutation.isPending}
-            className="bg-red-600 hover:bg-red-700 text-white"
+            disabled
+            className="bg-red-600 text-white opacity-50 cursor-not-allowed"
           >
             <Square className="w-4 h-4" />
           </Button>
         </div>
+
+        <p className="text-xs text-neutral-gray mb-4">
+          Bot running is not yet available — Start is disabled. Bots are saved setups only and
+          don't post or engage on their own.
+        </p>
 
         <div className="flex space-x-2">
           <EditBotDialog bot={bot}>

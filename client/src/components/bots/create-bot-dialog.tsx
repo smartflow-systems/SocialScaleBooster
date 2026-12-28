@@ -93,8 +93,8 @@ export default function CreateBotDialog({ isPremium, botCount, children }: Creat
       queryClient.invalidateQueries({ queryKey: ["/api/user/status"] });
       queryClient.invalidateQueries({ queryKey: ["/api/clients"] });
       toast.toastSuccess(
-        "Bot Created Successfully!",
-        "Your new SmartFlow AI bot is ready to start generating sales!"
+        "Bot Saved",
+        "Your bot setup has been saved. Bot running is not yet available, so it won't generate sales or act on its own."
       );
       setOpen(false);
       setFormData({ name: "", description: "", platform: "", preset: "", clientId: "", socialAccountId: "" });
