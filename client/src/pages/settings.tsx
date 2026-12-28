@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Settings, ArrowLeft, Bell, Zap, User, Building2, Lock } from "lucide-react";
+import { Settings, ArrowLeft, Bell, Zap, User, Building2, Lock, CreditCard } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
@@ -14,7 +14,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { apiRequest } from "@/lib/queryClient";
 import { GlassCard, GoldButton, GhostButton, GoldHeading, SfsContainer } from "@/components/sfs";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const DEFAULT_PREFS = { badgePulse: true, toastNotifications: true };
 
@@ -43,6 +43,25 @@ interface UserProfile {
   businessName: string;
   isPremium: boolean;
   isAdmin: boolean;
+}
+
+interface CancelSubscriptionResponse {
+  message: string;
+  cancelAtPeriodEnd: boolean;
+  currentPeriodEnd: number | null;
+}
+
+function serverErrorMessage(err: unknown, fallback: string): string {
+  const raw = err instanceof Error ? err.message : "";
+  const colonIdx = raw.indexOf(": ");
+  const body = colonIdx >= 0 ? raw.slice(colonIdx + 2) : raw;
+  try {
+    const parsed = JSON.parse(body) as { message?: string };
+    if (typeof parsed.message === "string") return parsed.message;
+  } catch {
+    if (body) return body;
+  }
+  return fallback;
 }
 
 export default function SettingsPage() {
@@ -144,6 +163,45 @@ export default function SettingsPage() {
     },
   });
 
+  const [confirmingCancel, setConfirmingCancel] = useState(false);
+  const [cancellationScheduled, setCancellationScheduled] = useState(false);
+  const [cancellationEndsOn, setCancellationEndsOn] = useState<string | null>(null);
+
+  const cancelMutation = useMutation({
+    mutationFn: () => apiRequest("POST", "/api/cancel-subscription"),
+    onSuccess: async (res) => {
+      const data = (await res.json()) as CancelSubscriptionResponse;
+      const endsOn =
+        typeof data.currentPeriodEnd === "number" && data.currentPeriodEnd > 0
+          ? new Date(data.currentPeriodEnd * 1000).toLocaleDateString("en-GB", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            })
+          : null;
+      setCancellationScheduled(true);
+      setCancellationEndsOn(endsOn);
+      setConfirmingCancel(false);
+      // Re-read the plan state from the server rather than assuming it;
+      // premium correctly stays on until the period actually ends.
+      queryClient.invalidateQueries({ queryKey: ["/api/user/profile"] });
+      toast({
+        title: "Cancellation scheduled",
+        description: endsOn
+          ? `Your Premium access continues until ${endsOn}. You won't be charged again.`
+          : "Your Premium access continues until the end of the current paid period. You won't be charged again.",
+      });
+    },
+    onError: (err: unknown) => {
+      setConfirmingCancel(false);
+      toast({
+        title: "Couldn't cancel your subscription",
+        description: serverErrorMessage(err, "Something went wrong. Please try again."),
+        variant: "destructive",
+      });
+    },
+  });
+
   return (
     <div className="min-h-screen bg-[var(--sf-black)] text-white">
       <SfsContainer className="max-w-4xl mx-auto px-4 py-8">
@@ -165,6 +223,7 @@ export default function SettingsPage() {
         <Tabs defaultValue="profile" className="space-y-6">
           <TabsList className="bg-white/5 border border-white/10">
             <TabsTrigger value="profile">Profile</TabsTrigger>
+            <TabsTrigger value="billing">Billing</TabsTrigger>
             <TabsTrigger value="security">Security</TabsTrigger>
             <TabsTrigger value="notifications">Notifications</TabsTrigger>
           </TabsList>
@@ -261,6 +320,107 @@ export default function SettingsPage() {
                     </div>
                   </form>
                 </Form>
+              )}
+            </GlassCard>
+          </TabsContent>
+
+          {/* Billing Tab */}
+          <TabsContent value="billing">
+            <GlassCard className="p-0 overflow-hidden">
+              <div className="flex items-center gap-3 px-6 py-4 border-b border-[var(--sf-gold)]/10">
+                <CreditCard className="w-5 h-5 text-[var(--sf-gold)]" />
+                <div>
+                  <GoldHeading level={3} className="text-base font-semibold">Plan &amp; Billing</GoldHeading>
+                  <p className="text-neutral-400 text-xs mt-0.5">Your current plan, and how to change or cancel it</p>
+                </div>
+              </div>
+              {profileLoading ? (
+                <div className="px-6 py-8 text-center text-neutral-400 text-sm">Loading your plan…</div>
+              ) : !profile ? (
+                <div className="px-6 py-8 text-center text-neutral-400 text-sm">
+                  We couldn&apos;t load your plan details. Refresh the page and try again.
+                </div>
+              ) : (
+                <>
+                  <div className="px-6 py-6 space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-neutral-300">Current plan</span>
+                      <span className="text-sm font-semibold text-white">
+                        {profile.isPremium ? "Premium" : "Free plan"}
+                      </span>
+                    </div>
+                    {profile.isPremium ? (
+                      cancellationScheduled ? (
+                        <p className="text-sm text-neutral-300">
+                          Cancellation scheduled — your Premium access continues until{" "}
+                          {cancellationEndsOn ?? "the end of the current paid period"}, then your
+                          account moves to the Free plan. You won&apos;t be charged again.
+                        </p>
+                      ) : (
+                        <p className="text-sm text-neutral-400">
+                          Your Premium subscription is active and renews automatically through
+                          Stripe until you cancel.
+                        </p>
+                      )
+                    ) : (
+                      <p className="text-sm text-neutral-400">
+                        You&apos;re on the Free plan, so there&apos;s no subscription to cancel.
+                        Upgrade to Premium any time from the plans page.
+                      </p>
+                    )}
+                  </div>
+                  {!profile.isPremium ? (
+                    <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-[var(--sf-gold)]/10">
+                      <Link href="/subscribe" className="btn btn-gold">
+                        View Premium plans
+                      </Link>
+                    </div>
+                  ) : cancellationScheduled ? null : (
+                    <div className="px-6 py-4 border-t border-[var(--sf-gold)]/10">
+                      {!confirmingCancel ? (
+                        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                          <p className="text-xs text-neutral-400 max-w-md">
+                            If you cancel, your Premium access continues until the end of the
+                            current paid period, and you won&apos;t be charged again after that.
+                          </p>
+                          <GhostButton
+                            className="!text-red-400 hover:!text-red-300 shrink-0"
+                            onClick={() => setConfirmingCancel(true)}
+                          >
+                            Cancel subscription
+                          </GhostButton>
+                        </div>
+                      ) : (
+                        <div className="space-y-3">
+                          <p className="text-sm font-medium text-white">
+                            Are you sure you want to cancel?
+                          </p>
+                          <p className="text-xs text-neutral-400 max-w-md">
+                            Your Premium access will continue until the end of the current paid
+                            period. After that, your account moves to the Free plan and you
+                            won&apos;t be charged again.
+                          </p>
+                          <div className="flex items-center justify-end gap-3">
+                            <GhostButton
+                              onClick={() => setConfirmingCancel(false)}
+                              disabled={cancelMutation.isPending}
+                            >
+                              Keep my plan
+                            </GhostButton>
+                            <button
+                              type="button"
+                              onClick={() => cancelMutation.mutate()}
+                              disabled={cancelMutation.isPending}
+                              className="inline-flex items-center justify-center rounded-lg bg-red-500/90 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-500 disabled:opacity-50"
+                            >
+                              {cancelMutation.isPending ? "Cancelling…" : "Yes, cancel my subscription"}
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </>
               )}
             </GlassCard>
           </TabsContent>
