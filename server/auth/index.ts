@@ -1,15 +1,37 @@
 import { Express } from 'express';
 import bcrypt from 'bcryptjs';
+import rateLimit from 'express-rate-limit';
 import { storage } from '../storage';
-import { generateToken } from '../middleware/auth';
+import { generateToken, authenticateToken, type AuthRequest } from '../middleware/auth';
 import { registerGoogleAuthRoutes } from './google';
 import { z } from 'zod';
 
 const registerSchema = z.object({
   username: z.string().min(3).max(50),
   email: z.string().email(),
-  password: z.string().min(8),
+  // Same 8+ rule (and wording) as Settings change-password, so an account
+  // can no longer be created with a password the app itself calls too weak.
+  password: z.string().min(8, 'Password must be at least 8 characters'),
 });
+
+// Strict per-endpoint rate limiters for the login/register front door,
+// following the adminClaimLimiter pattern in server/routes.ts: only failed
+// attempts count (skipSuccessfulRequests), so legitimate users are never
+// throttled for signing in successfully — the limit exists to stop brute
+// force. The admin-claim cap is 5 because that endpoint guards one shared
+// secret; the front door is shared by every customer behind the same NAT
+// or office IP, so it gets a little more headroom: 10 failed attempts per
+// 15 minutes per IP, per endpoint.
+const authLimiterOptions = {
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  message: { error: 'Too many authentication attempts. Please try again later.' },
+  standardHeaders: true,
+  legacyHeaders: false,
+  skipSuccessfulRequests: true,
+};
+const loginLimiter = rateLimit(authLimiterOptions);
+const registerLimiter = rateLimit(authLimiterOptions);
 
 // Accept email OR username for login
 const loginSchema = z.object({
@@ -24,7 +46,7 @@ export function registerAuthRoutes(app: Express) {
   /**
    * Register new user
    */
-  app.post('/api/auth/register', async (req, res) => {
+  app.post('/api/auth/register', registerLimiter, async (req, res) => {
     try {
       const { username, email, password } = registerSchema.parse(req.body);
 
@@ -82,7 +104,7 @@ export function registerAuthRoutes(app: Express) {
   /**
    * Login user — accepts email or username
    */
-  app.post('/api/auth/login', async (req, res) => {
+  app.post('/api/auth/login', loginLimiter, async (req, res) => {
     try {
       const parsed = loginSchema.safeParse(req.body);
       if (!parsed.success) {
@@ -137,16 +159,23 @@ export function registerAuthRoutes(app: Express) {
   });
 
   /**
-   * Get current user info (stub — full impl via middleware)
+   * Get current user info
    */
-  app.get('/api/auth/me', async (req, res) => {
+  app.get('/api/auth/me', authenticateToken, async (req: AuthRequest, res) => {
     try {
-      const authHeader = req.headers['authorization'];
-      if (!authHeader) {
-        return res.status(401).json({ message: 'Not authenticated' });
+      const user = await storage.getUser(req.userId!);
+      if (!user) {
+        return res.status(404).json({ message: 'User not found' });
       }
+      // Same public field selection as GET /api/user/profile — never the
+      // password hash or anything token-related.
       res.json({
-        message: 'Authentication endpoint - implement with middleware',
+        id: user.id,
+        username: user.username,
+        email: user.email ?? '',
+        businessName: user.businessName ?? '',
+        isPremium: user.isPremium,
+        isAdmin: user.isAdmin,
       });
     } catch (error: any) {
       res.status(500).json({ message: error.message });

@@ -65,6 +65,13 @@ export default function Login() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    // Registration enforces the same 8+ password rule as Settings
+    // change-password; catch it here so the message is clear before the
+    // server has to reject the attempt.
+    if (!isLogin && form.password.length < 8) {
+      setError("Password must be at least 8 characters");
+      return;
+    }
     setLoading(true);
 
     const endpoint = isLogin ? "/api/auth/login" : "/api/auth/register";
@@ -204,6 +211,9 @@ export default function Login() {
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
+              {!isLogin && (
+                <p className="text-[11px] text-neutral-500 mt-1.5">At least 8 characters</p>
+              )}
             </div>
 
             {error && (
