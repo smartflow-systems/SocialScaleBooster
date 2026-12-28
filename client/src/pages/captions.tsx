@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "wouter";
 import { MessageSquare, ArrowLeft, Send, Copy, Loader2, Sparkles } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { aiGenerateRequest, toastAiGenerateError } from "@/lib/ai-generate";
 import { GlassCard, GoldButton, GhostButton, GoldHeading, SfsContainer } from "@/components/sfs";
 
 const PLATFORMS = [
@@ -36,17 +37,11 @@ export default function Captions() {
     setLoading(true);
     setResult("");
     try {
-      const res = await fetch("/api/ai/simple/generate-caption", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ description, platform, tone }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to generate");
+      const data = await aiGenerateRequest("/api/ai/simple/generate-caption", { description, platform, tone });
       setResult(data.content);
       setTokensUsed(data.tokensUsed);
     } catch (err: any) {
-      toast({ title: "Error", description: err.message, variant: "destructive" });
+      toastAiGenerateError(toast, err);
     } finally {
       setLoading(false);
     }

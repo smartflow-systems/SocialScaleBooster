@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "wouter";
 import { Hash, ArrowLeft, Send, Copy, Loader2, Sparkles } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { aiGenerateRequest, toastAiGenerateError } from "@/lib/ai-generate";
 import { GlassCard, GoldButton, GhostButton, GoldHeading, SfsContainer } from "@/components/sfs";
 
 const PLATFORMS = [
@@ -36,17 +37,11 @@ export default function Hashtags() {
     setLoading(true);
     setResult("");
     try {
-      const res = await fetch("/api/ai/simple/generate-hashtags", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ topic, count, platform, industry: industry || undefined }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to generate");
+      const data = await aiGenerateRequest("/api/ai/simple/generate-hashtags", { topic, count, platform, industry: industry || undefined });
       setResult(data.content);
       setTokensUsed(data.tokensUsed);
     } catch (err: any) {
-      toast({ title: "Error", description: err.message, variant: "destructive" });
+      toastAiGenerateError(toast, err);
     } finally {
       setLoading(false);
     }

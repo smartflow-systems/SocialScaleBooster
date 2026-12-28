@@ -9,6 +9,7 @@ import { GlassCard, GoldButton, GhostButton, GoldHeading, SfsContainer } from "@
 import { useToast } from "@/hooks/use-toast";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
+import { aiGenerateRequest, toastAiGenerateError } from "@/lib/ai-generate";
 import type { Draft } from "@shared/schema";
 
 // Only Facebook publishing is live. Other platforms are fenced off
@@ -216,23 +217,17 @@ export default function CreatePost() {
     setLoading(true);
     setResult("");
     try {
-      const res = await fetch("/api/ai/simple/generate-post", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          topic,
-          platform,
-          tone,
-          industry: industry || undefined,
-          targetAudience: targetAudience || undefined,
-        }),
+      const data = await aiGenerateRequest("/api/ai/simple/generate-post", {
+        topic,
+        platform,
+        tone,
+        industry: industry || undefined,
+        targetAudience: targetAudience || undefined,
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to generate");
       setResult(data.content);
       setTokensUsed(data.tokensUsed);
     } catch (err: any) {
-      toast({ title: "Error", description: err.message, variant: "destructive" });
+      toastAiGenerateError(toast, err);
     } finally {
       setLoading(false);
     }
