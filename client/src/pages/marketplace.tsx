@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Share2, ArrowLeft, Bot, Sparkles, Crown, Star, Search, Zap, X } from "lucide-react";
+import { Share2, ArrowLeft, Bot, Sparkles, Crown, Search, Zap, X } from "lucide-react";
 import { GlassCard, GoldButton, GoldHeading, SfsContainer, FadeInUp, type FadeStagger } from "@/components/sfs";
 
 import { Input } from "@/components/ui/input";
@@ -71,15 +71,8 @@ function TemplateCard({
 
         <div className="flex items-center justify-between mb-4 text-xs">
           <span className="text-[var(--sf-gold)] font-semibold">
-            {template.isPremium && template.price ? `£${template.price}` : "Free"}
+            {template.isPremium ? "Included with Premium" : "Free"}
           </span>
-          {template.rating && parseFloat(template.rating) > 0 && (
-            <span className="inline-flex items-center gap-1 text-neutral-400">
-              <Star className="w-3.5 h-3.5 fill-[var(--sf-gold)] text-[var(--sf-gold)]" />
-              {parseFloat(template.rating).toFixed(1)}
-              {template.reviewCount ? ` (${template.reviewCount})` : ""}
-            </span>
-          )}
         </div>
 
         <GoldButton

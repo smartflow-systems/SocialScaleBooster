@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Star, Crown, Download } from "lucide-react";
+import { Crown, Download } from "lucide-react";
 import { BotTemplate } from "@shared/schema";
 
 interface TemplateCardProps {
@@ -31,12 +31,8 @@ export default function TemplateCard({ template }: TemplateCardProps) {
         
         <div className="flex justify-between items-center mb-4">
           <span className={`font-bold text-lg ${template.isPremium ? 'text-accent-gold' : 'text-green-400'}`}>
-            {template.isPremium ? `£${template.price}/month` : 'Free'}
+            {template.isPremium ? 'Included with Premium' : 'Free'}
           </span>
-          <div className="flex items-center space-x-1">
-            <Star className="text-accent-gold w-4 h-4 fill-current" />
-            <span className="text-sm">{template.rating} ({template.reviewCount} reviews)</span>
-          </div>
         </div>
         
         <Button 
