@@ -530,13 +530,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "API key or access token is required" });
       }
 
-      // Validate encryption is configured. The check's detail names
-      // server configuration, so it stays in the server log — the
-      // client gets a plain message.
+      // Validate encryption is configured
       const encryptionCheck = validateEncryption();
       if (!encryptionCheck.valid) {
-        console.error("[Social Accounts] Encryption not configured:", encryptionCheck.error);
-        return res.status(500).json({ message: "Something went wrong while saving that account. Please try again later." });
+        return res.status(500).json({ message: "Encryption not configured: " + encryptionCheck.error });
       }
 
       // Encrypt the credentials
@@ -804,9 +801,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ error: "Bot not found" });
       }
 
-      const createdDate = bot.createdAt ? new Date(bot.createdAt) : new Date();
-      const daysSinceCreated = Math.floor((Date.now() - createdDate.getTime()) / (1000 * 60 * 60 * 24)) || 1;
-      const isActive = bot.status === 'active';
+      // Honest stats only. Every figure below is aggregated from this
+      // bot's own stored analytics rows; fields with no real source
+      // (engagement totals, reach, impressions, followers/following, a
+      // per-weekday series, top-post content) are reported as zero/empty.
+      // This handler used to generate every number at random
+      // whenever the bot was active.
+      const botAnalytics = await storage.getAnalyticsByBotId(botId);
+      const sumBy = (pick: (a: (typeof botAnalytics)[number]) => number) =>
+        botAnalytics.reduce((sum, a) => sum + pick(a), 0);
+      const totalPosts = sumBy(a => a.posts || 0);
+      const totalClicks = sumBy(a => a.clicks || 0);
+      const totalConversions = sumBy(a => a.conversions || 0);
+      const totalRevenue = sumBy(a => parseFloat(a.revenue || "0"));
+      const avgEngagement = botAnalytics.length > 0
+        ? sumBy(a => parseFloat(a.engagement || "0")) / botAnalytics.length
+        : 0;
 
       const stats = {
         botId: botId,
@@ -814,28 +824,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
         platform: bot.platform,
         status: bot.status,
         createdAt: bot.createdAt,
-        totalPosts: isActive ? Math.floor(daysSinceCreated * (Math.random() * 3 + 1)) : 0,
-        totalEngagement: isActive ? Math.floor(Math.random() * 5000) + 1000 : 0,
-        totalReach: isActive ? Math.floor(Math.random() * 50000) + 10000 : 0,
-        conversionRate: isActive ? (Math.random() * 5 + 2).toFixed(1) : "0.0",
-        revenue: isActive ? (Math.random() * 1000 + 200).toFixed(2) : "0.00",
-        impressions: isActive ? Math.floor(Math.random() * 100000) + 20000 : 0,
-        clicks: isActive ? Math.floor(Math.random() * 2000) + 500 : 0,
-        weeklyData: Array.from({ length: 7 }, (_, i) => ({
-          day: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][i],
-          posts: isActive ? Math.floor(Math.random() * 5) + 1 : 0,
-          engagement: isActive ? Math.floor(Math.random() * 200) + 50 : 0,
-          revenue: isActive ? (Math.random() * 50 + 10).toFixed(2) : "0.00"
+        totalPosts,
+        totalEngagement: 0,
+        totalReach: 0,
+        conversionRate: totalClicks > 0 ? ((totalConversions / totalClicks) * 100).toFixed(1) : "0.0",
+        revenue: totalRevenue.toFixed(2),
+        impressions: 0,
+        clicks: totalClicks,
+        weeklyData: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(day => ({
+          day,
+          posts: 0,
+          engagement: 0,
+          revenue: "0.00"
         })),
-        topPosts: isActive ? [
-          { content: "Product showcase with amazing results!", engagement: Math.floor(Math.random() * 500) + 100, revenue: (Math.random() * 100 + 20).toFixed(2) },
-          { content: "Flash sale announcement - 50% off!", engagement: Math.floor(Math.random() * 400) + 80, revenue: (Math.random() * 80 + 15).toFixed(2) },
-          { content: "Customer testimonial showcase", engagement: Math.floor(Math.random() * 300) + 60, revenue: (Math.random() * 60 + 10).toFixed(2) }
-        ] : [],
+        topPosts: [] as Array<{ content: string; engagement: number; revenue: string }>,
         platformMetrics: {
-          followers: isActive ? Math.floor(Math.random() * 10000) + 1000 : 0,
-          following: isActive ? Math.floor(Math.random() * 500) + 100 : 0,
-          avgEngagementRate: isActive ? (Math.random() * 10 + 2).toFixed(1) + "%" : "0%"
+          followers: 0,
+          following: 0,
+          avgEngagementRate: botAnalytics.length > 0 ? avgEngagement.toFixed(1) + "%" : "0%"
         }
       };
 
@@ -1051,24 +1057,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
         storage.getEngagementMetrics(userId)
       ]);
 
-      const chartData = {
-        revenue: {
-          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
-          data: [8500, 9200, 10100, 11300, 11800, 12450]
-        },
-        engagement: {
-          labels: ['TikTok', 'Instagram', 'Facebook', 'Twitter'],
-          data: [35, 28, 22, 15]
-        }
-      };
-
+      // Honest metrics only: every figure below is derived from the
+      // signed-in user's own stored analytics rows (zeros when they have
+      // none). This handler used to return hardcoded chart series, a
+      // fixed engagement rate and ROI, and invented fallback totals.
+      // There is no cost/spend data anywhere in the model, so ROI has no
+      // real source and is reported as null (not available) rather than
+      // invented; likewise there is no per-month or per-platform series
+      // to chart yet, so the chart data is an explicit empty state.
       res.json({
-        totalRevenue: revenueMetrics.totalRevenue || 12450,
+        totalRevenue: Number(revenueMetrics.totalRevenue) || 0,
         monthlyGrowth: revenueMetrics.monthlyGrowth,
-        engagementRate: 4.7,
-        totalPosts: engagementMetrics.totalPosts || 216,
-        roi: 340,
-        chartData
+        engagementRate: Number(engagementMetrics.avgEngagement) || 0,
+        totalPosts: Number(engagementMetrics.totalPosts) || 0,
+        roi: null,
+        chartData: {
+          revenue: { labels: [], data: [] },
+          engagement: { labels: [], data: [] }
+        }
       });
     } catch (error: any) {
       res.status(500).json({ message: error.message });

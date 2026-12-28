@@ -3,7 +3,6 @@ import { Server as HTTPServer } from 'http';
 import { IncomingMessage } from 'http';
 import { URL } from 'url';
 import jwt from 'jsonwebtoken';
-import { storage } from './storage';
 
 const JWT_SECRET = process.env.SFS_JWT_SECRET || 'sfs-dev-secret-change-in-production';
 
@@ -11,21 +10,6 @@ interface JWTPayload {
   userId: number;
   username: string;
   email: string;
-}
-
-interface AnalyticsData {
-  totalRevenue: string;
-  monthlyGrowth: number;
-  roi: number;
-  engagementRate: number;
-  activeUsers: number;
-  recentActivity: Array<{
-    id: string;
-    type: 'bot_created' | 'revenue_generated' | 'engagement_spike' | 'conversion';
-    message: string;
-    timestamp: number;
-    value?: number;
-  }>;
 }
 
 let _analyticsWSInstance: AnalyticsWebSocketServer | null = null;
@@ -51,16 +35,20 @@ function parseUserIdFromRequest(req: IncomingMessage): number | null {
   }
 }
 
+// This socket carries only real, event-driven notifications (a scheduled
+// post publishing or failing, sent by the post scheduler). It used to also
+// broadcast randomised metrics and invented activity events on timers;
+// those were fabricated numbers presented as the user's own data and have
+// been removed. Analytics figures come from GET /api/analytics/metrics,
+// which derives them from the user's stored rows.
 export class AnalyticsWebSocketServer {
   private wss: WebSocketServer;
   private clients: Set<WebSocket> = new Set();
   private userClients: Map<number, Set<WebSocket>> = new Map();
-  private analyticsInterval: NodeJS.Timeout | null = null;
-  private activityInterval: NodeJS.Timeout | null = null;
 
   constructor(server: HTTPServer) {
     this.wss = new WebSocketServer({ server, path: '/ws/analytics' });
-    
+
     this.wss.on('connection', (ws: WebSocket, req: IncomingMessage) => {
       console.log('Analytics WebSocket client connected');
       this.clients.add(ws);
@@ -72,9 +60,7 @@ export class AnalyticsWebSocketServer {
         }
         this.userClients.get(userId)!.add(ws);
       }
-      
-      this.sendInitialData(ws);
-      
+
       ws.on('close', () => {
         console.log('Analytics WebSocket client disconnected');
         this.clients.delete(ws);
@@ -86,7 +72,7 @@ export class AnalyticsWebSocketServer {
           }
         }
       });
-      
+
       ws.on('error', (error) => {
         console.error('WebSocket error:', error);
         this.clients.delete(ws);
@@ -98,97 +84,6 @@ export class AnalyticsWebSocketServer {
           }
         }
       });
-    });
-
-    this.startRealTimeUpdates();
-  }
-
-  private async sendInitialData(ws: WebSocket) {
-    try {
-      const analyticsData = await this.generateAnalyticsData();
-      ws.send(JSON.stringify({
-        type: 'initial_data',
-        data: analyticsData
-      }));
-    } catch (error) {
-      console.error('Error sending initial data:', error);
-    }
-  }
-
-  private startRealTimeUpdates() {
-    this.analyticsInterval = setInterval(async () => {
-      const analyticsData = await this.generateAnalyticsData();
-      this.broadcast({
-        type: 'metrics_update',
-        data: analyticsData
-      });
-    }, 5000);
-
-    this.activityInterval = setInterval(() => {
-      const activity = this.generateRecentActivity();
-      this.broadcast({
-        type: 'activity_update',
-        data: activity
-      });
-    }, 3000);
-  }
-
-  private async generateAnalyticsData(): Promise<AnalyticsData> {
-    const baseRevenue = 4550.50;
-    const revenueVariation = (Math.random() - 0.5) * 100;
-    const currentRevenue = Math.max(0, baseRevenue + revenueVariation);
-
-    const baseROI = 340;
-    const roiVariation = (Math.random() - 0.5) * 20;
-    const currentROI = Math.max(0, baseROI + roiVariation);
-
-    const baseEngagement = 8.5;
-    const engagementVariation = (Math.random() - 0.5) * 2;
-    const currentEngagement = Math.max(0, baseEngagement + engagementVariation);
-
-    return {
-      totalRevenue: currentRevenue.toFixed(2),
-      monthlyGrowth: 25.5 + (Math.random() - 0.5) * 5,
-      roi: Math.round(currentROI),
-      engagementRate: Number(currentEngagement.toFixed(1)),
-      activeUsers: Math.floor(Math.random() * 50) + 180,
-      recentActivity: this.generateRecentActivity()
-    };
-  }
-
-  private generateRecentActivity() {
-    const activities = [
-      { type: 'bot_created', message: 'New TikTok bot created', value: null },
-      { type: 'revenue_generated', message: 'Sale generated', value: Math.floor(Math.random() * 200) + 50 },
-      { type: 'engagement_spike', message: 'Engagement spike detected', value: Math.floor(Math.random() * 500) + 100 },
-      { type: 'conversion', message: 'High conversion detected', value: Math.floor(Math.random() * 10) + 5 },
-      { type: 'bot_created', message: 'Instagram bot activated', value: null },
-      { type: 'revenue_generated', message: 'Product sold via bot', value: Math.floor(Math.random() * 300) + 75 }
-    ];
-
-    const numActivities = Math.floor(Math.random() * 3) + 1;
-    const selectedActivities = [];
-    
-    for (let i = 0; i < numActivities; i++) {
-      const activity = activities[Math.floor(Math.random() * activities.length)];
-      selectedActivities.push({
-        id: Math.random().toString(36).substr(2, 9),
-        type: activity.type as 'bot_created' | 'revenue_generated' | 'engagement_spike' | 'conversion',
-        message: activity.message,
-        timestamp: Date.now(),
-        value: activity.value || undefined
-      });
-    }
-
-    return selectedActivities;
-  }
-
-  private broadcast(message: any) {
-    const data = JSON.stringify(message);
-    this.clients.forEach(client => {
-      if (client.readyState === WebSocket.OPEN) {
-        client.send(data);
-      }
     });
   }
 
@@ -230,14 +125,6 @@ export class AnalyticsWebSocketServer {
   }
 
   public close() {
-    if (this.analyticsInterval) {
-      clearInterval(this.analyticsInterval);
-      this.analyticsInterval = null;
-    }
-    if (this.activityInterval) {
-      clearInterval(this.activityInterval);
-      this.activityInterval = null;
-    }
     this.wss.close();
   }
 }

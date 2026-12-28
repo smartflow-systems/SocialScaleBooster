@@ -360,15 +360,26 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getRevenueMetrics(userId: number): Promise<{ totalRevenue: number; monthlyGrowth: number }> {
+    // monthlyGrowth is the real month-over-month change in recorded
+    // revenue (current calendar month vs the previous one). It used to be
+    // a hardcoded SQL literal. When there is no previous-month
+    // revenue to compare against, growth is reported as 0 rather than
+    // invented.
     const result = await db
       .select({
         totalRevenue: sql<number>`COALESCE(SUM(${analytics.revenue}), 0)`,
-        monthlyGrowth: sql<number>`25.5`
+        currentMonthRevenue: sql<number>`COALESCE(SUM(CASE WHEN ${analytics.date} >= date_trunc('month', now()) THEN ${analytics.revenue} ELSE 0 END), 0)`,
+        previousMonthRevenue: sql<number>`COALESCE(SUM(CASE WHEN ${analytics.date} >= date_trunc('month', now()) - interval '1 month' AND ${analytics.date} < date_trunc('month', now()) THEN ${analytics.revenue} ELSE 0 END), 0)`
       })
       .from(analytics)
       .where(eq(analytics.userId, userId));
 
-    return result[0] || { totalRevenue: 0, monthlyGrowth: 0 };
+    const row = result[0];
+    if (!row) return { totalRevenue: 0, monthlyGrowth: 0 };
+    const previous = Number(row.previousMonthRevenue) || 0;
+    const current = Number(row.currentMonthRevenue) || 0;
+    const monthlyGrowth = previous > 0 ? ((current - previous) / previous) * 100 : 0;
+    return { totalRevenue: Number(row.totalRevenue) || 0, monthlyGrowth };
   }
 
   async getEngagementMetrics(userId: number): Promise<{ avgEngagement: number; totalPosts: number }> {
@@ -1032,7 +1043,25 @@ export class MemStorage implements IStorage {
   async getRevenueMetrics(userId: number): Promise<{ totalRevenue: number; monthlyGrowth: number }> {
     const userAnalytics = await this.getAnalyticsByUserId(userId);
     const totalRevenue = userAnalytics.reduce((sum, a) => sum + parseFloat(a.revenue || "0"), 0);
-    return { totalRevenue, monthlyGrowth: 18 };
+    // Real month-over-month revenue growth, matching DatabaseStorage.
+    // (This used to return a hardcoded constant.) 0 when there is no
+    // previous-month revenue to compare against.
+    const now = new Date();
+    const thisMonth = now.getMonth();
+    const thisYear = now.getFullYear();
+    const prevMonth = thisMonth === 0 ? 11 : thisMonth - 1;
+    const prevYear = thisMonth === 0 ? thisYear - 1 : thisYear;
+    let current = 0;
+    let previous = 0;
+    for (const a of userAnalytics) {
+      if (!a.date) continue;
+      const d = new Date(a.date);
+      const revenue = parseFloat(a.revenue || "0");
+      if (d.getFullYear() === thisYear && d.getMonth() === thisMonth) current += revenue;
+      else if (d.getFullYear() === prevYear && d.getMonth() === prevMonth) previous += revenue;
+    }
+    const monthlyGrowth = previous > 0 ? ((current - previous) / previous) * 100 : 0;
+    return { totalRevenue, monthlyGrowth };
   }
 
   async getEngagementMetrics(userId: number): Promise<{ avgEngagement: number; totalPosts: number }> {

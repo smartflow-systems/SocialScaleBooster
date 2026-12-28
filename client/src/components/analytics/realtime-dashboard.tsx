@@ -91,7 +91,7 @@ export default function RealtimeDashboard({ className }: RealtimeDashboardProps)
                   Real-time Analytics {getConnectionStatusText()}
                 </div>
                 <div className="text-xs text-neutral-gray">
-                  {isConnected ? 'Data updating every 5 seconds' : 'Attempting to reconnect...'}
+                  {isConnected ? 'Connected — live post notifications' : 'Attempting to reconnect...'}
                 </div>
               </div>
             </div>
