@@ -27,9 +27,19 @@ async function processDuePostsForDemo(): Promise<void> {
         }
 
         if (usableAccounts.length === 0) {
-          log(
-            `[scheduler] Skipping post ${post.id} (platform: ${post.platform}, user: ${post.userId}) — all connected ${post.platform} accounts have expired tokens and need reconnecting`
-          );
+          // Every connected account for this platform has an expired token.
+          // Don't leave the post sitting at "scheduled" to be silently
+          // re-skipped every minute forever — mark it failed with the reason
+          // so the user sees it once, honestly, on the post itself.
+          const reason = "The connected account needs to be reconnected";
+          try {
+            await storage.markScheduledPostFailed(post.id, reason);
+            log(
+              `[scheduler] Post ${post.id} (platform: ${post.platform}, user: ${post.userId}) marked failed (${reason}) — all connected ${post.platform} accounts have expired tokens`
+            );
+          } catch (failErr) {
+            log(`[scheduler] Could not mark post ${post.id} as failed: ${failErr}`);
+          }
           continue;
         }
       }

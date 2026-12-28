@@ -400,19 +400,19 @@ export class DatabaseStorage implements IStorage {
   async markScheduledPostPublished(id: number, platformPostId?: string): Promise<void> {
     await db
       .update(scheduledPosts)
-      .set({ status: "published", ...(platformPostId ? { platformPostId } : {}) })
+      .set({ status: "published", failureReason: null, ...(platformPostId ? { platformPostId } : {}) })
       .where(eq(scheduledPosts.id, id));
   }
 
-  async markScheduledPostFailed(id: number, _error?: string): Promise<void> {
+  async markScheduledPostFailed(id: number, error?: string): Promise<void> {
     await db
       .update(scheduledPosts)
-      .set({ status: "failed" })
+      .set({ status: "failed", failureReason: error ?? null })
       .where(eq(scheduledPosts.id, id));
   }
 
   async retryScheduledPost(id: number, userId: number, scheduledAt?: string): Promise<ScheduledPost | undefined> {
-    const setClause: { status: string; scheduledAt?: string } = { status: "scheduled" };
+    const setClause: { status: string; scheduledAt?: string; failureReason: null } = { status: "scheduled", failureReason: null };
     if (scheduledAt) setClause.scheduledAt = scheduledAt;
     const [updated] = await db
       .update(scheduledPosts)
@@ -1061,21 +1061,21 @@ export class MemStorage implements IStorage {
   async markScheduledPostPublished(id: number, platformPostId?: string): Promise<void> {
     const post = this.scheduledPosts.get(id);
     if (post) {
-    this.scheduledPosts.set(id, { ...post, status: "published", ...(platformPostId ? { platformPostId } : {}) });
+    this.scheduledPosts.set(id, { ...post, status: "published", failureReason: null, ...(platformPostId ? { platformPostId } : {}) });
     }
   }
 
-  async markScheduledPostFailed(id: number, _error?: string): Promise<void> {
+  async markScheduledPostFailed(id: number, error?: string): Promise<void> {
     const post = this.scheduledPosts.get(id);
     if (post) {
-      this.scheduledPosts.set(id, { ...post, status: "failed" });
+      this.scheduledPosts.set(id, { ...post, status: "failed", failureReason: error ?? null });
     }
   }
 
   async retryScheduledPost(id: number, userId: number, scheduledAt?: string): Promise<ScheduledPost | undefined> {
     const post = this.scheduledPosts.get(id);
     if (!post || post.userId !== userId || post.status !== "failed") return undefined;
-    const updated = { ...post, status: "scheduled" as const, ...(scheduledAt ? { scheduledAt } : {}) };
+    const updated = { ...post, status: "scheduled" as const, failureReason: null, ...(scheduledAt ? { scheduledAt } : {}) };
     this.scheduledPosts.set(id, updated);
     return updated;
   }
@@ -1084,7 +1084,7 @@ export class MemStorage implements IStorage {
     const id = this.currentScheduledPostId++;
     const userPosts = Array.from(this.scheduledPosts.values()).filter(p => p.userId === post.userId);
     const maxOrder = userPosts.reduce((max, p) => Math.max(max, p.sortOrder ?? 0), -1);
-    const newPost: ScheduledPost = { ...post, id, status: post.status || "scheduled", sortOrder: maxOrder + 1, createdAt: new Date() };
+    const newPost: ScheduledPost = { ...post, id, status: post.status || "scheduled", failureReason: post.failureReason ?? null, sortOrder: maxOrder + 1, createdAt: new Date() };
     this.scheduledPosts.set(id, newPost);
     return newPost;
   }

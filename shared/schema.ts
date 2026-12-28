@@ -133,6 +133,7 @@ export const scheduledPosts = pgTable("scheduled_posts", {
   scheduledAt: text("scheduled_at").notNull(),
   status: text("status").default("scheduled"),
   platformPostId: text("platform_post_id"),
+  failureReason: text("failure_reason"),
   sortOrder: integer("sort_order").default(0),
   createdAt: timestamp("created_at").defaultNow(),
 });

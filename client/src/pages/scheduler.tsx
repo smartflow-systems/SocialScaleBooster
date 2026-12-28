@@ -457,6 +457,9 @@ function SortablePostCard({
               {platforms.find(p => p.value === post.platform)?.label ?? post.platform}
             </span>
           </div>
+          {isFailed && post.failureReason && (
+            <p className="text-xs text-red-400 mt-1.5">{post.failureReason}</p>
+          )}
         </div>
         <div className="flex items-center gap-1 flex-shrink-0">
           {isFailed && (
@@ -564,6 +567,9 @@ function DragOverlayCard({ post }: { post: ScheduledPost }) {
               {platforms.find(p => p.value === post.platform)?.label ?? post.platform}
             </span>
           </div>
+          {isFailed && post.failureReason && (
+            <p className="text-xs text-red-400 mt-1.5">{post.failureReason}</p>
+          )}
         </div>
       </div>
     </GlassCard>
