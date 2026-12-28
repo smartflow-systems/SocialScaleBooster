@@ -994,8 +994,8 @@ export class MemStorage implements IStorage {
       price: insertTemplate.price || null,
       imageUrl: insertTemplate.imageUrl || null,
       config: insertTemplate.config || null,
-      rating: "0.0",
-      reviewCount: 0,
+      rating: insertTemplate.rating ?? null,
+      reviewCount: insertTemplate.reviewCount ?? null,
       createdAt: new Date()
     };
     this.botTemplates.set(id, template);
