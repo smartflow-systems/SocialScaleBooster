@@ -9,6 +9,7 @@ import { storage } from "./storage";
 import { insertBotSchema, insertBotTemplateSchema, insertAnalyticsSchema, insertClientSchema, insertSocialAccountSchema, insertScheduledPostSchema, baseInsertScheduledPostSchema, insertDraftSchema, type InsertUser } from "@shared/schema";
 import { authenticateToken, optionalAuth, type AuthRequest } from "./middleware/auth";
 import { registerAuthRoutes } from "./auth";
+import { applyUserSubscriptionState, getPlanFromEnvPriceId } from "./billing-live";
 import { encrypt, decrypt, validateEncryption } from "./utils/encryption";
 import { formatSafeSocialAccount, getTokenHealth } from "./utils/token-health";
 import aiStudioRoutes from "./routes/ai-studio";
@@ -99,15 +100,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Register AI Studio routes
   app.use("/api/ai", aiStudioRoutes);
 
-  // Simple Stripe checkout — no multi-tenant auth needed
-  app.post("/api/billing/simple/create-checkout", async (req, res) => {
+  // Simple Stripe checkout — the one live checkout (Step 6: joined to the
+  // webhook). Buying requires a signed-in account: the payment is tied to
+  // the user through subscription metadata, so the Stripe webhook can apply
+  // the plan to the right account. The account's email is used, never an
+  // email supplied in the request body.
+  app.post("/api/billing/simple/create-checkout", authenticateToken, async (req: AuthRequest, res) => {
     try {
       if (!stripe) {
         return res.status(500).json({ error: "Stripe is not configured" });
       }
-      const { plan, email } = req.body;
+      const { plan } = req.body;
       if (!plan || !["pro", "agency"].includes(plan)) {
         return res.status(400).json({ error: "Invalid plan. Choose 'pro' or 'agency'" });
+      }
+
+      const userId = req.userId!;
+      const user = await storage.getUser(userId);
+      if (!user) {
+        return res.status(404).json({ error: "User not found" });
       }
 
       const priceId = plan === "pro"
@@ -123,17 +134,81 @@ export async function registerRoutes(app: Express): Promise<Server> {
         payment_method_types: ["card"],
         mode: "subscription",
         line_items: [{ price: priceId, quantity: 1 }],
-        ...(email ? { customer_email: email } : {}),
-        success_url: `${origin}/checkout?success=true&plan=${plan}`,
-        cancel_url: `${origin}/subscribe?canceled=true`,
-        subscription_data: { trial_period_days: 14 },
-        metadata: { plan },
+        // Repeat purchases consolidate on the customer's existing Stripe
+        // customer; a first purchase pre-fills the account email instead.
+        ...(user.stripeCustomerId
+          ? { customer: user.stripeCustomerId }
+          : user.email
+            ? { customer_email: user.email }
+            : {}),
+        success_url: `${origin}/checkout?success=true&session_id={CHECKOUT_SESSION_ID}&plan=${plan}`,
+        cancel_url: `${origin}/checkout?canceled=true`,
+        subscription_data: {
+          trial_period_days: 14,
+          // Critical: Stripe copies this onto the subscription, and the
+          // subscription object is what the webhook receives.
+          metadata: { userId: String(userId), plan },
+        },
+        metadata: { userId: String(userId), plan },
       });
 
       res.json({ url: session.url });
     } catch (error: any) {
       console.error("Stripe checkout error:", error);
       res.status(500).json({ error: error.message || "Failed to create checkout session" });
+    }
+  });
+
+  // Verify a completed checkout server-side. The return URL is never
+  // trusted: the session is loaded from Stripe and must belong to the
+  // signed-in caller before anything is applied or reported.
+  app.get("/api/billing/simple/verify-session", authenticateToken, async (req: AuthRequest, res) => {
+    try {
+      if (!stripe) {
+        return res.status(500).json({ error: "Stripe is not configured" });
+      }
+      const sessionId = req.query.session_id;
+      if (typeof sessionId !== "string" || !sessionId) {
+        return res.status(400).json({ error: "session_id is required" });
+      }
+
+      const session = await stripe.checkout.sessions.retrieve(sessionId);
+      if (session.metadata?.userId !== String(req.userId)) {
+        return res.status(403).json({ error: "This checkout session does not belong to your account" });
+      }
+
+      let subscription: Stripe.Subscription | null = null;
+      if (typeof session.subscription === "string" && session.subscription) {
+        subscription = await stripe.subscriptions.retrieve(session.subscription);
+      } else if (session.subscription) {
+        subscription = session.subscription as Stripe.Subscription;
+      }
+
+      const subscriptionStatus = subscription?.status ?? null;
+      // With a 14-day trial, payment_status is typically
+      // "no_payment_required" at return, so the subscription status is the
+      // operative check alongside a paid session.
+      const verified =
+        session.status === "complete" &&
+        (session.payment_status === "paid" ||
+          subscriptionStatus === "trialing" ||
+          subscriptionStatus === "active");
+
+      // Apply the same state the webhook applies, so premium lands on
+      // return even if the webhook delivery lags. Both paths write the
+      // same state, so order does not matter.
+      if (verified && subscription) {
+        await applyUserSubscriptionState(subscription);
+      }
+
+      res.json({
+        verified,
+        plan: getPlanFromEnvPriceId(subscription?.items.data[0]?.price.id),
+        subscriptionStatus,
+      });
+    } catch (error: any) {
+      console.error("Checkout verification error:", error);
+      res.status(500).json({ error: error.message || "Failed to verify checkout session" });
     }
   });
 
@@ -1127,136 +1202,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // ============================================
   // Stripe Payment Routes
   // ============================================
-
-  app.post("/api/create-payment-intent", authenticateToken, async (req: AuthRequest, res) => {
-    if (!stripe) {
-      return res.status(500).json({ message: "Stripe not configured" });
-    }
-
-    try {
-      const { amount } = req.body;
-      const paymentIntent = await stripe.paymentIntents.create({
-        amount: Math.round(amount * 100),
-        currency: "gbp",
-        automatic_payment_methods: {
-          enabled: true,
-        },
-      });
-      res.json({ clientSecret: paymentIntent.client_secret });
-    } catch (error: any) {
-      res.status(500).json({ message: "Error creating payment intent: " + error.message });
-    }
-  });
-
-  app.post("/api/create-subscription", authenticateToken, async (req: AuthRequest, res) => {
-    if (!stripe) {
-      return res.status(500).json({ message: "Stripe not configured" });
-    }
-
-    try {
-      const userId = req.userId!;
-      let user = await storage.getUser(userId);
-
-      if (!user) {
-        return res.status(404).json({ message: "User not found" });
-      }
-
-      if (user.stripeSubscriptionId) {
-        const subscription = await stripe.subscriptions.retrieve(user.stripeSubscriptionId);
-
-        if (subscription.status === 'active') {
-          const invoice = subscription.latest_invoice;
-          const clientSecret = typeof invoice !== 'string' && invoice?.payment_intent && typeof invoice.payment_intent !== 'string'
-            ? invoice.payment_intent.client_secret
-            : undefined;
-          return res.json({
-            subscriptionId: subscription.id,
-            clientSecret,
-            status: 'already_subscribed'
-          });
-        }
-      }
-
-      let stripeCustomerId = user.stripeCustomerId;
-      if (!stripeCustomerId) {
-        const customer = await stripe.customers.create({
-          email: user.email || `user${userId}@smartflowai.com`,
-          name: user.username,
-          metadata: {
-            userId: userId.toString(),
-          },
-        });
-        stripeCustomerId = customer.id;
-        user = await storage.updateUserStripeInfo(userId, stripeCustomerId, "");
-      }
-
-      const price = await stripe.prices.create({
-        unit_amount: 4900,
-        currency: 'gbp',
-        recurring: { interval: 'month' },
-        product_data: {
-          name: 'SmartFlow AI Pro',
-        },
-      });
-
-      const subscription = await stripe.subscriptions.create({
-        customer: stripeCustomerId,
-        items: [
-          {
-            price: price.id,
-            quantity: 1,
-          },
-        ],
-        payment_behavior: 'default_incomplete',
-        payment_settings: {
-          save_default_payment_method: 'on_subscription',
-        },
-        expand: ['latest_invoice.payment_intent'],
-      });
-
-      await storage.updateUserStripeInfo(userId, stripeCustomerId, subscription.id);
-
-      const invoice = subscription.latest_invoice;
-      const clientSecret = typeof invoice !== 'string' && invoice?.payment_intent && typeof invoice.payment_intent !== 'string'
-        ? invoice.payment_intent.client_secret
-        : undefined;
-
-      res.json({
-        subscriptionId: subscription.id,
-        clientSecret,
-      });
-    } catch (error: any) {
-      console.error('Subscription creation error:', error);
-      res.status(400).json({ message: error.message });
-    }
-  });
-
-  app.get("/api/subscription-status", authenticateToken, async (req: AuthRequest, res) => {
-    if (!stripe) {
-      return res.status(500).json({ message: "Stripe not configured" });
-    }
-
-    try {
-      const userId = req.userId!;
-      const user = await storage.getUser(userId);
-
-      if (!user || !user.stripeSubscriptionId) {
-        return res.json({ status: 'no_subscription', isPremium: user?.isPremium || false });
-      }
-
-      const subscription = await stripe.subscriptions.retrieve(user.stripeSubscriptionId);
-
-      res.json({
-        status: subscription.status,
-        isPremium: user.isPremium,
-        subscriptionId: subscription.id,
-        currentPeriodEnd: subscription.current_period_end,
-        cancelAtPeriodEnd: subscription.cancel_at_period_end,
-      });
-    } catch (error: any) {
-      res.status(500).json({ message: error.message });
-    }
-  });
 
   app.post("/api/cancel-subscription", authenticateToken, async (req: AuthRequest, res) => {
     if (!stripe) {

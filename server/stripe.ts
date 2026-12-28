@@ -3,6 +3,7 @@ import { db } from './db';
 import { organizations, subscriptions, users } from '@shared/schema-multitenant';
 import { eq, and } from 'drizzle-orm';
 import { PLANS } from '@shared/schema-multitenant';
+import { applyUserSubscriptionState, applyUserInvoiceState } from './billing-live';
 
 if (!process.env.STRIPE_SECRET_KEY) {
   throw new Error('STRIPE_SECRET_KEY is required');
@@ -76,6 +77,32 @@ export async function createSubscription(organizationId: string, priceId: string
 // Handle Stripe webhooks
 export async function handleStripeWebhook(event: Stripe.Event) {
   console.log(`🪝 Stripe webhook: ${event.type}`);
+
+  // Live-user billing (Step 6): subscriptions created by the simple checkout
+  // carry metadata.userId and are applied to the live users table. They never
+  // reach the organisation handlers below; org-keyed events (organizationId,
+  // no userId) fall through untouched.
+  if (
+    event.type === 'customer.subscription.created' ||
+    event.type === 'customer.subscription.updated' ||
+    event.type === 'customer.subscription.deleted'
+  ) {
+    const subscription = event.data.object as Stripe.Subscription;
+    if (subscription.metadata?.userId) {
+      await applyUserSubscriptionState(subscription);
+      return;
+    }
+  }
+
+  // Invoice events carry no subscription metadata: billing-live resolves the
+  // user from the stored Stripe IDs and reports whether the event was his.
+  if (event.type === 'invoice.payment_succeeded' || event.type === 'invoice.payment_failed') {
+    const handledForLiveUser = await applyUserInvoiceState(
+      event.data.object as Stripe.Invoice,
+      event.type === 'invoice.payment_failed'
+    );
+    if (handledForLiveUser) return;
+  }
 
   switch (event.type) {
     case 'customer.subscription.created':
