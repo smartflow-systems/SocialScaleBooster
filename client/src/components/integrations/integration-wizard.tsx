@@ -20,37 +20,37 @@ const platforms = [
   {
     name: 'Instagram',
     value: 'instagram',
-    description: 'Connect Instagram Business Account for automated posting and engagement',
+    description: 'Instagram is not yet available. Only Facebook Pages can be connected.',
     icon: '📸',
-    features: ['Auto-posting', 'Story scheduling', 'Engagement tracking', 'Hashtag optimization']
+    features: ['Not yet available']
   },
   {
     name: 'TikTok',
     value: 'tiktok',
-    description: 'Integrate TikTok for Business to leverage viral content opportunities',
+    description: 'TikTok is not yet available. Only Facebook Pages can be connected.',
     icon: '🎵',
-    features: ['Video scheduling', 'Trend analysis', 'Viral optimization', 'Performance analytics']
+    features: ['Not yet available']
   },
   {
     name: 'Facebook',
     value: 'facebook',
     description: 'Connect Facebook Pages for comprehensive social media management',
     icon: '👥',
-    features: ['Page management', 'Ad automation', 'Audience insights', 'Cross-posting']
+    features: ['Page management', 'Ad automation', 'Audience insights', 'Scheduled posting']
   },
   {
     name: 'Twitter',
     value: 'twitter',
-    description: 'Automate Twitter engagement and content distribution',
+    description: 'Twitter / X is not yet available. Only Facebook Pages can be connected.',
     icon: '🐦',
-    features: ['Tweet scheduling', 'Thread creation', 'Engagement automation', 'Trend monitoring']
+    features: ['Not yet available']
   },
   {
     name: 'YouTube',
     value: 'youtube',
-    description: 'Manage YouTube content and optimize video performance',
+    description: 'YouTube is not yet available. Only Facebook Pages can be connected.',
     icon: '📺',
-    features: ['Video optimization', 'Thumbnail testing', 'Analytics tracking', 'Comment management']
+    features: ['Not yet available']
   }
 ];
 
@@ -461,14 +461,14 @@ export default function IntegrationWizard() {
                 <Zap className="w-6 h-6 text-primary-black" />
               </div>
               <h5 className="text-white font-semibold mb-2">Automated Posting</h5>
-              <p className="text-sm text-neutral-gray">Schedule and publish content across all connected platforms simultaneously</p>
+              <p className="text-sm text-neutral-gray">Schedule and publish content to your connected Facebook Pages</p>
             </div>
             <div className="text-center">
               <div className="w-12 h-12 bg-accent-gold rounded-lg flex items-center justify-center mx-auto mb-3">
                 <Link className="w-6 h-6 text-primary-black" />
               </div>
-              <h5 className="text-white font-semibold mb-2">Cross-Platform Sync</h5>
-              <p className="text-sm text-neutral-gray">Maintain consistent branding and messaging across all social channels</p>
+              <h5 className="text-white font-semibold mb-2">Consistent Branding</h5>
+              <p className="text-sm text-neutral-gray">Maintain consistent branding and messaging across your Facebook Pages</p>
             </div>
             <div className="text-center">
               <div className="w-12 h-12 bg-accent-gold rounded-lg flex items-center justify-center mx-auto mb-3">

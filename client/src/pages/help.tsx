@@ -5,7 +5,7 @@ import { GlassCard, GoldHeading, SfsContainer, FadeInUp, type FadeStagger } from
 const FAQS = [
   {
     q: "How do I connect my social accounts?",
-    a: "Open Connected Accounts and use 'Connect with Meta' for Facebook & Instagram, or add other platforms manually with API credentials.",
+    a: "Open Connected Accounts and use 'Connect with Meta' to connect your Facebook Pages. Instagram and other platforms are not yet available.",
   },
   {
     q: "Can I schedule posts in advance?",

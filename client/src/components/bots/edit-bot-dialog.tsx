@@ -160,19 +160,19 @@ export default function EditBotDialog({ bot, children }: EditBotDialogProps) {
                     </FormControl>
                     <SelectContent className="bg-dark-brown border-secondary-brown">
                       <SelectItem value="tiktok" className="text-white hover:bg-secondary-brown">
-                        TikTok
+                        TikTok (not yet available)
                       </SelectItem>
                       <SelectItem value="instagram" className="text-white hover:bg-secondary-brown">
-                        Instagram
+                        Instagram (not yet available)
                       </SelectItem>
                       <SelectItem value="facebook" className="text-white hover:bg-secondary-brown">
                         Facebook
                       </SelectItem>
                       <SelectItem value="twitter" className="text-white hover:bg-secondary-brown">
-                        Twitter
+                        Twitter (not yet available)
                       </SelectItem>
                       <SelectItem value="youtube" className="text-white hover:bg-secondary-brown">
-                        YouTube
+                        YouTube (not yet available)
                       </SelectItem>
                     </SelectContent>
                   </Select>
@@ -228,7 +228,9 @@ export default function EditBotDialog({ bot, children }: EditBotDialogProps) {
                       <span className="text-sm">No {selectedPlatform} accounts connected</span>
                     </div>
                     <p className="text-xs text-neutral-gray mt-1">
-                      Go to Integrations to connect your {selectedPlatform} account.
+                      {selectedPlatform === "facebook"
+                        ? "Go to Connected Accounts to connect your Facebook Page."
+                        : "This platform is not yet available — only Facebook Pages can be connected."}
                     </p>
                   </div>
                 )}

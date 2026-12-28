@@ -11,7 +11,7 @@ const quickActions = [
   { label: "Find Hashtags", desc: "Discover hashtags that convert", icon: Hash, href: "/hashtags", tone: "blue" },
   { label: "Create a Post", desc: "Full post with image & copy", icon: Sparkles, href: "/create", tone: "purple" },
   { label: "Schedule Content", desc: "Queue posts at the best times", icon: Calendar, href: "/scheduler", tone: "green" },
-  { label: "Connect Accounts", desc: "Link Instagram, TikTok & more", icon: Globe, href: "/accounts", tone: "pink" },
+  { label: "Connect Accounts", desc: "Link your Facebook Pages", icon: Globe, href: "/accounts", tone: "pink" },
   { label: "View Analytics", desc: "Review demo analytics views", icon: BarChart3, href: "/analytics", tone: "orange" },
 ];
 
@@ -25,7 +25,7 @@ const toneClass: Record<string, string> = {
 };
 
 const gettingStarted = [
-  { step: 1, label: "Connect a social account", desc: "Link your Instagram, TikTok, or Facebook page.", href: "/accounts", icon: Globe },
+  { step: 1, label: "Connect a social account", desc: "Link your Facebook Page.", href: "/accounts", icon: Globe },
   { step: 2, label: "Generate your first post", desc: "Use AI to create a caption and hashtags in seconds.", href: "/captions", icon: Sparkles },
   { step: 3, label: "Queue it in the scheduler", desc: "Set a time and preview the internal demo workflow.", href: "/scheduler", icon: Calendar },
   { step: 4, label: "Review demo analytics", desc: "Explore the available analytics views and fields.", href: "/analytics", icon: BarChart3 },

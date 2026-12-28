@@ -20,11 +20,11 @@ import {
 } from "@/hooks/useSocialAccounts";
 
 const platforms = [
-  { value: "instagram", label: "Instagram", icon: "camera" },
-  { value: "tiktok", label: "TikTok", icon: "music" },
+  { value: "instagram", label: "Instagram (not yet available)", icon: "camera" },
+  { value: "tiktok", label: "TikTok (not yet available)", icon: "music" },
   { value: "facebook", label: "Facebook", icon: "facebook" },
-  { value: "twitter", label: "Twitter/X", icon: "twitter" },
-  { value: "youtube", label: "YouTube", icon: "youtube" },
+  { value: "twitter", label: "Twitter/X (not yet available)", icon: "twitter" },
+  { value: "youtube", label: "YouTube (not yet available)", icon: "youtube" },
 ];
 
 export default function AccountManager() {
@@ -179,7 +179,7 @@ export default function AccountManager() {
             Connected Accounts
           </h2>
           <p className="text-neutral-gray text-sm mt-1">
-            Manage your social media accounts across all platforms
+            Only Facebook Pages can be connected — other platforms are not yet available
           </p>
         </div>
 
@@ -297,7 +297,7 @@ export default function AccountManager() {
             <Users className="w-12 h-12 text-neutral-gray mx-auto mb-4" />
             <h3 className="text-white font-semibold text-lg mb-2">No Accounts Connected</h3>
             <p className="text-neutral-gray mb-4">
-              Connect your social media accounts to start creating bots and automating your content.
+              Connect your Facebook Pages to get started. Other platforms are not yet available.
             </p>
             <Button
               className="bg-accent-gold text-primary-black hover:bg-yellow-500"

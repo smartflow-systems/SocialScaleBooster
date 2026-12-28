@@ -20,11 +20,11 @@ interface CreateBotDialogProps {
 }
 
 const platforms = [
-  { value: "tiktok", label: "TikTok" },
-  { value: "instagram", label: "Instagram" },
+  { value: "tiktok", label: "TikTok (not yet available)" },
+  { value: "instagram", label: "Instagram (not yet available)" },
   { value: "facebook", label: "Facebook" },
-  { value: "twitter", label: "Twitter" },
-  { value: "youtube", label: "YouTube" }
+  { value: "twitter", label: "Twitter (not yet available)" },
+  { value: "youtube", label: "YouTube (not yet available)" }
 ];
 
 const ecommercePresets = [
@@ -243,7 +243,9 @@ export default function CreateBotDialog({ isPremium, botCount, children }: Creat
                     <span className="text-sm">No {formData.platform} accounts connected</span>
                   </div>
                   <p className="text-xs text-neutral-gray mt-2">
-                    Go to the Integrations page to connect your {formData.platform} account first.
+                    {formData.platform === "facebook"
+                      ? "Go to Connected Accounts to connect your Facebook Page first."
+                      : "This platform is not yet available — only Facebook Pages can be connected."}{" "}
                     You can still create the bot without linking an account.
                   </p>
                 </div>
