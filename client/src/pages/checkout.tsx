@@ -151,19 +151,19 @@ export default function Checkout() {
             <p className="text-xs font-bold uppercase tracking-widest text-neutral-500 mb-4">What's unlocked</p>
             {plan === "agency" ? (
               <>
-                <Feature text="Up to 20 client workspaces" />
-                <Feature text="White-label dashboard" />
-                <Feature text="Dedicated account manager" />
+                <Feature text="Everything in Pro" />
                 <Feature text="Unlimited AI generations" />
-                <Feature text="Priority SLA support" />
+                <Feature text="Premium templates" />
+                <Feature text="Post builder & scheduler" />
+                <Feature text="Email support" />
               </>
             ) : (
               <>
-                <Feature text="Unlimited AI content generations" />
-                <Feature text="Full post builder & auto-scheduler" />
-                <Feature text="Advanced analytics dashboard" />
-                <Feature text="Premium content templates" />
-                <Feature text="Priority customer support" />
+                <Feature text="Unlimited AI generations" />
+                <Feature text="Post builder & scheduler" />
+                <Feature text="Premium templates" />
+                <Feature text="Caption & hashtag generator" />
+                <Feature text="Email support" />
               </>
             )}
           </div>

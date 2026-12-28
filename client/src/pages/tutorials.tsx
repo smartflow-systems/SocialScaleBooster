@@ -6,7 +6,7 @@ const TUTORIALS = [
   { title: "Connect your first account", level: "Beginner", duration: "3 min", description: "Link your Facebook Pages in under three minutes." },
   { title: "Schedule a week of posts", level: "Beginner", duration: "5 min", description: "Plan and queue a week of content for your Facebook Pages." },
   { title: "Generate AI captions", level: "Beginner", duration: "4 min", description: "Use AI Studio to draft captions in your brand tone." },
-  { title: "Set up auto-engagement rules", level: "Intermediate", duration: "6 min", description: "Auto-like and auto-comment without getting flagged." },
+  { title: "Auto-engagement rules (preview)", level: "Intermediate", duration: "6 min", description: "A preview of the planned auto-like and auto-comment rules — auto-engagement is not yet available." },
   { title: "Run a product launch drop", level: "Advanced", duration: "8 min", description: "Coordinate a product launch across your Facebook Pages." },
   { title: "Read your analytics dashboard", level: "Intermediate", duration: "5 min", description: "Spot trends, top posts, and conversion drivers." },
 ];
