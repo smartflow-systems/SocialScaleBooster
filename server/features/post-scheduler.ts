@@ -45,11 +45,16 @@ async function processDuePostsForDemo(): Promise<void> {
           published = true;
           log(`[scheduler] Published post ${post.id} to facebook (platform post ${platformPostId})`);
         } else {
-          // Retain the existing storage status for schema compatibility only.
-          // This demo processor does not call any social-platform publishing API.
-          await storage.markScheduledPostPublished(post.id);
-          published = true;
-          log(`[scheduler] Demo-processed queued post ${post.id}; no platform publishing performed`);
+          // Publishing is only real for Facebook while PUBLISHING_ENABLED is
+          // "true". Anything else must NOT be recorded as published: mark it
+          // failed with the reason so it surfaces honestly in the UI (a
+          // failed post can be rescheduled once publishing exists for it).
+          const reason =
+            post.platform === "facebook"
+              ? "Publishing is switched off"
+              : "Publishing is not enabled for this platform yet";
+          await storage.markScheduledPostFailed(post.id, reason);
+          log(`[scheduler] Post ${post.id} not published (${reason}) — marked failed`);
         }
       } catch (err) {
         log(`[scheduler] Failed to process queued post ${post.id}: ${err}`);

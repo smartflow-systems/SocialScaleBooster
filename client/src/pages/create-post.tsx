@@ -11,12 +11,14 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import type { Draft } from "@shared/schema";
 
+// Only Facebook publishing is live. Other platforms are fenced off
+// (disabled, labelled "not yet available") until a real publisher exists.
 const PLATFORMS = [
-  { value: "instagram", label: "Instagram" },
-  { value: "facebook", label: "Facebook" },
-  { value: "twitter", label: "Twitter / X" },
-  { value: "tiktok", label: "TikTok" },
-  { value: "linkedin", label: "LinkedIn" },
+  { value: "instagram", label: "Instagram", available: false },
+  { value: "facebook", label: "Facebook", available: true },
+  { value: "twitter", label: "Twitter / X", available: false },
+  { value: "tiktok", label: "TikTok", available: false },
+  { value: "linkedin", label: "LinkedIn", available: false },
 ];
 
 const PLATFORM_CHAR_LIMITS: Record<string, number> = {
@@ -471,7 +473,7 @@ export default function CreatePost() {
                     className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[var(--sf-gold)]/50"
                   >
                     {PLATFORMS.map((p) => (
-                      <option key={p.value} value={p.value}>{p.label}</option>
+                      <option key={p.value} value={p.value} disabled={!p.available}>{p.available ? p.label : `${p.label} (not yet available)`}</option>
                     ))}
                   </select>
                 </div>

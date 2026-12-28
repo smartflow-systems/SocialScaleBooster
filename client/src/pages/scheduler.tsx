@@ -48,12 +48,14 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 
+// Only Facebook publishing is live. Other platforms are fenced off
+// (disabled, labelled "not yet available") until a real publisher exists.
 const platforms = [
-  { value: "instagram", label: "Instagram", icon: Instagram, color: "text-pink-400" },
-  { value: "twitter", label: "Twitter / X", icon: Twitter, color: "text-blue-400" },
-  { value: "facebook", label: "Facebook", icon: Facebook, color: "text-blue-600" },
-  { value: "youtube", label: "YouTube", icon: Youtube, color: "text-red-500" },
-  { value: "tiktok", label: "TikTok", icon: Music, color: "text-cyan-400" },
+  { value: "instagram", label: "Instagram", icon: Instagram, color: "text-pink-400", available: false },
+  { value: "twitter", label: "Twitter / X", icon: Twitter, color: "text-blue-400", available: false },
+  { value: "facebook", label: "Facebook", icon: Facebook, color: "text-blue-600", available: true },
+  { value: "youtube", label: "YouTube", icon: Youtube, color: "text-red-500", available: false },
+  { value: "tiktok", label: "TikTok", icon: Music, color: "text-cyan-400", available: false },
 ];
 
 const formSchema = baseInsertScheduledPostSchema.omit({ userId: true, status: true, sortOrder: true }).extend({
@@ -142,10 +144,10 @@ function EditPostForm({
                   </FormControl>
                   <SelectContent className="bg-[var(--sf-black)] border-[var(--sf-gold)]/20">
                     {platforms.map(p => (
-                      <SelectItem key={p.value} value={p.value} className="text-white focus:bg-white/5">
+                      <SelectItem key={p.value} value={p.value} disabled={!p.available} className="text-white focus:bg-white/5">
                         <div className="flex items-center gap-2">
                           <p.icon className={`w-4 h-4 ${p.color}`} />
-                          {p.label}
+                          {p.available ? p.label : `${p.label} (not yet available)`}
                         </div>
                       </SelectItem>
                     ))}
@@ -820,10 +822,10 @@ export default function Scheduler() {
                         </FormControl>
                         <SelectContent className="bg-[var(--sf-black)] border-[var(--sf-gold)]/20">
                           {platforms.map(p => (
-                            <SelectItem key={p.value} value={p.value} className="text-white focus:bg-white/5">
+                            <SelectItem key={p.value} value={p.value} disabled={!p.available} className="text-white focus:bg-white/5">
                               <div className="flex items-center gap-2">
                                 <p.icon className={`w-4 h-4 ${p.color}`} />
-                                {p.label}
+                                {p.available ? p.label : `${p.label} (not yet available)`}
                               </div>
                             </SelectItem>
                           ))}

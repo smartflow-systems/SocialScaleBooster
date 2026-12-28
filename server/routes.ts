@@ -1148,16 +1148,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/upgrade-premium", authenticateToken, async (req: AuthRequest, res) => {
-    try {
-      const userId = req.userId!;
-      await storage.updateUserPremiumStatus(userId, true);
-      res.json({ success: true, message: "Account upgraded to premium" });
-    } catch (error: any) {
-      res.status(500).json({ message: error.message });
-    }
-  });
-
   app.post("/api/create-subscription", authenticateToken, async (req: AuthRequest, res) => {
     if (!stripe) {
       return res.status(500).json({ message: "Stripe not configured" });

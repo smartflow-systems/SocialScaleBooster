@@ -74,7 +74,7 @@ function MetaConnectButton() {
       </div>
       <div className="text-left flex-1">
         <p className="text-white text-sm font-semibold">Connect with Meta</p>
-        <p className="text-neutral-400 text-xs">Facebook Pages · Instagram Business</p>
+        <p className="text-neutral-400 text-xs">Facebook Pages</p>
       </div>
       <ExternalLink className="w-3.5 h-3.5 text-neutral-500 group-hover:text-[#1877F2] transition-colors" />
     </button>
@@ -395,7 +395,7 @@ export default function Accounts() {
     if (success === "meta") {
       toast({
         title: "Meta account connected!",
-        description: "Your Facebook Pages and Instagram accounts have been linked successfully.",
+        description: "Your Facebook Pages have been linked successfully.",
       });
       setLocation("/accounts");
     } else if (error) {
