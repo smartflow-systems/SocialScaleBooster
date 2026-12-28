@@ -13,7 +13,7 @@ import { applyUserSubscriptionState, getPlanFromEnvPriceId } from "./billing-liv
 import { encrypt, decrypt, validateEncryption } from "./utils/encryption";
 import { formatSafeSocialAccount, getTokenHealth } from "./utils/token-health";
 import aiStudioRoutes from "./routes/ai-studio";
-import { buildAuthUrl, verifyStateToken, exchangeCodeForToken, getLongLivedToken, getUserInfo, saveMetaAccount } from "./oauth/meta";
+import { buildAuthUrl, verifyStateToken, exchangeCodeForToken, getLongLivedToken, getUserInfo, saveMetaAccount, MetaNotConfiguredError, META_CONNECT_UNAVAILABLE_MESSAGE } from "./oauth/meta";
 import { generatePost, generateCaption, generateHashtags } from "./services/openai";
 import { aiGenerationLimit, recordAiGeneration, type AiGenerationRequest } from "./ai-generation-limit";
 
@@ -399,7 +399,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const authUrl = buildAuthUrl(userId, baseUrl);
       res.json({ url: authUrl });
     } catch (error: any) {
-      res.status(503).json({ message: error.message });
+      // Keep the real reason in the server log; the customer only ever sees
+      // a plain message — never raw configuration detail (e.g. which
+      // environment variables are unset).
+      console.error("[Meta OAuth] Connect error:", error);
+      if (error instanceof MetaNotConfiguredError) {
+        return res.status(503).json({ message: META_CONNECT_UNAVAILABLE_MESSAGE });
+      }
+      res.status(503).json({ message: "Something went wrong while starting the Facebook connection. Please try again later." });
     }
   });
 
@@ -456,7 +463,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.redirect("/accounts?oauth_success=meta");
     } catch (error: any) {
       console.error("[Meta OAuth] Callback error:", error);
-      res.redirect(`/accounts?oauth_error=${encodeURIComponent(error.message)}`);
+      // As in the connect route: configuration detail stays in the log
+      // above; the redirect carries only the plain unavailable message.
+      const userMessage = error instanceof MetaNotConfiguredError
+        ? META_CONNECT_UNAVAILABLE_MESSAGE
+        : error.message;
+      res.redirect(`/accounts?oauth_error=${encodeURIComponent(userMessage)}`);
     }
   });
 

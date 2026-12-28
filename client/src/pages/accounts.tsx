@@ -55,7 +55,7 @@ function MetaConnectButton() {
       window.location.href = url;
     } catch (err: any) {
       setConnecting(false);
-      toast({ title: "OAuth error", description: err.message, variant: "destructive" });
+      toast({ title: "Couldn't connect Facebook", description: err.message, variant: "destructive" });
     }
   };
 

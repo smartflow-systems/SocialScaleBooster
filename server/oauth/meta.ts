@@ -18,11 +18,29 @@ const SCOPES = [
   "public_profile",
 ].join(",");
 
+/**
+ * Raised when the server is not configured to run the Meta connect flow
+ * (missing Meta app credentials, or the encryption key needed to store a
+ * connected account). The message is detail for server logs only — the
+ * OAuth routes map this error to META_CONNECT_UNAVAILABLE_MESSAGE and
+ * never send its text to the client.
+ */
+export class MetaNotConfiguredError extends Error {
+  constructor(detail = "META_APP_ID and META_APP_SECRET environment variables are not set.") {
+    super(detail);
+    this.name = "MetaNotConfiguredError";
+  }
+}
+
+/** Plain user-facing wording shown whenever Meta connect is not configured. */
+export const META_CONNECT_UNAVAILABLE_MESSAGE =
+  "Connecting Facebook isn't switched on yet — it'll be available soon.";
+
 function getAppCredentials() {
   const appId = process.env.META_APP_ID;
   const appSecret = process.env.META_APP_SECRET;
   if (!appId || !appSecret) {
-    throw new Error("META_APP_ID and META_APP_SECRET environment variables are not set.");
+    throw new MetaNotConfiguredError();
   }
   return { appId, appSecret };
 }
@@ -140,7 +158,16 @@ export async function saveMetaAccount(opts: {
     pageId: pageInfo?.id,
   });
 
-  const encryptedCredentials = encrypt(credJson);
+  let encryptedCredentials: string;
+  try {
+    encryptedCredentials = encrypt(credJson);
+  } catch (err: any) {
+    // Encryption misconfiguration is a server setup problem, not something
+    // the customer can act on — surface it as "not configured" so the
+    // callback route shows the plain unavailable message, keeping the raw
+    // config detail in the server log only.
+    throw new MetaNotConfiguredError(err?.message ?? "Encryption is not configured.");
+  }
 
   await storage.createSocialAccount({
     userId,
