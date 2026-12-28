@@ -1,4 +1,5 @@
 import { useLocation } from "wouter";
+import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/lib/auth-context";
 import {
   Sparkles, Calendar, BarChart3, Globe, ArrowRight,
@@ -38,16 +39,51 @@ const features = [
   { label: "Client Manager", desc: "Handle multiple accounts", href: "/clients", icon: Users },
 ];
 
-const stats = [
-  { label: "Posts This Month", value: "—", note: "Connect an account to track" },
-  { label: "Total Reach", value: "—", note: "Data populates after first post" },
-  { label: "Followers Gained", value: "—", note: "Tracked after 7 days" },
-  { label: "Engagement Rate", value: "—", note: "Avg. across platforms" },
-];
+interface UserProfile {
+  id: number;
+  username: string;
+  email: string;
+  businessName: string;
+  isPremium: boolean;
+  isAdmin: boolean;
+}
+
+interface ScheduledPostsCount {
+  count: number;
+  breakdown: Record<string, number>;
+}
 
 export default function Dashboard() {
   const [, setLocation] = useLocation();
   const { user } = useAuth();
+
+  // Same plan source the Settings "Plan & Billing" section uses, so the
+  // plan state shown here can never disagree with it. The auth-context
+  // copy of isPremium comes from localStorage and can be stale.
+  const { data: profile, isLoading: profileLoading } = useQuery<UserProfile | null>({
+    queryKey: ["/api/user/profile"],
+  });
+  const isPremium = profile?.isPremium === true;
+
+  // The one count in this row the app genuinely has: upcoming scheduled
+  // posts, from the same endpoint the sidebar badge uses. Reach, followers
+  // and engagement have no real source while publishing isn't live, so
+  // they say so instead of promising data that never populates.
+  const { data: scheduledCount } = useQuery<ScheduledPostsCount | null>({
+    queryKey: ["/api/scheduled-posts/count"],
+  });
+
+  const stats = [
+    {
+      label: "Scheduled Posts",
+      value: scheduledCount ? String(scheduledCount.count) : "—",
+      note: "Upcoming posts in your scheduler",
+      real: !!scheduledCount,
+    },
+    { label: "Total Reach", value: "—", note: "Not tracked yet — publishing isn't live", real: false },
+    { label: "Followers Gained", value: "—", note: "Not tracked yet — publishing isn't live", real: false },
+    { label: "Engagement Rate", value: "—", note: "Not tracked yet — publishing isn't live", real: false },
+  ];
 
   const greeting = () => {
     const h = new Date().getHours();
@@ -70,12 +106,21 @@ export default function Dashboard() {
           <button className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-neutral-400 hover:text-white transition-colors">
             <Bell className="w-4 h-4" />
           </button>
-          <GhostButton
-            onClick={() => setLocation("/subscribe")}
-            className="!bg-[var(--sf-gold)]/10 !text-[var(--sf-gold)] !border-[var(--sf-gold)]/30 hover:!bg-[var(--sf-gold)] hover:!text-[var(--sf-black)] text-xs font-bold !px-4 !py-2"
-          >
-            <Crown className="w-3.5 h-3.5 mr-1.5" /> Upgrade
-          </GhostButton>
+          {profileLoading ? null : isPremium ? (
+            <GhostButton
+              onClick={() => setLocation("/settings")}
+              className="!bg-[var(--sf-gold)]/10 !text-[var(--sf-gold)] !border-[var(--sf-gold)]/30 text-xs font-bold !px-4 !py-2"
+            >
+              <Crown className="w-3.5 h-3.5 mr-1.5" /> Premium
+            </GhostButton>
+          ) : (
+            <GhostButton
+              onClick={() => setLocation("/subscribe")}
+              className="!bg-[var(--sf-gold)]/10 !text-[var(--sf-gold)] !border-[var(--sf-gold)]/30 hover:!bg-[var(--sf-gold)] hover:!text-[var(--sf-black)] text-xs font-bold !px-4 !py-2"
+            >
+              <Crown className="w-3.5 h-3.5 mr-1.5" /> Upgrade
+            </GhostButton>
+          )}
         </div>
       </div>
 
@@ -153,7 +198,7 @@ export default function Dashboard() {
               >
                 <GlassCard className="p-5 h-full">
                   <p className="text-xs text-neutral-500 mb-1">{s.label}</p>
-                  <p className="text-2xl font-extrabold text-neutral-500">{s.value}</p>
+                  <p className={`text-2xl font-extrabold ${s.real ? "text-white" : "text-neutral-500"}`}>{s.value}</p>
                   <p className="text-[10px] text-neutral-600 mt-1">{s.note}</p>
                 </GlassCard>
               </FadeInUp>
@@ -184,20 +229,46 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* Upgrade banner */}
-        <GlassCard className="!border-[var(--sf-gold)]/20 bg-gradient-to-r from-[var(--sf-gold)]/10 to-[var(--sf-black)] p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div>
-            <p className="text-[var(--sf-gold)] text-xs font-bold uppercase tracking-widest mb-1">You're on the Free Plan</p>
-            <h3 className="text-lg font-extrabold text-white mb-1">Unlock unlimited content planning and AI generation</h3>
-            <p className="text-sm text-neutral-400">Upgrade to Pro — £49/mo. Cancel any time.</p>
-          </div>
-          <GoldButton
-            onClick={() => setLocation("/subscribe")}
-            className="px-6 flex-shrink-0"
-          >
-            See Plans <ArrowRight className="ml-2 w-4 h-4" />
-          </GoldButton>
-        </GlassCard>
+        {/* Plan banner — driven by the signed-in user's real plan state */}
+        {profileLoading ? (
+          <GlassCard className="p-6">
+            <p className="text-sm text-neutral-400">Loading your plan…</p>
+          </GlassCard>
+        ) : !profile ? (
+          <GlassCard className="p-6">
+            <p className="text-sm text-neutral-400">
+              We couldn&apos;t load your plan details. Refresh the page and try again.
+            </p>
+          </GlassCard>
+        ) : isPremium ? (
+          <GlassCard className="!border-[var(--sf-gold)]/20 bg-gradient-to-r from-[var(--sf-gold)]/10 to-[var(--sf-black)] p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <p className="text-[var(--sf-gold)] text-xs font-bold uppercase tracking-widest mb-1">You&apos;re on Premium</p>
+              <h3 className="text-lg font-extrabold text-white mb-1">Your Premium plan is active</h3>
+              <p className="text-sm text-neutral-400">Unlimited AI generations and the full post builder &amp; scheduler are included in your plan.</p>
+            </div>
+            <GoldButton
+              onClick={() => setLocation("/settings")}
+              className="px-6 flex-shrink-0"
+            >
+              Manage Plan <ArrowRight className="ml-2 w-4 h-4" />
+            </GoldButton>
+          </GlassCard>
+        ) : (
+          <GlassCard className="!border-[var(--sf-gold)]/20 bg-gradient-to-r from-[var(--sf-gold)]/10 to-[var(--sf-black)] p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <p className="text-[var(--sf-gold)] text-xs font-bold uppercase tracking-widest mb-1">You&apos;re on the Free plan</p>
+              <h3 className="text-lg font-extrabold text-white mb-1">Unlock unlimited content planning and AI generation</h3>
+              <p className="text-sm text-neutral-400">Upgrade to Pro — £49/mo. Cancel any time.</p>
+            </div>
+            <GoldButton
+              onClick={() => setLocation("/subscribe")}
+              className="px-6 flex-shrink-0"
+            >
+              See Plans <ArrowRight className="ml-2 w-4 h-4" />
+            </GoldButton>
+          </GlassCard>
+        )}
 
       </SfsContainer>
     </div>

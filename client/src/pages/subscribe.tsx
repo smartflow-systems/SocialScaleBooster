@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Check, Crown, Zap, Bot, BarChart3, Infinity, ArrowLeft, Star, Loader2 } from "lucide-react";
 import { useLocation } from "wouter";
+import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/lib/auth-context";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -69,11 +70,50 @@ const plans = [
   },
 ];
 
+interface UserProfile {
+  id: number;
+  username: string;
+  email: string;
+  businessName: string;
+  isPremium: boolean;
+  isAdmin: boolean;
+}
+
 export default function Subscribe() {
   const [, setLocation] = useLocation();
   const { user } = useAuth();
   const { toast } = useToast();
   const [loadingPlan, setLoadingPlan] = useState<string | null>(null);
+
+  // The "Current Plan" marker follows the signed-in user's real plan
+  // state, read from the same profile endpoint the Settings "Plan &
+  // Billing" section uses. Signed-out visitors have no current plan, so
+  // nothing is marked for them. Premium is a single state in the
+  // product (both paid tiers set isPremium and unlock the same
+  // features), so for a premium user both paid cards are their current
+  // plan state — the profile cannot, and does not claim to, distinguish
+  // Pro from Agency.
+  const { data: profile, isLoading: profileLoading } = useQuery<UserProfile | null>({
+    queryKey: ["/api/user/profile"],
+    enabled: !!user,
+  });
+  const planState: "free" | "premium" | null = !user
+    ? null
+    : profileLoading
+      ? null
+      : profile
+        ? profile.isPremium
+          ? "premium"
+          : "free"
+        : user.isPremium
+          ? "premium"
+          : "free";
+  const isCurrentPlan = (plan: (typeof plans)[0]) =>
+    planState === "free"
+      ? plan.id === "free"
+      : planState === "premium"
+        ? plan.stripePlan !== null
+        : false;
 
   const handleCta = async (plan: typeof plans[0]) => {
     if (!plan.stripePlan || plan.ctaDisabled) return;
@@ -170,13 +210,36 @@ export default function Subscribe() {
                     ))}
                   </ul>
 
-                  {plan.ctaDisabled ? (
+                  {isCurrentPlan(plan) ? (
                     <button
                       disabled
                       className="w-full py-4 text-base bg-white/5 text-neutral-500 border border-white/10 rounded-xl cursor-default"
                     >
-                      {plan.cta}
+                      Current Plan
                     </button>
+                  ) : plan.id === "free" ? (
+                    planState === "premium" ? (
+                      <button
+                        disabled
+                        className="w-full py-4 text-base bg-white/5 text-neutral-500 border border-white/10 rounded-xl cursor-default"
+                      >
+                        Free plan
+                      </button>
+                    ) : user ? (
+                      <button
+                        disabled
+                        className="w-full py-4 text-base bg-white/5 text-neutral-500 border border-white/10 rounded-xl cursor-default"
+                      >
+                        Loading…
+                      </button>
+                    ) : (
+                      <GoldButton
+                        onClick={() => setLocation("/login")}
+                        className="w-full py-4 text-base"
+                      >
+                        Get Started
+                      </GoldButton>
+                    )
                   ) : (
                     <GoldButton
                       onClick={() => handleCta(plan)}
