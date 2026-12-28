@@ -649,9 +649,13 @@ export default function Scheduler() {
     scrolledRef.current = true;
     el.scrollIntoView({ behavior: "smooth", block: "center" });
     setActiveHighlightId(highlightId);
+  }, [highlightId, isLoading, posts]);
+
+  useEffect(() => {
+    if (activeHighlightId === null || !posts.some((post) => post.id === activeHighlightId)) return;
     const timer = setTimeout(() => setActiveHighlightId(null), 2400);
     return () => clearTimeout(timer);
-  }, [highlightId, isLoading, posts]);
+  }, [activeHighlightId, posts]);
 
   const upcomingPosts = posts.filter(p => p.status === "scheduled" || p.status === "failed");
   const publishedPosts = posts.filter(p => p.status === "published")
@@ -667,10 +671,14 @@ export default function Scheduler() {
   });
 
   const createMutation = useMutation({
-    mutationFn: (data: FormData) => apiRequest("POST", "/api/scheduled-posts", data),
-    onSuccess: () => {
+    mutationFn: async (data: FormData) => {
+      const response = await apiRequest("POST", "/api/scheduled-posts", data);
+      return response.json() as Promise<ScheduledPost>;
+    },
+    onSuccess: (newPost) => {
       queryClient.invalidateQueries({ queryKey: ["/api/scheduled-posts"] });
       queryClient.invalidateQueries({ queryKey: ["/api/scheduled-posts/count"] });
+      setActiveHighlightId(newPost.id);
       form.reset();
       setShowForm(false);
       toast({ title: "Post scheduled", description: "Your post has been added to the queue." });
