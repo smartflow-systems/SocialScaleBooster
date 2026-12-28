@@ -324,8 +324,15 @@ export default function Landing() {
   const formRef = useRef<HTMLFormElement>(null);
   const [formSent, setFormSent] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const name = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+    const subject = encodeURIComponent(name ? `Website enquiry from ${name}` : "Website enquiry");
+    const body = encodeURIComponent(email ? `${message}\n\n— ${name} (${email})` : message);
+    window.location.href = `mailto:hello@smartflowsystems.co.uk?subject=${subject}&body=${body}`;
     setFormSent(true);
     formRef.current?.reset();
     setTimeout(() => setFormSent(false), 4000);
@@ -356,7 +363,9 @@ export default function Landing() {
               See the 30 Systems
             </GoldButton>
             <GhostButton
-              onClick={() => document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" })}
+              onClick={() => {
+                window.location.href = "/subscribe";
+              }}
               className="px-8 py-4 text-base rounded-full"
             >
               Pricing
@@ -663,7 +672,7 @@ export default function Landing() {
               <GhostButton
                 className="px-8 py-4 text-base"
                 onClick={() => {
-                  window.location.href = "/auth";
+                  window.location.href = "/login";
                 }}
               >
                 Start Free Trial
@@ -900,8 +909,8 @@ export default function Landing() {
                   <div className="w-14 h-14 rounded-full bg-[var(--sf-gold)]/10 border border-[var(--sf-gold)]/30 flex items-center justify-center mb-4">
                     <Check className="w-7 h-7 text-[var(--sf-gold)]" />
                   </div>
-                  <h3 className="text-xl font-bold mb-2">Message Sent!</h3>
-                  <p className="text-neutral-400 text-sm">We'll be in touch within one business day.</p>
+                  <h3 className="text-xl font-bold mb-2">Your email app should open</h3>
+                  <p className="text-neutral-400 text-sm">Your message is addressed to hello@smartflowsystems.co.uk — press send in your email app and we'll be in touch within one business day.</p>
                 </div>
               ) : (
                 <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
@@ -909,6 +918,7 @@ export default function Landing() {
                     <label className="block text-xs text-neutral-400 font-medium mb-1.5 uppercase tracking-widest">Name</label>
                     <input
                       type="text"
+                      name="name"
                       required
                       placeholder="Your full name"
                       className="w-full bg-[var(--sf-black)] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[var(--sf-gold)]/50 transition-colors"
@@ -918,6 +928,7 @@ export default function Landing() {
                     <label className="block text-xs text-neutral-400 font-medium mb-1.5 uppercase tracking-widest">Email</label>
                     <input
                       type="email"
+                      name="email"
                       required
                       placeholder="you@company.com"
                       className="w-full bg-[var(--sf-black)] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[var(--sf-gold)]/50 transition-colors"
@@ -926,6 +937,7 @@ export default function Landing() {
                   <div>
                     <label className="block text-xs text-neutral-400 font-medium mb-1.5 uppercase tracking-widest">Message</label>
                     <textarea
+                      name="message"
                       required
                       rows={5}
                       placeholder="Tell us about your project..."
@@ -935,6 +947,7 @@ export default function Landing() {
                   <GoldButton type="submit" className="w-full py-4 text-base">
                     Send Message <ArrowRight className="ml-2 w-4 h-4" />
                   </GoldButton>
+                  <p className="text-xs text-neutral-500 text-center">Send opens your email app, addressed to hello@smartflowsystems.co.uk.</p>
                 </form>
               )}
             </GlassCard>
