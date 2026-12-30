@@ -66,7 +66,6 @@ function SFSCircuitBackground() {
         width: "100%",
         height: "100%",
         zIndex: 0,
-        opacity: 0.4,
         pointerEvents: "none",
       }}
     />
@@ -137,8 +136,8 @@ function AppRoutes() {
 
   return (
     <div className="relative flex min-h-screen bg-[#171512]">
-      {/* Animated SFS circuit background — only on authenticated app pages */}
-      {user && isAppPath(location) && <SFSCircuitBackground />}
+      {/* Animated SFS circuit background — site-wide, behind all pages */}
+      <SFSCircuitBackground />
       {/* Sidebar only for authenticated app pages */}
       {user && isAppPath(location) && <AppSidebar />}
       {/* Global post-published notification listener */}
