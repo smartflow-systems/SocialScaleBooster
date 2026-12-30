@@ -197,15 +197,15 @@ export default function IntegrationWizard() {
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center">
                       <span className="text-xl mr-2">{platform.icon}</span>
-                      <h4 className="font-semibold text-white">{platform.name}</h4>
+                      <h4 className="font-semibold text-[#f3eee6]">{platform.name}</h4>
                     </div>
                     <Badge
                       className={
                         status === 'connected'
-                          ? 'bg-green-500 text-white'
+                          ? 'bg-green-500 text-[#f3eee6]'
                           : status === 'error'
-                          ? 'bg-red-500 text-white'
-                          : 'bg-gray-500 text-white'
+                          ? 'bg-red-500 text-[#f3eee6]'
+                          : 'bg-gray-500 text-[#f3eee6]'
                       }
                     >
                       {status === 'connected' ? (
@@ -225,7 +225,7 @@ export default function IntegrationWizard() {
                         <div key={account.id} className="bg-secondary-brown rounded p-2 text-sm">
                           <div className="flex items-center justify-between">
                             <div>
-                              <span className="text-white">{account.accountName}</span>
+                              <span className="text-[#f3eee6]">{account.accountName}</span>
                               {account.accountHandle && (
                                 <span className="text-neutral-gray ml-1">({account.accountHandle})</span>
                               )}
@@ -311,7 +311,7 @@ export default function IntegrationWizard() {
               ))}
             </div>
             <div className="text-center">
-              <h3 className="text-white font-semibold">{stepperSteps[currentStep - 1]?.title}</h3>
+              <h3 className="text-[#f3eee6] font-semibold">{stepperSteps[currentStep - 1]?.title}</h3>
               <p className="text-neutral-gray text-sm">{stepperSteps[currentStep - 1]?.description}</p>
             </div>
           </div>
@@ -320,7 +320,7 @@ export default function IntegrationWizard() {
           <Tabs value={currentStep.toString()} className="w-full">
             <TabsContent value="1" className="mt-0">
               <div className="space-y-4">
-                <h4 className="text-white font-semibold mb-4">Choose Platform to Connect</h4>
+                <h4 className="text-[#f3eee6] font-semibold mb-4">Choose Platform to Connect</h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {platforms.map((platform) => (
                     <div
@@ -335,7 +335,7 @@ export default function IntegrationWizard() {
                       <div className="flex items-start space-x-3">
                         <span className="text-2xl">{platform.icon}</span>
                         <div className="flex-1">
-                          <h5 className="text-white font-semibold">{platform.name}</h5>
+                          <h5 className="text-[#f3eee6] font-semibold">{platform.name}</h5>
                           <p className="text-sm text-neutral-gray mb-2">{platform.description}</p>
                           <div className="flex flex-wrap gap-1">
                             {platform.features.map((feature, idx) => (
@@ -361,30 +361,30 @@ export default function IntegrationWizard() {
 
             <TabsContent value="2" className="mt-0">
               <div className="space-y-4">
-                <h4 className="text-white font-semibold mb-4">
+                <h4 className="text-[#f3eee6] font-semibold mb-4">
                   Configure {platforms.find(p => p.value === selectedPlatform)?.name || selectedPlatform} Integration
                 </h4>
 
                 {/* Account Details */}
                 <div className="space-y-3">
                   <div>
-                    <Label className="text-white">Account Name *</Label>
+                    <Label className="text-[#f3eee6]">Account Name *</Label>
                     <Input
                       value={accountName}
                       onChange={(e) => setAccountName(e.target.value)}
                       placeholder="e.g., Main Store, Personal Brand"
-                      className="bg-secondary-brown border-secondary-brown text-white"
+                      className="bg-secondary-brown border-secondary-brown text-[#f3eee6]"
                     />
                     <p className="text-xs text-neutral-gray mt-1">A friendly name to identify this account</p>
                   </div>
 
                   <div>
-                    <Label className="text-white">Handle/Username (Optional)</Label>
+                    <Label className="text-[#f3eee6]">Handle/Username (Optional)</Label>
                     <Input
                       value={accountHandle}
                       onChange={(e) => setAccountHandle(e.target.value)}
                       placeholder="@username"
-                      className="bg-secondary-brown border-secondary-brown text-white"
+                      className="bg-secondary-brown border-secondary-brown text-[#f3eee6]"
                     />
                   </div>
                 </div>
@@ -393,10 +393,10 @@ export default function IntegrationWizard() {
                 <div className="bg-secondary-brown rounded-lg p-4 border border-accent-gold">
                   <div className="flex items-center space-x-2 mb-3">
                     <Shield className="w-5 h-5 text-accent-gold" />
-                    <h5 className="text-white font-semibold">API Authentication</h5>
+                    <h5 className="text-[#f3eee6] font-semibold">API Authentication</h5>
                   </div>
                   <p className="text-sm text-neutral-gray mb-4">
-                    Your API keys are encrypted using AES-256 and stored securely. SmartFlow AI will never share your credentials.
+                    Your API keys are encrypted using AES-256 and stored securely. SocialScaleBooster will never share your credentials.
                   </p>
                   <div className="space-y-3">
                     <div>
@@ -406,7 +406,7 @@ export default function IntegrationWizard() {
                         value={apiKey}
                         onChange={(e) => setApiKey(e.target.value)}
                         placeholder="Enter your API key"
-                        className="bg-primary-black border-secondary-brown text-white"
+                        className="bg-primary-black border-secondary-brown text-[#f3eee6]"
                       />
                     </div>
                     <div className="text-xs text-neutral-gray">
@@ -460,21 +460,21 @@ export default function IntegrationWizard() {
               <div className="w-12 h-12 bg-accent-gold rounded-lg flex items-center justify-center mx-auto mb-3">
                 <Zap className="w-6 h-6 text-primary-black" />
               </div>
-              <h5 className="text-white font-semibold mb-2">Automated Posting</h5>
+              <h5 className="text-[#f3eee6] font-semibold mb-2">Automated Posting</h5>
               <p className="text-sm text-neutral-gray">Schedule and publish content to your connected Facebook Pages</p>
             </div>
             <div className="text-center">
               <div className="w-12 h-12 bg-accent-gold rounded-lg flex items-center justify-center mx-auto mb-3">
                 <Link className="w-6 h-6 text-primary-black" />
               </div>
-              <h5 className="text-white font-semibold mb-2">Consistent Branding</h5>
+              <h5 className="text-[#f3eee6] font-semibold mb-2">Consistent Branding</h5>
               <p className="text-sm text-neutral-gray">Maintain consistent branding and messaging across your Facebook Pages</p>
             </div>
             <div className="text-center">
               <div className="w-12 h-12 bg-accent-gold rounded-lg flex items-center justify-center mx-auto mb-3">
                 <Shield className="w-6 h-6 text-primary-black" />
               </div>
-              <h5 className="text-white font-semibold mb-2">Secure Connection</h5>
+              <h5 className="text-[#f3eee6] font-semibold mb-2">Secure Connection</h5>
               <p className="text-sm text-neutral-gray">Enterprise-grade AES-256 encryption protects all your API keys and data</p>
             </div>
           </div>

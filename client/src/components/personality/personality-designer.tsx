@@ -95,7 +95,7 @@ export default function PersonalityDesigner() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {personalityPresets.map((preset, index) => (
               <div key={index} className="border border-secondary-brown rounded-lg p-4 hover:border-accent-gold transition-colors">
-                <h4 className="font-semibold text-white mb-2">{preset.name}</h4>
+                <h4 className="font-semibold text-[#f3eee6] mb-2">{preset.name}</h4>
                 <p className="text-sm text-neutral-gray mb-3">{preset.description}</p>
                 <Button 
                   size="sm" 
@@ -124,7 +124,7 @@ export default function PersonalityDesigner() {
             <div>
               <Label className="text-neutral-gray mb-2 block">Communication Tone</Label>
               <Select value={traits.tone} onValueChange={(value) => updateTrait('tone', value)}>
-                <SelectTrigger className="bg-secondary-brown border-secondary-brown text-white">
+                <SelectTrigger className="bg-secondary-brown border-secondary-brown text-[#f3eee6]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -258,7 +258,7 @@ export default function PersonalityDesigner() {
             {/* Preview Text */}
             <div className="bg-secondary-brown rounded-lg p-4 border border-accent-gold">
               <Label className="text-neutral-gray text-sm mb-2 block">Sample Message Preview:</Label>
-              <p className="text-white leading-relaxed">{previewText}</p>
+              <p className="text-[#f3eee6] leading-relaxed">{previewText}</p>
             </div>
 
             {/* Custom Message Testing */}
@@ -266,7 +266,7 @@ export default function PersonalityDesigner() {
               <Label className="text-neutral-gray mb-2 block">Test Custom Message</Label>
               <Textarea
                 placeholder="Enter a custom message to see how your personality would handle it..."
-                className="bg-secondary-brown border-secondary-brown text-white min-h-[100px]"
+                className="bg-secondary-brown border-secondary-brown text-[#f3eee6] min-h-[100px]"
                 onChange={(e) => setPreviewText(e.target.value)}
               />
             </div>
@@ -282,7 +282,7 @@ export default function PersonalityDesigner() {
 
             {/* Personality Stats */}
             <div className="border-t border-secondary-brown pt-4">
-              <h4 className="text-white font-semibold mb-2">Personality Analysis</h4>
+              <h4 className="text-[#f3eee6] font-semibold mb-2">Personality Analysis</h4>
               <div className="text-sm text-neutral-gray space-y-1">
                 <p>• Best for: {traits.creativity >= 70 ? 'Creative campaigns' : 'Professional content'}</p>
                 <p>• Engagement style: {traits.enthusiasm >= 70 ? 'High-energy interactions' : 'Measured responses'}</p>

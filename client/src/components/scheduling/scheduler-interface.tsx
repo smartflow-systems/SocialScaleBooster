@@ -77,7 +77,7 @@ export default function SchedulerInterface() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {scheduleTemplates.map((template, index) => (
               <div key={index} className="border border-secondary-brown rounded-lg p-4 hover:border-accent-gold transition-colors">
-                <h4 className="font-semibold text-white mb-2">{template.name}</h4>
+                <h4 className="font-semibold text-[#f3eee6] mb-2">{template.name}</h4>
                 <p className="text-sm text-neutral-gray mb-3">{template.description}</p>
                 <Button 
                   size="sm" 
@@ -111,7 +111,7 @@ export default function SchedulerInterface() {
                     onCheckedChange={() => toggleRule(rule.id)}
                   />
                   <div>
-                    <span className="text-white">
+                    <span className="text-[#f3eee6]">
                       If {rule.condition.replace('_', ' ')} {rule.condition === 'time' ? 'is' : '>'} {rule.value}
                       {rule.condition === 'engagement_rate' && '%'}, then {rule.action}
                     </span>
@@ -134,12 +134,12 @@ export default function SchedulerInterface() {
 
           {/* Add New Rule */}
           <div className="border-t border-secondary-brown pt-4">
-            <h4 className="text-white font-semibold mb-3">Create New Rule</h4>
+            <h4 className="text-[#f3eee6] font-semibold mb-3">Create New Rule</h4>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
               <div>
                 <Label className="text-neutral-gray">Condition</Label>
                 <Select value={newRule.condition} onValueChange={(value) => setNewRule({...newRule, condition: value})}>
-                  <SelectTrigger className="bg-secondary-brown border-secondary-brown text-white">
+                  <SelectTrigger className="bg-secondary-brown border-secondary-brown text-[#f3eee6]">
                     <SelectValue placeholder="Select condition" />
                   </SelectTrigger>
                   <SelectContent>
@@ -153,7 +153,7 @@ export default function SchedulerInterface() {
               <div>
                 <Label className="text-neutral-gray">Action</Label>
                 <Select value={newRule.action} onValueChange={(value) => setNewRule({...newRule, action: value})}>
-                  <SelectTrigger className="bg-secondary-brown border-secondary-brown text-white">
+                  <SelectTrigger className="bg-secondary-brown border-secondary-brown text-[#f3eee6]">
                     <SelectValue placeholder="Select action" />
                   </SelectTrigger>
                   <SelectContent>
@@ -170,7 +170,7 @@ export default function SchedulerInterface() {
                   value={newRule.value}
                   onChange={(e) => setNewRule({...newRule, value: e.target.value})}
                   placeholder="Enter value"
-                  className="bg-secondary-brown border-secondary-brown text-white"
+                  className="bg-secondary-brown border-secondary-brown text-[#f3eee6]"
                 />
               </div>
               <div className="flex items-end">
@@ -200,21 +200,21 @@ export default function SchedulerInterface() {
             <div className="flex items-center justify-between p-3 bg-secondary-brown rounded-lg">
               <div className="flex items-center space-x-3">
                 <div className="w-3 h-3 rounded-full bg-green-400"></div>
-                <span className="text-white">Peak Hours Posting</span>
+                <span className="text-[#f3eee6]">Peak Hours Posting</span>
               </div>
               <Badge className="bg-accent-gold text-primary-black">14:00 - 16:00</Badge>
             </div>
             <div className="flex items-center justify-between p-3 bg-secondary-brown rounded-lg">
               <div className="flex items-center space-x-3">
                 <div className="w-3 h-3 rounded-full bg-blue-400"></div>
-                <span className="text-white">Evening Engagement Boost</span>
+                <span className="text-[#f3eee6]">Evening Engagement Boost</span>
               </div>
               <Badge className="bg-accent-gold text-primary-black">19:00 - 21:00</Badge>
             </div>
             <div className="flex items-center justify-between p-3 bg-secondary-brown rounded-lg">
               <div className="flex items-center space-x-3">
                 <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
-                <span className="text-white">Night Mode Activation</span>
+                <span className="text-[#f3eee6]">Night Mode Activation</span>
               </div>
               <Badge className="bg-accent-gold text-primary-black">22:00</Badge>
             </div>

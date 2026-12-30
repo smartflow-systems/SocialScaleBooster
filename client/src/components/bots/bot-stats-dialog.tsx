@@ -48,7 +48,7 @@ export default function BotStatsDialog({ botId, children }: BotStatsDialogProps)
       {
         label: 'Engagement',
         data: stats?.weeklyData?.map((d: any) => d.engagement) || [],
-        borderColor: '#FFD700',
+        borderColor: '#f4c20d',
         backgroundColor: 'rgba(212, 175, 55, 0.1)',
         borderWidth: 3,
         tension: 0.4,
@@ -62,7 +62,7 @@ export default function BotStatsDialog({ botId, children }: BotStatsDialogProps)
       {
         label: 'Revenue ($)',
         data: stats?.weeklyData?.map((d: any) => parseFloat(d.revenue)) || [],
-        backgroundColor: '#FFD700',
+        backgroundColor: '#f4c20d',
         borderColor: '#8B6914',
         borderWidth: 1,
       }
@@ -75,14 +75,14 @@ export default function BotStatsDialog({ botId, children }: BotStatsDialogProps)
       legend: {
         position: 'top' as const,
         labels: {
-          color: '#FFFFFF'
+          color: '#f3eee6'
         }
       },
     },
     scales: {
       x: {
         ticks: {
-          color: '#888888'
+          color: '#a89e8d'
         },
         grid: {
           color: 'rgba(136, 136, 136, 0.1)'
@@ -90,7 +90,7 @@ export default function BotStatsDialog({ botId, children }: BotStatsDialogProps)
       },
       y: {
         ticks: {
-          color: '#888888'
+          color: '#a89e8d'
         },
         grid: {
           color: 'rgba(136, 136, 136, 0.1)'
@@ -176,7 +176,7 @@ export default function BotStatsDialog({ botId, children }: BotStatsDialogProps)
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm text-neutral-gray">Impressions</p>
-                      <p className="text-xl font-bold text-white">{stats?.impressions?.toLocaleString() || 0}</p>
+                      <p className="text-xl font-bold text-[#f3eee6]">{stats?.impressions?.toLocaleString() || 0}</p>
                     </div>
                     <Eye className="w-6 h-6 text-accent-gold" />
                   </div>
@@ -188,7 +188,7 @@ export default function BotStatsDialog({ botId, children }: BotStatsDialogProps)
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm text-neutral-gray">Clicks</p>
-                      <p className="text-xl font-bold text-white">{stats?.clicks?.toLocaleString() || 0}</p>
+                      <p className="text-xl font-bold text-[#f3eee6]">{stats?.clicks?.toLocaleString() || 0}</p>
                     </div>
                     <MousePointer className="w-6 h-6 text-accent-gold" />
                   </div>
@@ -206,7 +206,7 @@ export default function BotStatsDialog({ botId, children }: BotStatsDialogProps)
                     </div>
                     <div className="text-right">
                       <p className="text-xs text-neutral-gray">Status</p>
-                      <Badge className={`${stats?.status === 'active' ? 'bg-green-600' : 'bg-red-600'} text-white`}>
+                      <Badge className={`${stats?.status === 'active' ? 'bg-green-600' : 'bg-red-600'} text-[#f3eee6]`}>
                         {stats?.status || 'Unknown'}
                       </Badge>
                     </div>
@@ -246,7 +246,7 @@ export default function BotStatsDialog({ botId, children }: BotStatsDialogProps)
                   {stats?.topPosts?.map((post: any, index: number) => (
                     <div key={index} className="flex items-center justify-between p-3 bg-card-bg border border-secondary-brown rounded-lg">
                       <div className="flex-1">
-                        <p className="text-white font-medium">{post.content}</p>
+                        <p className="text-[#f3eee6] font-medium">{post.content}</p>
                         <p className="text-sm text-neutral-gray">{post.engagement} engagements</p>
                       </div>
                       <div className="text-right">
@@ -270,15 +270,15 @@ export default function BotStatsDialog({ botId, children }: BotStatsDialogProps)
                 <CardContent>
                   <div className="grid grid-cols-3 gap-4 text-center">
                     <div>
-                      <p className="text-2xl font-bold text-white">{stats.platformMetrics.followers?.toLocaleString()}</p>
+                      <p className="text-2xl font-bold text-[#f3eee6]">{stats.platformMetrics.followers?.toLocaleString()}</p>
                       <p className="text-sm text-neutral-gray">Followers</p>
                     </div>
                     <div>
-                      <p className="text-2xl font-bold text-white">{stats.platformMetrics.following?.toLocaleString()}</p>
+                      <p className="text-2xl font-bold text-[#f3eee6]">{stats.platformMetrics.following?.toLocaleString()}</p>
                       <p className="text-sm text-neutral-gray">Following</p>
                     </div>
                     <div>
-                      <p className="text-2xl font-bold text-white">{stats.platformMetrics.avgEngagementRate}</p>
+                      <p className="text-2xl font-bold text-[#f3eee6]">{stats.platformMetrics.avgEngagementRate}</p>
                       <p className="text-sm text-neutral-gray">Avg. Engagement</p>
                     </div>
                   </div>

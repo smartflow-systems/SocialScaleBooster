@@ -50,7 +50,7 @@ export default function AdvancedMetrics({ metrics }: AdvancedMetricsProps) {
       {
         label: 'Revenue (£)',
         data: revenueValues,
-        borderColor: '#FFD700',
+        borderColor: '#f4c20d',
         backgroundColor: 'rgba(212, 175, 55, 0.1)',
         borderWidth: 3,
         tension: 0.4,
@@ -64,7 +64,7 @@ export default function AdvancedMetrics({ metrics }: AdvancedMetricsProps) {
       {
         data: engagementValues,
         backgroundColor: [
-          '#FFD700',
+          '#f4c20d',
           '#8B6914',
           '#A0522D',
           '#CD853F',
@@ -81,18 +81,18 @@ export default function AdvancedMetrics({ metrics }: AdvancedMetricsProps) {
     plugins: {
       legend: {
         labels: {
-          color: '#FFFFFF',
+          color: '#f3eee6',
           font: { family: 'Inter', weight: 'bold' as const }
         }
       }
     },
     scales: {
       x: {
-        ticks: { color: '#888888', font: { family: 'Inter' } },
+        ticks: { color: '#a89e8d', font: { family: 'Inter' } },
         grid: { color: '#3E2723' }
       },
       y: {
-        ticks: { color: '#888888', font: { family: 'Inter' } },
+        ticks: { color: '#a89e8d', font: { family: 'Inter' } },
         grid: { color: '#3E2723' }
       }
     }
@@ -105,7 +105,7 @@ export default function AdvancedMetrics({ metrics }: AdvancedMetricsProps) {
       legend: {
         position: 'bottom' as const,
         labels: {
-          color: '#FFFFFF',
+          color: '#f3eee6',
           font: { family: 'Inter', weight: 'bold' as const },
           padding: 20
         }

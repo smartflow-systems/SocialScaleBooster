@@ -31,7 +31,7 @@ export class ErrorBoundary extends Component<Props, State> {
         <div
           style={{
             minHeight: "100vh",
-            background: "#0D0D0D",
+            background: "#171512",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -46,7 +46,7 @@ export class ErrorBoundary extends Component<Props, State> {
               maxWidth: 480,
               width: "100%",
               background: "#111",
-              border: "1px solid rgba(255,215,0,0.2)",
+              border: "1px solid rgba(244,194,13,0.2)",
               borderRadius: 16,
               padding: "2rem",
               textAlign: "center",
@@ -57,8 +57,8 @@ export class ErrorBoundary extends Component<Props, State> {
                 width: 48,
                 height: 48,
                 borderRadius: 12,
-                background: "rgba(255,215,0,0.1)",
-                border: "1px solid rgba(255,215,0,0.3)",
+                background: "rgba(244,194,13,0.1)",
+                border: "1px solid rgba(244,194,13,0.3)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -68,10 +68,10 @@ export class ErrorBoundary extends Component<Props, State> {
             >
               ⚠
             </div>
-            <h2 style={{ color: "#FFD700", fontWeight: 800, fontSize: "1.25rem", marginBottom: "0.5rem" }}>
+            <h2 style={{ color: "#f4c20d", fontWeight: 800, fontSize: "1.25rem", marginBottom: "0.5rem" }}>
               Something went wrong
             </h2>
-            <p style={{ color: "#9ca3af", fontSize: "0.875rem", marginBottom: "1.5rem" }}>
+            <p style={{ color: "#a89e8d", fontSize: "0.875rem", marginBottom: "1.5rem" }}>
               {this.state.error?.message || "An unexpected error occurred. Please refresh the page."}
             </p>
             <button
@@ -80,8 +80,8 @@ export class ErrorBoundary extends Component<Props, State> {
                 window.location.href = "/dashboard";
               }}
               style={{
-                background: "#FFD700",
-                color: "#0D0D0D",
+                background: "#f4c20d",
+                color: "#171512",
                 border: "none",
                 borderRadius: 10,
                 padding: "0.625rem 1.5rem",

@@ -2,7 +2,7 @@
  * GeneratedPostCard.tsx — SocialScaleBooster
  * Post-generation UX: copy caption, copy hashtags, open platform app.
  * Stack: React 18 + TypeScript + Tailwind CSS
- * Brand: Black #0D0D0D / Brown #3B2F2F / Gold #FFD700
+ * Brand: Black #171512 / Brown #3a352c / Gold #f4c20d
  */
 
 import React, { useCallback, useRef, useState } from 'react';
@@ -169,11 +169,11 @@ function CopyButton({ label, getText, className = '' }: CopyButtonProps) {
         'flex items-center justify-center gap-2',
         'min-h-[52px] px-5 rounded-xl',
         'text-base font-semibold transition-all duration-200 select-none',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD700] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D]',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4c20d] focus-visible:ring-offset-2 focus-visible:ring-offset-[#171512]',
         'active:scale-95',
         copied
-          ? 'bg-emerald-500 text-white border border-emerald-400'
-          : 'bg-[rgba(255,215,0,0.10)] text-[#FFD700] border border-[rgba(255,215,0,0.30)] hover:bg-[rgba(255,215,0,0.18)] hover:border-[rgba(255,215,0,0.60)]',
+          ? 'bg-emerald-500 text-[#f3eee6] border border-emerald-400'
+          : 'bg-[rgba(244,194,13,0.10)] text-[#f4c20d] border border-[rgba(244,194,13,0.30)] hover:bg-[rgba(244,194,13,0.18)] hover:border-[rgba(244,194,13,0.60)]',
         className,
       ].join(' ')}
     >
@@ -203,7 +203,7 @@ function PlatformBadge({ platform }: { platform: Platform }) {
   const cfg = PLATFORM_CONFIG[platform];
   return (
     <span
-      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide text-white"
+      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide text-[#f3eee6]"
       style={{ backgroundColor: cfg.hex }}
       aria-label={`Platform: ${cfg.label}`}
     >
@@ -219,7 +219,7 @@ function FirstCommentAccordion({ content }: { content: string }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="border border-[rgba(255,215,0,0.18)] rounded-xl overflow-hidden">
+    <div className="border border-[rgba(244,194,13,0.18)] rounded-xl overflow-hidden">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -230,17 +230,17 @@ function FirstCommentAccordion({ content }: { content: string }) {
           'text-sm font-semibold text-[#F5F5DC] text-left',
           'bg-[rgba(59,47,47,0.50)] hover:bg-[rgba(59,47,47,0.70)]',
           'transition-colors duration-200',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD700] focus-visible:ring-inset',
+          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4c20d] focus-visible:ring-inset',
         ].join(' ')}
       >
         <span className="flex items-center gap-2">
-          <svg className="w-4 h-4 text-[#FFD700] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <svg className="w-4 h-4 text-[#f4c20d] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
             <path fillRule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z" clipRule="evenodd"/>
           </svg>
           First Comment Hashtags
         </span>
         <svg
-          className={`w-4 h-4 text-[#FFD700] shrink-0 transition-transform duration-300 ${open ? 'rotate-180' : ''}`}
+          className={`w-4 h-4 text-[#f4c20d] shrink-0 transition-transform duration-300 ${open ? 'rotate-180' : ''}`}
           viewBox="0 0 20 20"
           fill="currentColor"
           aria-hidden="true"
@@ -253,7 +253,7 @@ function FirstCommentAccordion({ content }: { content: string }) {
         className={`overflow-hidden transition-all duration-300 ease-in-out ${open ? 'max-h-[400px] opacity-100' : 'max-h-0 opacity-0'}`}
         aria-hidden={!open}
       >
-        <div className="px-4 py-3 bg-[rgba(13,13,13,0.40)] border-t border-[rgba(255,215,0,0.12)]">
+        <div className="px-4 py-3 bg-[rgba(23,21,18,0.40)] border-t border-[rgba(244,194,13,0.12)]">
           <p className="text-sm text-[rgba(245,245,220,0.70)] leading-relaxed whitespace-pre-wrap break-words font-mono">
             {content}
           </p>
@@ -293,7 +293,7 @@ export default function GeneratedPostCard({
       className={[
         'relative w-full max-w-lg mx-auto',
         'rounded-2xl overflow-hidden',
-        'border border-[rgba(255,215,0,0.20)]',
+        'border border-[rgba(244,194,13,0.20)]',
         'bg-[rgba(59,47,47,0.65)]',
         'shadow-[0_8px_32px_rgba(0,0,0,0.40),inset_0_1px_0_rgba(255,255,255,0.08)]',
         'animate-[slideUp_0.45s_cubic-bezier(0.4,0,0.2,1)_both]',
@@ -309,7 +309,7 @@ export default function GeneratedPostCard({
       <div
         className="absolute inset-x-0 top-0 h-[2px]"
         style={{
-          background: `linear-gradient(90deg, transparent, ${cfg.hex}99, #FFD700, ${cfg.hex}99, transparent)`,
+          background: `linear-gradient(90deg, transparent, ${cfg.hex}99, #f4c20d, ${cfg.hex}99, transparent)`,
         }}
         aria-hidden="true"
       />
@@ -328,7 +328,7 @@ export default function GeneratedPostCard({
         <div>
           <label
             htmlFor="ssb-caption"
-            className="block text-xs font-semibold text-[#FFD700] uppercase tracking-widest mb-2"
+            className="block text-xs font-semibold text-[#f4c20d] uppercase tracking-widest mb-2"
           >
             Caption
           </label>
@@ -342,12 +342,12 @@ export default function GeneratedPostCard({
             rows={5}
             className={[
               'w-full resize-none rounded-xl px-4 py-3',
-              'bg-[rgba(13,13,13,0.50)] border border-[rgba(255,215,0,0.18)]',
+              'bg-[rgba(23,21,18,0.50)] border border-[rgba(244,194,13,0.18)]',
               'text-[#F5F5DC] text-base leading-relaxed',
-              'selection:bg-[rgba(255,215,0,0.35)] selection:text-[#0D0D0D]',
-              'focus:outline-none focus:border-[rgba(255,215,0,0.55)] focus:ring-1 focus:ring-[rgba(255,215,0,0.30)]',
+              'selection:bg-[rgba(244,194,13,0.35)] selection:text-[#171512]',
+              'focus:outline-none focus:border-[rgba(244,194,13,0.55)] focus:ring-1 focus:ring-[rgba(244,194,13,0.30)]',
               'transition-colors duration-200 cursor-text',
-              'scrollbar-thin scrollbar-thumb-[rgba(255,215,0,0.25)] scrollbar-track-transparent',
+              'scrollbar-thin scrollbar-thumb-[rgba(244,194,13,0.25)] scrollbar-track-transparent',
             ].join(' ')}
             aria-label="Generated caption — click to select all"
           />
@@ -357,18 +357,18 @@ export default function GeneratedPostCard({
         <div>
           <label
             htmlFor="ssb-hashtags"
-            className="block text-xs font-semibold text-[#FFD700] uppercase tracking-widest mb-2"
+            className="block text-xs font-semibold text-[#f4c20d] uppercase tracking-widest mb-2"
           >
             Hashtags
           </label>
           <div
             id="ssb-hashtags"
-            className="flex flex-wrap gap-2 p-3 rounded-xl bg-[rgba(13,13,13,0.40)] border border-[rgba(255,215,0,0.12)]"
+            className="flex flex-wrap gap-2 p-3 rounded-xl bg-[rgba(23,21,18,0.40)] border border-[rgba(244,194,13,0.12)]"
           >
             {hashtags.map((tag) => (
               <span
                 key={tag}
-                className="px-3 py-1 rounded-full text-sm font-medium bg-[rgba(255,215,0,0.10)] border border-[rgba(255,215,0,0.25)] text-[#FFD700]"
+                className="px-3 py-1 rounded-full text-sm font-medium bg-[rgba(244,194,13,0.10)] border border-[rgba(244,194,13,0.25)] text-[#f4c20d]"
               >
                 {tag.startsWith('#') ? tag : `#${tag}`}
               </span>
@@ -389,10 +389,10 @@ export default function GeneratedPostCard({
           className={[
             'w-full flex items-center justify-center gap-3',
             'min-h-[56px] px-5 rounded-xl',
-            'text-base font-bold text-white',
+            'text-base font-bold text-[#f3eee6]',
             'transition-all duration-200 active:scale-95',
             'shadow-lg hover:shadow-xl hover:-translate-y-0.5',
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD700] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D]',
+            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4c20d] focus-visible:ring-offset-2 focus-visible:ring-offset-[#171512]',
           ].join(' ')}
           style={{
             background: `linear-gradient(135deg, ${cfg.hex}, ${cfg.hex}cc)`,
@@ -416,7 +416,7 @@ export default function GeneratedPostCard({
         {/* ── Divider ── */}
         <div
           className="h-px"
-          style={{ background: 'linear-gradient(90deg, transparent, rgba(255,215,0,0.20), transparent)' }}
+          style={{ background: 'linear-gradient(90deg, transparent, rgba(244,194,13,0.20), transparent)' }}
           aria-hidden="true"
         />
 
@@ -429,12 +429,12 @@ export default function GeneratedPostCard({
             'w-full flex items-center justify-center gap-2',
             'min-h-[52px] px-5 rounded-xl',
             'text-base font-semibold',
-            'border border-[rgba(255,215,0,0.30)]',
-            'bg-[rgba(255,215,0,0.08)] text-[#FFD700]',
-            'hover:bg-[rgba(255,215,0,0.15)] hover:border-[rgba(255,215,0,0.55)]',
+            'border border-[rgba(244,194,13,0.30)]',
+            'bg-[rgba(244,194,13,0.08)] text-[#f4c20d]',
+            'hover:bg-[rgba(244,194,13,0.15)] hover:border-[rgba(244,194,13,0.55)]',
             'disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none',
             'active:scale-95 transition-all duration-200',
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD700] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D]',
+            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4c20d] focus-visible:ring-offset-2 focus-visible:ring-offset-[#171512]',
           ].join(' ')}
           aria-label={isLoading ? 'Generating new caption…' : 'Regenerate caption'}
           aria-busy={isLoading}

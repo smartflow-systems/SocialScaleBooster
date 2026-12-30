@@ -99,7 +99,7 @@ export default function SpaceBackground() {
           node.x, node.y, 0,
           node.x, node.y, nodeRadius * 3.5
         );
-        gradient.addColorStop(0, `rgba(255, 215, 0, ${nodeAlpha})`);
+        gradient.addColorStop(0, `rgba(244, 194, 13, ${nodeAlpha})`);
         gradient.addColorStop(0.4, `rgba(255, 190, 0, ${nodeAlpha * 0.4})`);
         gradient.addColorStop(1, `rgba(255, 190, 0, 0)`);
 

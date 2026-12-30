@@ -138,19 +138,19 @@ export default function AccountManager() {
     switch (status) {
       case "active":
         return (
-          <Badge className="bg-green-500 text-white">
+          <Badge className="bg-green-500 text-[#f3eee6]">
             <Check className="w-3 h-3 mr-1" /> Active
           </Badge>
         );
       case "error":
         return (
-          <Badge className="bg-red-500 text-white">
+          <Badge className="bg-red-500 text-[#f3eee6]">
             <AlertCircle className="w-3 h-3 mr-1" /> Error
           </Badge>
         );
       default:
         return (
-          <Badge className="bg-gray-500 text-white">Disconnected</Badge>
+          <Badge className="bg-gray-500 text-[#f3eee6]">Disconnected</Badge>
         );
     }
   };
@@ -200,17 +200,17 @@ export default function AccountManager() {
 
             <div className="space-y-4 mt-4">
               <div>
-                <Label className="text-white">Platform</Label>
+                <Label className="text-[#f3eee6]">Platform</Label>
                 <Select
                   value={newAccount.platform}
                   onValueChange={(value) => setNewAccount({ ...newAccount, platform: value })}
                 >
-                  <SelectTrigger className="bg-secondary-brown border-secondary-brown text-white">
+                  <SelectTrigger className="bg-secondary-brown border-secondary-brown text-[#f3eee6]">
                     <SelectValue placeholder="Select platform" />
                   </SelectTrigger>
                   <SelectContent className="bg-card-bg border-secondary-brown">
                     {platforms.map((platform) => (
-                      <SelectItem key={platform.value} value={platform.value} className="text-white">
+                      <SelectItem key={platform.value} value={platform.value} className="text-[#f3eee6]">
                         {platform.label}
                       </SelectItem>
                     ))}
@@ -219,42 +219,42 @@ export default function AccountManager() {
               </div>
 
               <div>
-                <Label className="text-white">Account Name</Label>
+                <Label className="text-[#f3eee6]">Account Name</Label>
                 <Input
                   value={newAccount.accountName}
                   onChange={(e) => setNewAccount({ ...newAccount, accountName: e.target.value })}
                   placeholder="e.g., Main Store, Personal Brand"
-                  className="bg-secondary-brown border-secondary-brown text-white"
+                  className="bg-secondary-brown border-secondary-brown text-[#f3eee6]"
                 />
                 <p className="text-xs text-neutral-gray mt-1">A friendly name to identify this account</p>
               </div>
 
               <div>
-                <Label className="text-white">Handle/Username (Optional)</Label>
+                <Label className="text-[#f3eee6]">Handle/Username (Optional)</Label>
                 <Input
                   value={newAccount.accountHandle}
                   onChange={(e) => setNewAccount({ ...newAccount, accountHandle: e.target.value })}
                   placeholder="@username"
-                  className="bg-secondary-brown border-secondary-brown text-white"
+                  className="bg-secondary-brown border-secondary-brown text-[#f3eee6]"
                 />
               </div>
 
               <div className="bg-secondary-brown rounded-lg p-4 border border-accent-gold">
                 <div className="flex items-center space-x-2 mb-3">
                   <Shield className="w-5 h-5 text-accent-gold" />
-                  <h5 className="text-white font-semibold">API Credentials</h5>
+                  <h5 className="text-[#f3eee6] font-semibold">API Credentials</h5>
                 </div>
                 <p className="text-sm text-neutral-gray mb-3">
                   Your credentials are encrypted and stored securely using AES-256 encryption.
                 </p>
                 <div>
-                  <Label className="text-white">API Key / Access Token</Label>
+                  <Label className="text-[#f3eee6]">API Key / Access Token</Label>
                   <Input
                     type="password"
                     value={newAccount.apiKey}
                     onChange={(e) => setNewAccount({ ...newAccount, apiKey: e.target.value })}
                     placeholder="Enter your API key"
-                    className="bg-primary-black border-secondary-brown text-white"
+                    className="bg-primary-black border-secondary-brown text-[#f3eee6]"
                   />
                 </div>
               </div>
@@ -295,7 +295,7 @@ export default function AccountManager() {
         <Card className="bg-card-bg border-secondary-brown">
           <CardContent className="p-8 text-center">
             <Users className="w-12 h-12 text-neutral-gray mx-auto mb-4" />
-            <h3 className="text-white font-semibold text-lg mb-2">No Accounts Connected</h3>
+            <h3 className="text-[#f3eee6] font-semibold text-lg mb-2">No Accounts Connected</h3>
             <p className="text-neutral-gray mb-4">
               Connect your Facebook Pages to get started. Other platforms are not yet available.
             </p>
@@ -313,7 +313,7 @@ export default function AccountManager() {
           {Object.entries(accountsByPlatform).map(([platform, platformAccounts]) => (
             <Card key={platform} className="bg-card-bg border-secondary-brown">
               <CardHeader className="pb-3">
-                <CardTitle className="text-white flex items-center text-lg">
+                <CardTitle className="text-[#f3eee6] flex items-center text-lg">
                   <span className="mr-2">{platformInfo[platform]?.name || platform}</span>
                   <Badge variant="secondary" className="bg-secondary-brown text-accent-gold">
                     {platformAccounts.length} account{platformAccounts.length !== 1 ? "s" : ""}
@@ -328,7 +328,7 @@ export default function AccountManager() {
                   >
                     <div className="flex items-center justify-between">
                       <div>
-                        <h4 className="text-white font-semibold">{account.accountName}</h4>
+                        <h4 className="text-[#f3eee6] font-semibold">{account.accountName}</h4>
                         {account.accountHandle && (
                           <p className="text-neutral-gray text-sm">{account.accountHandle}</p>
                         )}
@@ -374,7 +374,7 @@ export default function AccountManager() {
                           <Button
                             size="sm"
                             variant="outline"
-                            className="border-red-500 text-red-500 hover:bg-red-500 hover:text-white"
+                            className="border-red-500 text-red-500 hover:bg-red-500 hover:text-[#f3eee6]"
                           >
                             <Trash2 className="w-3 h-3 mr-1" />
                             Remove
@@ -382,18 +382,18 @@ export default function AccountManager() {
                         </AlertDialogTrigger>
                         <AlertDialogContent className="bg-card-bg border-secondary-brown">
                           <AlertDialogHeader>
-                            <AlertDialogTitle className="text-white">Remove Account?</AlertDialogTitle>
+                            <AlertDialogTitle className="text-[#f3eee6]">Remove Account?</AlertDialogTitle>
                             <AlertDialogDescription className="text-neutral-gray">
                               This will disconnect "{account.accountName}" and unlink it from any bots using this account.
                               The bots will continue to work but won't have account credentials attached.
                             </AlertDialogDescription>
                           </AlertDialogHeader>
                           <AlertDialogFooter>
-                            <AlertDialogCancel className="bg-secondary-brown border-secondary-brown text-white">
+                            <AlertDialogCancel className="bg-secondary-brown border-secondary-brown text-[#f3eee6]">
                               Cancel
                             </AlertDialogCancel>
                             <AlertDialogAction
-                              className="bg-red-500 text-white hover:bg-red-600"
+                              className="bg-red-500 text-[#f3eee6] hover:bg-red-600"
                               onClick={() => handleDeleteAccount(account)}
                             >
                               Remove Account
@@ -423,21 +423,21 @@ export default function AccountManager() {
           {selectedAccount && (
             <div className="space-y-4 mt-4">
               <div>
-                <Label className="text-white">Account Name</Label>
+                <Label className="text-[#f3eee6]">Account Name</Label>
                 <Input
                   value={selectedAccount.accountName}
                   onChange={(e) => setSelectedAccount({ ...selectedAccount, accountName: e.target.value })}
-                  className="bg-secondary-brown border-secondary-brown text-white"
+                  className="bg-secondary-brown border-secondary-brown text-[#f3eee6]"
                 />
               </div>
 
               <div>
-                <Label className="text-white">Handle/Username</Label>
+                <Label className="text-[#f3eee6]">Handle/Username</Label>
                 <Input
                   value={selectedAccount.accountHandle || ""}
                   onChange={(e) => setSelectedAccount({ ...selectedAccount, accountHandle: e.target.value })}
                   placeholder="@username"
-                  className="bg-secondary-brown border-secondary-brown text-white"
+                  className="bg-secondary-brown border-secondary-brown text-[#f3eee6]"
                 />
               </div>
 

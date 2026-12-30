@@ -68,7 +68,7 @@ export default function BotCard({ bot }: BotCardProps) {
           <div className="w-12 h-12 bg-accent-gold rounded-lg flex items-center justify-center">
             {getPlatformIcon(bot.platform)}
           </div>
-          <Badge className={`${getStatusColor(bot.status)} text-white text-xs font-semibold`}>
+          <Badge className={`${getStatusColor(bot.status)} text-[#f3eee6] text-xs font-semibold`}>
             {bot.status?.charAt(0).toUpperCase() + bot.status?.slice(1) || 'Active'}
           </Badge>
         </div>
@@ -85,7 +85,7 @@ export default function BotCard({ bot }: BotCardProps) {
           <Button
             onClick={handleStatusToggle}
             disabled
-            className={`flex-1 ${bot.status === 'active' ? 'bg-yellow-600' : 'bg-green-600'} text-white opacity-50 cursor-not-allowed`}
+            className={`flex-1 ${bot.status === 'active' ? 'bg-yellow-600' : 'bg-green-600'} text-[#f3eee6] opacity-50 cursor-not-allowed`}
           >
             {bot.status === 'active' ? (
               <>
@@ -102,7 +102,7 @@ export default function BotCard({ bot }: BotCardProps) {
           <Button
             onClick={() => updateStatusMutation.mutate('stopped')}
             disabled
-            className="bg-red-600 text-white opacity-50 cursor-not-allowed"
+            className="bg-red-600 text-[#f3eee6] opacity-50 cursor-not-allowed"
           >
             <Square className="w-4 h-4" />
           </Button>

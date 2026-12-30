@@ -87,7 +87,7 @@ export default function RealtimeDashboard({ className }: RealtimeDashboardProps)
             <div className="flex items-center space-x-3">
               {getConnectionStatusIcon()}
               <div>
-                <div className="text-sm font-semibold text-white">
+                <div className="text-sm font-semibold text-[#f3eee6]">
                   Real-time Analytics {getConnectionStatusText()}
                 </div>
                 <div className="text-xs text-neutral-gray">
@@ -197,7 +197,7 @@ export default function RealtimeDashboard({ className }: RealtimeDashboardProps)
       {/* Recent Activity Feed */}
       <Card className="bg-card-bg border-secondary-brown">
         <CardHeader>
-          <CardTitle className="text-white flex items-center gap-2">
+          <CardTitle className="text-[#f3eee6] flex items-center gap-2">
             <Activity className="w-5 h-5 text-accent-gold" />
             Live Activity Feed
             {isConnected && (

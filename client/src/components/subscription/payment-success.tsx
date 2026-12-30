@@ -29,18 +29,18 @@ export default function PaymentSuccess({ type, onContinue }: PaymentSuccessProps
           <div className="space-y-6">
             {/* Success Icon */}
             <div className="mx-auto w-16 h-16 bg-green-500 rounded-full flex items-center justify-center">
-              <CheckCircle className="w-8 h-8 text-white" />
+              <CheckCircle className="w-8 h-8 text-[#f3eee6]" />
             </div>
 
             {/* Success Message */}
             <div className="space-y-2">
-              <h2 className="text-2xl font-bold text-white">
-                {type === "subscription" ? "Welcome to SmartFlow AI Pro!" : "Payment Successful!"}
+              <h2 className="text-2xl font-bold text-[#f3eee6]">
+                {type === "subscription" ? "Welcome to SocialScaleBooster Pro!" : "Payment Successful!"}
               </h2>
               <p className="text-neutral-gray">
                 {type === "subscription" 
                   ? "Your Pro subscription is now active. You now have access to unlimited bots, premium templates, and advanced analytics."
-                  : "Your purchase has been processed successfully. Thank you for choosing SmartFlow AI!"
+                  : "Your purchase has been processed successfully. Thank you for choosing SocialScaleBooster!"
                 }
               </p>
             </div>

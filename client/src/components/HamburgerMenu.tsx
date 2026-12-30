@@ -135,7 +135,7 @@ export default function HamburgerMenuSidebar({ isOpen, onClose }: HamburgerMenuS
             <Bot className="w-6 h-6 text-primary-black" />
           </div>
           <div>
-            <h1 className="text-accent-gold font-bold text-sm">SmartFlow AI</h1>
+            <h1 className="text-accent-gold font-bold text-sm">SocialScaleBooster</h1>
             <p className="text-xs text-neutral-gray">Social Automation</p>
           </div>
         </div>

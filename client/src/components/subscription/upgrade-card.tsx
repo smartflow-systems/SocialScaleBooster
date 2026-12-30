@@ -30,7 +30,7 @@ export default function UpgradeCard() {
           <Crown className="w-5 h-5" />
           Unlock Pro Features
         </CardTitle>
-        <div className="text-2xl font-bold text-white">
+        <div className="text-2xl font-bold text-[#f3eee6]">
           £49<span className="text-lg text-neutral-gray">/month</span>
         </div>
       </CardHeader>
@@ -39,25 +39,25 @@ export default function UpgradeCard() {
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <Check className="w-4 h-4 text-accent-gold" />
-            <span className="text-white font-medium">Unlimited bots</span>
+            <span className="text-[#f3eee6] font-medium">Unlimited bots</span>
             <Infinity className="w-4 h-4 text-accent-gold" />
           </div>
           <div className="flex items-center gap-2">
             <Check className="w-4 h-4 text-accent-gold" />
-            <span className="text-white font-medium">Advanced analytics</span>
+            <span className="text-[#f3eee6] font-medium">Advanced analytics</span>
             <BarChart3 className="w-4 h-4 text-accent-gold" />
           </div>
           <div className="flex items-center gap-2">
             <Check className="w-4 h-4 text-accent-gold" />
-            <span className="text-white font-medium">Premium templates</span>
+            <span className="text-[#f3eee6] font-medium">Premium templates</span>
           </div>
           <div className="flex items-center gap-2">
             <Check className="w-4 h-4 text-accent-gold" />
-            <span className="text-white font-medium">Priority support</span>
+            <span className="text-[#f3eee6] font-medium">Priority support</span>
           </div>
           <div className="flex items-center gap-2">
             <Check className="w-4 h-4 text-accent-gold" />
-            <span className="text-white font-medium">Advanced scheduling</span>
+            <span className="text-[#f3eee6] font-medium">Advanced scheduling</span>
             <Zap className="w-4 h-4 text-accent-gold" />
           </div>
         </div>

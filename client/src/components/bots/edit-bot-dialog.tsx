@@ -115,12 +115,12 @@ export default function EditBotDialog({ bot, children }: EditBotDialogProps) {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-white">Bot Name</FormLabel>
+                  <FormLabel className="text-[#f3eee6]">Bot Name</FormLabel>
                   <FormControl>
                     <Input
                       {...field}
                       placeholder="Enter bot name"
-                      className="bg-dark-brown border-secondary-brown text-white placeholder:text-neutral-gray focus:border-accent-gold"
+                      className="bg-dark-brown border-secondary-brown text-[#f3eee6] placeholder:text-neutral-gray focus:border-accent-gold"
                     />
                   </FormControl>
                   <FormMessage />
@@ -133,12 +133,12 @@ export default function EditBotDialog({ bot, children }: EditBotDialogProps) {
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-white">Description</FormLabel>
+                  <FormLabel className="text-[#f3eee6]">Description</FormLabel>
                   <FormControl>
                     <Textarea
                       {...field}
                       placeholder="Describe what your bot does..."
-                      className="bg-dark-brown border-secondary-brown text-white placeholder:text-neutral-gray focus:border-accent-gold min-h-[100px]"
+                      className="bg-dark-brown border-secondary-brown text-[#f3eee6] placeholder:text-neutral-gray focus:border-accent-gold min-h-[100px]"
                     />
                   </FormControl>
                   <FormMessage />
@@ -151,27 +151,27 @@ export default function EditBotDialog({ bot, children }: EditBotDialogProps) {
               name="platform"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-white">Platform</FormLabel>
+                  <FormLabel className="text-[#f3eee6]">Platform</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
-                      <SelectTrigger className="bg-dark-brown border-secondary-brown text-white focus:border-accent-gold">
+                      <SelectTrigger className="bg-dark-brown border-secondary-brown text-[#f3eee6] focus:border-accent-gold">
                         <SelectValue placeholder="Select a platform" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent className="bg-dark-brown border-secondary-brown">
-                      <SelectItem value="tiktok" className="text-white hover:bg-secondary-brown">
+                      <SelectItem value="tiktok" className="text-[#f3eee6] hover:bg-secondary-brown">
                         TikTok (not yet available)
                       </SelectItem>
-                      <SelectItem value="instagram" className="text-white hover:bg-secondary-brown">
+                      <SelectItem value="instagram" className="text-[#f3eee6] hover:bg-secondary-brown">
                         Instagram (not yet available)
                       </SelectItem>
-                      <SelectItem value="facebook" className="text-white hover:bg-secondary-brown">
+                      <SelectItem value="facebook" className="text-[#f3eee6] hover:bg-secondary-brown">
                         Facebook
                       </SelectItem>
-                      <SelectItem value="twitter" className="text-white hover:bg-secondary-brown">
+                      <SelectItem value="twitter" className="text-[#f3eee6] hover:bg-secondary-brown">
                         Twitter (not yet available)
                       </SelectItem>
-                      <SelectItem value="youtube" className="text-white hover:bg-secondary-brown">
+                      <SelectItem value="youtube" className="text-[#f3eee6] hover:bg-secondary-brown">
                         YouTube (not yet available)
                       </SelectItem>
                     </SelectContent>
@@ -184,7 +184,7 @@ export default function EditBotDialog({ bot, children }: EditBotDialogProps) {
             {/* Social Account Selector */}
             {selectedPlatform && (
               <div className="space-y-2">
-                <Label className="text-white flex items-center">
+                <Label className="text-[#f3eee6] flex items-center">
                   <Link className="w-4 h-4 mr-2 text-accent-gold" />
                   Linked Social Account
                 </Label>
@@ -193,18 +193,18 @@ export default function EditBotDialog({ bot, children }: EditBotDialogProps) {
                   <div className="h-10 bg-secondary-brown rounded animate-pulse" />
                 ) : hasAccountsForPlatform ? (
                   <Select value={socialAccountId} onValueChange={setSocialAccountId}>
-                    <SelectTrigger className="bg-dark-brown border-secondary-brown text-white focus:border-accent-gold">
+                    <SelectTrigger className="bg-dark-brown border-secondary-brown text-[#f3eee6] focus:border-accent-gold">
                       <SelectValue placeholder="Select account (optional)" />
                     </SelectTrigger>
                     <SelectContent className="bg-dark-brown border-secondary-brown">
-                      <SelectItem value="" className="text-white hover:bg-secondary-brown">
+                      <SelectItem value="" className="text-[#f3eee6] hover:bg-secondary-brown">
                         No account linked
                       </SelectItem>
                       {platformAccounts.map((account: SocialAccount) => (
                         <SelectItem
                           key={account.id}
                           value={account.id.toString()}
-                          className="text-white hover:bg-secondary-brown"
+                          className="text-[#f3eee6] hover:bg-secondary-brown"
                         >
                           <div className="flex items-center">
                             <span>{account.accountName}</span>
@@ -245,7 +245,7 @@ export default function EditBotDialog({ bot, children }: EditBotDialogProps) {
                 type="button"
                 variant="outline"
                 onClick={() => setOpen(false)}
-                className="flex-1 border-secondary-brown text-neutral-gray hover:bg-secondary-brown hover:text-white"
+                className="flex-1 border-secondary-brown text-neutral-gray hover:bg-secondary-brown hover:text-[#f3eee6]"
               >
                 Cancel
               </Button>

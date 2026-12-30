@@ -129,14 +129,14 @@ function AppRoutes() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#0D0D0D] flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-[#FFD700]/30 border-t-[#FFD700] rounded-full animate-spin" />
+      <div className="min-h-screen bg-[#171512] flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-[#f4c20d]/30 border-t-[#f4c20d] rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="relative flex min-h-screen bg-[#0D0D0D]">
+    <div className="relative flex min-h-screen bg-[#171512]">
       {/* Animated SFS circuit background — only on authenticated app pages */}
       {user && isAppPath(location) && <SFSCircuitBackground />}
       {/* Sidebar only for authenticated app pages */}

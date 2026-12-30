@@ -186,7 +186,7 @@ function Selector<T extends string>({
   return (
     <div className="flex flex-col gap-1.5">
       <label
-        style={{ color: "#FFD700" }}
+        style={{ color: "#f4c20d" }}
         className="text-xs font-semibold uppercase tracking-widest"
       >
         {label}
@@ -201,14 +201,14 @@ function Selector<T extends string>({
               style={
                 selected
                   ? {
-                      backgroundColor: "#FFD700",
-                      color: "#0D0D0D",
-                      borderColor: "#FFD700",
+                      backgroundColor: "#f4c20d",
+                      color: "#171512",
+                      borderColor: "#f4c20d",
                     }
                   : {
                       backgroundColor: "transparent",
                       color: "#d1d5db",
-                      borderColor: "#3B2F2F",
+                      borderColor: "#3a352c",
                     }
               }
               className="px-4 py-2 rounded-md border text-sm font-medium transition-all duration-200 hover:border-yellow-500 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:ring-offset-1 focus:ring-offset-transparent"
@@ -238,7 +238,7 @@ function Cursor({ visible }: CursorProps) {
   if (!visible) return null;
   return (
     <span
-      style={{ backgroundColor: "#FFD700" }}
+      style={{ backgroundColor: "#f4c20d" }}
       className={`inline-block w-0.5 h-4 ml-0.5 align-middle transition-opacity duration-100 ${on ? "opacity-100" : "opacity-0"}`}
     />
   );
@@ -314,7 +314,7 @@ const LiveCaptionDemo: React.FC = () => {
 
   return (
     <section
-      style={{ backgroundColor: "#0D0D0D", borderColor: "#3B2F2F" }}
+      style={{ backgroundColor: "#171512", borderColor: "#3a352c" }}
       className="rounded-2xl border p-6 sm:p-8 max-w-2xl mx-auto font-sans shadow-2xl"
       aria-label="Live Caption Preview Demo"
     >
@@ -322,21 +322,21 @@ const LiveCaptionDemo: React.FC = () => {
       <div className="mb-6">
         <div className="flex items-center gap-2 mb-1">
           <span
-            style={{ backgroundColor: "#FFD700" }}
+            style={{ backgroundColor: "#f4c20d" }}
             className="inline-block w-2 h-2 rounded-full"
             aria-hidden="true"
           />
           <span
-            style={{ color: "#FFD700" }}
+            style={{ color: "#f4c20d" }}
             className="text-xs font-bold uppercase tracking-widest"
           >
             Live Preview
           </span>
         </div>
-        <h2 className="text-white text-xl sm:text-2xl font-bold leading-tight">
+        <h2 className="text-[#f3eee6] text-xl sm:text-2xl font-bold leading-tight">
           See Your Caption — Instantly
         </h2>
-        <p className="text-gray-400 text-sm mt-1">
+        <p className="text-[#a89e8d] text-sm mt-1">
           Pick your niche and brand voice, then hit generate. No signup needed.
         </p>
       </div>
@@ -370,8 +370,8 @@ const LiveCaptionDemo: React.FC = () => {
         onClick={handleGenerate}
         disabled={generating}
         style={{
-          backgroundColor: generating ? "#b89a00" : "#FFD700",
-          color: "#0D0D0D",
+          backgroundColor: generating ? "#b89a00" : "#f4c20d",
+          color: "#171512",
         }}
         className="w-full py-3 rounded-lg font-bold text-base tracking-wide transition-all duration-200 hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:ring-offset-2 focus:ring-offset-black"
         aria-live="polite"
@@ -409,7 +409,7 @@ const LiveCaptionDemo: React.FC = () => {
       {/* Output Area */}
       {showOutput && captionData && (
         <div
-          style={{ borderColor: "#3B2F2F", backgroundColor: "#111111" }}
+          style={{ borderColor: "#3a352c", backgroundColor: "#1e1b17" }}
           className="mt-6 rounded-xl border overflow-hidden"
           role="region"
           aria-label="Generated caption output"
@@ -417,7 +417,7 @@ const LiveCaptionDemo: React.FC = () => {
         >
           {/* Platform Tag */}
           <div
-            style={{ backgroundColor: "#1a1a1a", borderColor: "#3B2F2F" }}
+            style={{ backgroundColor: "#1e1b17", borderColor: "#3a352c" }}
             className="flex items-center justify-between px-4 py-2.5 border-b"
           >
             <div className="flex items-center gap-2">
@@ -436,7 +436,7 @@ const LiveCaptionDemo: React.FC = () => {
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="0.5" fill="#E1306C" stroke="none" />
               </svg>
-              <span className="text-gray-400 text-xs font-medium">
+              <span className="text-[#a89e8d] text-xs font-medium">
                 {captionData.platform}
               </span>
             </div>
@@ -446,8 +446,8 @@ const LiveCaptionDemo: React.FC = () => {
               disabled={!done}
               style={
                 copied
-                  ? { color: "#FFD700" }
-                  : { color: done ? "#9ca3af" : "#4b5563" }
+                  ? { color: "#f4c20d" }
+                  : { color: done ? "#a89e8d" : "#4b5563" }
               }
               className="flex items-center gap-1.5 text-xs font-medium transition-colors duration-200 hover:text-yellow-400 disabled:cursor-not-allowed focus:outline-none focus:ring-1 focus:ring-yellow-500 rounded px-1"
               aria-label={copied ? "Copied to clipboard" : "Copy caption to clipboard"}
@@ -500,7 +500,7 @@ const LiveCaptionDemo: React.FC = () => {
           {/* Hashtags — only show once typing is done */}
           {done && (
             <div
-              style={{ borderColor: "#3B2F2F", backgroundColor: "#0f0f0f" }}
+              style={{ borderColor: "#3a352c", backgroundColor: "#14120f" }}
               className="px-4 py-3 border-t flex flex-wrap gap-2"
             >
               {captionData.hashtags.map((tag) => (
@@ -508,8 +508,8 @@ const LiveCaptionDemo: React.FC = () => {
                   key={tag}
                   style={{
                     backgroundColor: "#1e1a10",
-                    color: "#FFD700",
-                    borderColor: "#3B2F2F",
+                    color: "#f4c20d",
+                    borderColor: "#3a352c",
                   }}
                   className="text-xs font-medium px-2.5 py-1 rounded-full border"
                 >
@@ -524,21 +524,21 @@ const LiveCaptionDemo: React.FC = () => {
       {/* CTA */}
       {done && (
         <div
-          style={{ backgroundColor: "#111111", borderColor: "#3B2F2F" }}
+          style={{ backgroundColor: "#1e1b17", borderColor: "#3a352c" }}
           className="mt-4 rounded-xl border px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
           role="complementary"
           aria-label="Call to action"
         >
-          <p className="text-gray-400 text-sm leading-snug">
+          <p className="text-[#a89e8d] text-sm leading-snug">
             Want captions like this for{" "}
-            <span className="text-white font-medium">your business</span>,
+            <span className="text-[#f3eee6] font-medium">your business</span>,
             every single day?
           </p>
           <a
             href="#pricing"
             style={{
-              backgroundColor: "#FFD700",
-              color: "#0D0D0D",
+              backgroundColor: "#f4c20d",
+              color: "#171512",
             }}
             className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap hover:brightness-110 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:ring-offset-2 focus:ring-offset-black"
           >

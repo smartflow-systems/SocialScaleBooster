@@ -183,20 +183,20 @@ export default function AppSidebar() {
   return (
     <div
       className={cn(
-        "relative flex-shrink-0 flex flex-col bg-[#0D0D0D] border-r border-[#FFD700]/10 transition-all duration-300",
+        "relative flex-shrink-0 flex flex-col bg-[#171512] border-r border-[#2a261f] transition-all duration-300",
         collapsed ? "w-16" : "w-60"
       )}
       style={{ minHeight: "100vh" }}
     >
       {/* Header */}
-      <div className={cn("flex items-center gap-3 p-4 border-b border-[#FFD700]/10", collapsed && "justify-center")}>
-        <div className="w-8 h-8 rounded-lg bg-[#FFD700]/15 border border-[#FFD700]/30 flex items-center justify-center flex-shrink-0">
-          <Bot className="w-4 h-4 text-[#FFD700]" />
+      <div className={cn("flex items-center gap-3 p-4 border-b border-[#2a261f]", collapsed && "justify-center")}>
+        <div className="w-8 h-8 rounded-lg bg-[#f4c20d] flex items-center justify-center flex-shrink-0">
+          <span className="text-[#171512] font-bold text-xs leading-none">S*</span>
         </div>
         {!collapsed && (
           <div className="min-w-0">
-            <p className="text-sm font-bold text-[#FFD700] truncate">SmartFlow AI</p>
-            <p className="text-xs text-neutral-500 truncate">{user?.businessName || "Your Workspace"}</p>
+            <p className="font-display text-[15px] font-semibold text-[#f3eee6] truncate">SocialScale<span className="italic text-[#f4c20d]">Booster</span></p>
+            <p className="text-xs text-[#8a8071] truncate">{user?.businessName || "Your Workspace"}</p>
           </div>
         )}
       </div>
@@ -204,7 +204,7 @@ export default function AppSidebar() {
       {/* Collapse toggle */}
       <button
         onClick={() => setCollapsed(!collapsed)}
-        className="absolute -right-3 top-14 w-6 h-6 rounded-full bg-[#111] border border-[#FFD700]/20 flex items-center justify-center text-neutral-400 hover:text-[#FFD700] transition-colors z-10"
+        className="absolute -right-3 top-14 w-6 h-6 rounded-full bg-[#1e1b17] border border-[#2a261f] flex items-center justify-center text-[#a89e8d] hover:text-[#f4c20d] transition-colors z-10"
       >
         {collapsed ? <ChevronRight className="w-3 h-3" /> : <ChevronLeft className="w-3 h-3" />}
       </button>
@@ -214,7 +214,7 @@ export default function AppSidebar() {
         {sections.map((section) => (
           <div key={section.title}>
             {!collapsed && (
-              <p className={cn("px-4 mb-1 text-[10px] font-bold uppercase tracking-widest", section.title === "Coming soon" ? "text-neutral-700" : "text-neutral-600")}>
+              <p className={cn("px-4 mb-1 text-[10px] font-bold uppercase tracking-widest", section.title === "Coming soon" ? "text-[#57503f]" : "text-[#6f6656]")}>
                 {section.title}
               </p>
             )}
@@ -233,25 +233,25 @@ export default function AppSidebar() {
                         "flex items-center gap-3 px-2.5 py-2 rounded-lg text-sm font-medium transition-all cursor-pointer",
                         collapsed && "justify-center",
                         active
-                          ? "bg-[#FFD700]/15 text-[#FFD700] border-l-2 border-[#FFD700]"
+                          ? "bg-[#f4c20d]/15 text-[#f4c20d] border-l-2 border-[#f4c20d]"
                           : section.title === "Coming soon"
-                            ? "text-neutral-500 hover:text-neutral-300 hover:bg-white/5"
-                            : "text-neutral-400 hover:text-white hover:bg-white/5"
+                            ? "text-[#8a8071] hover:text-[#d8d2c4] hover:bg-white/5"
+                            : "text-[#a89e8d] hover:text-[#f3eee6] hover:bg-white/5"
                       )}
                     >
                       <div className="relative flex-shrink-0">
                         <Icon className="w-4 h-4" />
                         {badge !== undefined && collapsed && (
                           <div className="absolute -top-1.5 -right-1.5 group/collapsedbadge">
-                            <span className="w-3.5 h-3.5 rounded-full bg-[#FFD700] text-[#0D0D0D] text-[8px] font-bold flex items-center justify-center">
+                            <span className="w-3.5 h-3.5 rounded-full bg-[#f4c20d] text-[#171512] text-[8px] font-bold flex items-center justify-center">
                               {badge > 9 ? "9+" : badge}
                               {pulse && (
-                                <span className="absolute inset-0 rounded-full bg-[#FFD700] animate-ping opacity-75" />
+                                <span className="absolute inset-0 rounded-full bg-[#f4c20d] animate-ping opacity-75" />
                               )}
                             </span>
                             {tooltipText && (
                               <div className="absolute left-full top-1/2 -translate-y-1/2 ml-2 z-50 pointer-events-none opacity-0 group-hover/collapsedbadge:opacity-100 transition-opacity duration-150">
-                                <div className="bg-[#1a1a1a] border border-[#FFD700]/20 rounded-md px-2.5 py-1.5 text-[10px] text-neutral-300 whitespace-nowrap shadow-lg">
+                                <div className="bg-[#1e1b17] border border-[#2a261f] rounded-md px-2.5 py-1.5 text-[10px] text-[#d8d2c4] whitespace-nowrap shadow-lg">
                                   {tooltipText}
                                 </div>
                               </div>
@@ -265,16 +265,16 @@ export default function AppSidebar() {
                           {badge !== undefined && (
                             <div className="relative group/badge ml-auto">
                               <span className={cn(
-                                "relative min-w-[20px] h-5 rounded-full bg-[#FFD700]/20 text-[#FFD700] text-[10px] font-bold flex items-center justify-center px-1.5 cursor-default",
+                                "relative min-w-[20px] h-5 rounded-full bg-[#f4c20d]/20 text-[#f4c20d] text-[10px] font-bold flex items-center justify-center px-1.5 cursor-default",
                               )}>
                                 {badge > 99 ? "99+" : badge}
                                 {pulse && (
-                                  <span className="absolute inset-0 rounded-full bg-[#FFD700]/50 animate-ping" />
+                                  <span className="absolute inset-0 rounded-full bg-[#f4c20d]/50 animate-ping" />
                                 )}
                               </span>
                               {tooltipText && (
                                 <div className="absolute right-0 bottom-full mb-1.5 z-50 pointer-events-none opacity-0 group-hover/badge:opacity-100 transition-opacity duration-150">
-                                  <div className="bg-[#1a1a1a] border border-[#FFD700]/20 rounded-md px-2.5 py-1.5 text-[10px] text-neutral-300 whitespace-nowrap shadow-lg">
+                                  <div className="bg-[#1e1b17] border border-[#2a261f] rounded-md px-2.5 py-1.5 text-[10px] text-[#d8d2c4] whitespace-nowrap shadow-lg">
                                     {tooltipText}
                                   </div>
                                 </div>
@@ -293,27 +293,27 @@ export default function AppSidebar() {
       </div>
 
       {/* Footer — user + logout */}
-      <div className={cn("border-t border-[#FFD700]/10 p-3", collapsed ? "flex justify-center" : "")}>
+      <div className={cn("border-t border-[#2a261f] p-3", collapsed ? "flex justify-center" : "")}>
         {collapsed ? (
           <button
             onClick={handleLogout}
-            className="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center text-neutral-400 hover:text-red-400 transition-colors"
+            className="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center text-[#a89e8d] hover:text-red-400 transition-colors"
             title="Sign out"
           >
             <LogOut className="w-4 h-4" />
           </button>
         ) : (
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-[#FFD700]/15 border border-[#FFD700]/20 flex items-center justify-center flex-shrink-0">
-              <User className="w-4 h-4 text-[#FFD700]" />
+            <div className="w-8 h-8 rounded-full bg-[#f4c20d]/15 border border-[#f4c20d]/20 flex items-center justify-center flex-shrink-0">
+              <User className="w-4 h-4 text-[#f4c20d]" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-semibold text-white truncate">{user?.username || "Account"}</p>
-              <p className="text-[10px] text-neutral-500 truncate">{user?.email || "Free plan"}</p>
+              <p className="text-xs font-semibold text-[#f3eee6] truncate">{user?.username || "Account"}</p>
+              <p className="text-[10px] text-[#8a8071] truncate">{user?.email || "Free plan"}</p>
             </div>
             <button
               onClick={handleLogout}
-              className="text-neutral-500 hover:text-red-400 transition-colors flex-shrink-0"
+              className="text-[#8a8071] hover:text-red-400 transition-colors flex-shrink-0"
               title="Sign out"
             >
               <LogOut className="w-3.5 h-3.5" />

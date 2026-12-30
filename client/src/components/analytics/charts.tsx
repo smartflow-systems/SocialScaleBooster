@@ -46,8 +46,8 @@ export default function AnalyticsCharts({ metrics }: AnalyticsChartsProps) {
               datasets: [{
                 label: 'Revenue ($)',
                 data: metrics.chartData.revenue.data,
-                borderColor: '#FFD700',
-                backgroundColor: 'rgba(255, 215, 0, 0.1)',
+                borderColor: '#f4c20d',
+                backgroundColor: 'rgba(244, 194, 13, 0.1)',
                 tension: 0.4,
                 fill: true
               }]
@@ -56,7 +56,7 @@ export default function AnalyticsCharts({ metrics }: AnalyticsChartsProps) {
               responsive: true,
               plugins: {
                 legend: {
-                  labels: { color: '#FFFFFF' }
+                  labels: { color: '#f3eee6' }
                 }
               },
               scales: {
@@ -84,7 +84,7 @@ export default function AnalyticsCharts({ metrics }: AnalyticsChartsProps) {
               labels: metrics.chartData.engagement.labels,
               datasets: [{
                 data: metrics.chartData.engagement.data,
-                backgroundColor: ['#FFD700', '#FF6B6B', '#4ECDC4', '#45B7D1'],
+                backgroundColor: ['#f4c20d', '#FF6B6B', '#4ECDC4', '#45B7D1'],
                 borderWidth: 0
               }]
             },
@@ -92,7 +92,7 @@ export default function AnalyticsCharts({ metrics }: AnalyticsChartsProps) {
               responsive: true,
               plugins: {
                 legend: {
-                  labels: { color: '#FFFFFF' }
+                  labels: { color: '#f3eee6' }
                 }
               }
             }
