@@ -101,7 +101,7 @@ function initSFSCircuitFlow() {
           // Only calculate sqrt when needed for opacity
           const distance = Math.sqrt(distanceSq)
           const opacity = (1 - distance / connectionDistance) * goldAlpha
-          ctx.strokeStyle = `rgba(255, 215, 0, ${opacity})`
+          ctx.strokeStyle = `rgba(244, 194, 13, ${opacity})`
           ctx.lineWidth = 1
           ctx.beginPath()
           ctx.moveTo(node.x, node.y)
@@ -111,7 +111,7 @@ function initSFSCircuitFlow() {
       }
 
       // Draw node
-      ctx.fillStyle = `rgba(255, 215, 0, ${goldAlpha * 2})`
+      ctx.fillStyle = `rgba(244, 194, 13, ${goldAlpha * 2})`
       ctx.beginPath()
       ctx.arc(node.x, node.y, 2, 0, Math.PI * 2)
       ctx.fill()

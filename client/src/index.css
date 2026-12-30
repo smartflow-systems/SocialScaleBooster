@@ -3,63 +3,63 @@
 @tailwind utilities;
 
 :root {
-  --background: hsl(0, 0%, 5%);
-  --foreground: hsl(0, 0%, 100%);
-  --muted: hsl(25, 8%, 15%);
-  --muted-foreground: hsl(0, 0%, 50.2%);
-  --popover: hsl(25, 8%, 6%);
-  --popover-foreground: hsl(0, 0%, 100%);
-  --card: hsl(25, 8%, 10%);
-  --card-foreground: hsl(0, 0%, 100%);
-  --border: hsl(25, 8%, 14%);
-  --input: hsl(25, 8%, 14%);
-  --primary: hsl(51, 100%, 50%);
-  --primary-foreground: hsl(0, 0%, 0%);
-  --secondary: hsl(25, 20%, 18%);
-  --secondary-foreground: hsl(0, 0%, 100%);
-  --accent: hsl(51, 100%, 50%);
-  --accent-foreground: hsl(0, 0%, 0%);
+  --background: hsl(36, 12%, 8%);
+  --foreground: hsl(40, 29%, 93%);
+  --muted: hsl(33, 13%, 12%);
+  --muted-foreground: hsl(38, 14%, 61%);
+  --popover: hsl(36, 16%, 6%);
+  --popover-foreground: hsl(40, 29%, 93%);
+  --card: hsl(33, 13%, 10%);
+  --card-foreground: hsl(40, 29%, 93%);
+  --border: hsl(33, 16%, 14%);
+  --input: hsl(33, 16%, 14%);
+  --primary: hsl(47, 93%, 50%);
+  --primary-foreground: hsl(36, 12%, 8%);
+  --secondary: hsl(35, 12%, 20%);
+  --secondary-foreground: hsl(40, 29%, 93%);
+  --accent: hsl(47, 93%, 50%);
+  --accent-foreground: hsl(36, 12%, 8%);
   --destructive: hsl(0, 84.2%, 60.2%);
   --destructive-foreground: hsl(60, 9.1%, 97.8%);
   --ring: hsl(51, 100%, 50%);
   --radius: 1rem;
 
-  /* SmartFlow Systems Official Brand Colors */
-  --sf-black: #0D0D0D;
-  --sf-brown: #3B2F2F;
-  --sf-gold: #FFD700;
-  --sf-gold-2: #E6C200;
-  --sf-beige: #F5F5DC;
+  /* SmartFlow Systems brand colors — Emergent palette (aligned with public.css) */
+  --sf-black: #171512;
+  --sf-brown: #3a352c;
+  --sf-gold: #f4c20d;
+  --sf-gold-2: #ffd21f;
+  --sf-beige: #f3eee6;
   --sf-white: #FFFFFF;
 
-  /* SFS Gradient */
-  --sf-gold-grad: linear-gradient(90deg, #FFD700 0%, #E6C200 100%);
+  /* Single flat accent — the Emergent look uses no gradients */
+  --sf-gold-grad: #f4c20d;
 
   /* Convenience HSL versions for Tailwind */
-  --sf-black-hsl: 0, 0%, 5%;
-  --sf-brown-hsl: 25, 20%, 18%;
-  --sf-gold-hsl: 51, 100%, 50%;
-  --sf-gold-2-hsl: 48, 100%, 45%;
-  --sf-beige-hsl: 60, 56%, 91%;
+  --sf-black-hsl: 36, 12%, 8%;
+  --sf-brown-hsl: 35, 12%, 20%;
+  --sf-gold-hsl: 47, 93%, 50%;
+  --sf-gold-2-hsl: 47, 100%, 56%;
+  --sf-beige-hsl: 40, 29%, 93%;
 
   /* SFS Surface Tokens */
-  --sf-surface: #111111;
-  --sf-surface-2: #1a1a1a;
-  --sf-surface-3: #0f0f0f;
-  --sf-surface-deep: #0a0a0a;
+  --sf-surface: #1b1815;
+  --sf-surface-2: #1e1b17;
+  --sf-surface-3: #14120f;
+  --sf-surface-deep: #12100d;
 
   /* SFS Gold Glow Shadows */
-  --sf-glow-gold-xs: 0 0 30px rgba(255, 215, 0, 0.06);
-  --sf-glow-gold-sm: 0 0 30px rgba(255, 215, 0, 0.08);
-  --sf-glow-gold-md: 0 0 40px rgba(255, 215, 0, 0.12);
-  --sf-glow-gold-lg: 0 0 40px rgba(255, 215, 0, 0.15);
-  --sf-glow-gold-xl: 0 0 80px rgba(255, 215, 0, 0.06);
+  --sf-glow-gold-xs: 0 0 30px rgba(244, 194, 13, 0.06);
+  --sf-glow-gold-sm: 0 0 30px rgba(244, 194, 13, 0.08);
+  --sf-glow-gold-md: 0 0 40px rgba(244, 194, 13, 0.12);
+  --sf-glow-gold-lg: 0 0 40px rgba(244, 194, 13, 0.15);
+  --sf-glow-gold-xl: 0 0 80px rgba(244, 194, 13, 0.06);
 
   /* SFS Elevation */
   --sf-radius: 1rem;
   --sf-blur: 12px;
-  --elevate-1: rgba(255, 215, 0, 0.06);
-  --elevate-2: rgba(255, 215, 0, 0.14);
+  --elevate-1: rgba(244, 194, 13, 0.06);
+  --elevate-2: rgba(244, 194, 13, 0.14);
 
   /* SFS Shadows */
   --shadow-sm: 0px 2px 4px -1px rgba(0,0,0,0.35), 0px 1px 2px -1px rgba(0,0,0,0.50);
@@ -67,58 +67,58 @@
   --shadow-lg: 0px 10px 15px -3px rgba(0,0,0,0.50), 0px 4px 6px -4px rgba(0,0,0,0.40);
   --shadow-xl: 0px 20px 25px -5px rgba(0,0,0,0.55), 0px 8px 10px -6px rgba(0,0,0,0.40);
 
-  /* Sidebar — SFS dark brown/gold palette */
-  --sidebar-background: hsl(25, 10%, 7%);
-  --sidebar-foreground: hsl(0, 0%, 90%);
-  --sidebar-primary: hsl(51, 100%, 50%);
-  --sidebar-primary-foreground: hsl(0, 0%, 0%);
-  --sidebar-accent: hsl(25, 15%, 14%);
-  --sidebar-accent-foreground: hsl(0, 0%, 100%);
-  --sidebar-border: hsl(25, 10%, 13%);
-  --sidebar-ring: hsl(51, 100%, 50%);
+  /* Sidebar — Emergent warm palette */
+  --sidebar-background: hsl(36, 12%, 8%);
+  --sidebar-foreground: hsl(42, 17%, 81%);
+  --sidebar-primary: hsl(47, 93%, 50%);
+  --sidebar-primary-foreground: hsl(36, 12%, 8%);
+  --sidebar-accent: hsl(33, 13%, 13%);
+  --sidebar-accent-foreground: hsl(40, 29%, 93%);
+  --sidebar-border: hsl(33, 16%, 14%);
+  --sidebar-ring: hsl(47, 93%, 50%);
 
-  /* Chart — SFS gold accent palette */
-  --chart-1: hsl(51, 100%, 50%);
-  --chart-2: hsl(48, 90%, 45%);
+  /* Chart — Emergent warm gold palette */
+  --chart-1: hsl(47, 93%, 50%);
+  --chart-2: hsl(47, 100%, 56%);
   --chart-3: hsl(35, 80%, 55%);
   --chart-4: hsl(25, 70%, 45%);
   --chart-5: hsl(15, 60%, 40%);
 }
 
 .dark {
-  --background: hsl(0, 0%, 5%);
-  --foreground: hsl(0, 0%, 100%);
-  --muted: hsl(25, 8%, 15%);
-  --muted-foreground: hsl(0, 0%, 50.2%);
-  --popover: hsl(25, 8%, 6%);
-  --popover-foreground: hsl(0, 0%, 100%);
-  --card: hsl(25, 8%, 10%);
-  --card-foreground: hsl(0, 0%, 100%);
-  --border: hsl(25, 8%, 14%);
-  --input: hsl(25, 8%, 14%);
-  --primary: hsl(51, 100%, 50%);
-  --primary-foreground: hsl(0, 0%, 0%);
-  --secondary: hsl(25, 20%, 18%);
-  --secondary-foreground: hsl(0, 0%, 100%);
-  --accent: hsl(51, 100%, 50%);
-  --accent-foreground: hsl(0, 0%, 0%);
+  --background: hsl(36, 12%, 8%);
+  --foreground: hsl(40, 29%, 93%);
+  --muted: hsl(33, 13%, 12%);
+  --muted-foreground: hsl(38, 14%, 61%);
+  --popover: hsl(36, 16%, 6%);
+  --popover-foreground: hsl(40, 29%, 93%);
+  --card: hsl(33, 13%, 10%);
+  --card-foreground: hsl(40, 29%, 93%);
+  --border: hsl(33, 16%, 14%);
+  --input: hsl(33, 16%, 14%);
+  --primary: hsl(47, 93%, 50%);
+  --primary-foreground: hsl(36, 12%, 8%);
+  --secondary: hsl(35, 12%, 20%);
+  --secondary-foreground: hsl(40, 29%, 93%);
+  --accent: hsl(47, 93%, 50%);
+  --accent-foreground: hsl(36, 12%, 8%);
   --destructive: hsl(0, 62.8%, 30.6%);
   --destructive-foreground: hsl(0, 0%, 98%);
-  --ring: hsl(51, 100%, 50%);
+  --ring: hsl(47, 93%, 50%);
 
   /* Sidebar — dark mode */
-  --sidebar-background: hsl(25, 10%, 7%);
-  --sidebar-foreground: hsl(0, 0%, 90%);
-  --sidebar-primary: hsl(51, 100%, 50%);
-  --sidebar-primary-foreground: hsl(0, 0%, 0%);
-  --sidebar-accent: hsl(25, 15%, 14%);
-  --sidebar-accent-foreground: hsl(0, 0%, 100%);
-  --sidebar-border: hsl(25, 10%, 13%);
-  --sidebar-ring: hsl(51, 100%, 50%);
+  --sidebar-background: hsl(36, 12%, 8%);
+  --sidebar-foreground: hsl(42, 17%, 81%);
+  --sidebar-primary: hsl(47, 93%, 50%);
+  --sidebar-primary-foreground: hsl(36, 12%, 8%);
+  --sidebar-accent: hsl(33, 13%, 13%);
+  --sidebar-accent-foreground: hsl(40, 29%, 93%);
+  --sidebar-border: hsl(33, 16%, 14%);
+  --sidebar-ring: hsl(47, 93%, 50%);
 
   /* Chart — dark mode */
-  --chart-1: hsl(51, 100%, 50%);
-  --chart-2: hsl(48, 90%, 45%);
+  --chart-1: hsl(47, 93%, 50%);
+  --chart-2: hsl(47, 100%, 56%);
   --chart-3: hsl(35, 80%, 55%);
   --chart-4: hsl(25, 70%, 45%);
   --chart-5: hsl(15, 60%, 40%);
@@ -133,6 +133,16 @@
     @apply font-sans antialiased bg-background text-foreground;
     font-family: 'Inter', sans-serif;
     background-color: var(--sf-black);
+  }
+
+  /* Emergent display font for headings (Fraunces, as on the public pages) */
+  h1, h2, h3 {
+    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+    letter-spacing: -0.01em;
+  }
+
+  .font-display {
+    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
   }
 
   /* Enforce rounded-2xl borders globally per SFS standards */
@@ -194,21 +204,21 @@
 
   /* Gold Glow Effects - SFS Standard */
   .gold-glow {
-    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    box-shadow: 0 0 20px rgba(244, 194, 13, 0.3);
   }
 
   .gold-glow-hover:hover {
-    box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+    box-shadow: 0 0 30px rgba(244, 194, 13, 0.5);
   }
 
   .premium-glow {
-    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4), 0 0 40px rgba(255, 215, 0, 0.2);
+    box-shadow: 0 0 20px rgba(244, 194, 13, 0.4), 0 0 40px rgba(244, 194, 13, 0.2);
   }
 
   /* Glass Effect */
   .glass-effect {
     backdrop-filter: blur(10px);
-    background: rgba(13, 13, 13, 0.8);
+    background: rgba(23, 21, 18, 0.8);
   }
 
   /* Soft Shadows - SFS Standard */
@@ -273,17 +283,17 @@
   }
 
   .shimmer-effect {
-    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.4), transparent);
+    background: linear-gradient(90deg, transparent, rgba(244, 194, 13, 0.4), transparent);
     background-size: 200% 100%;
     animation: shimmer 2s infinite;
   }
 
   /* Post highlight animation (used when navigating to scheduler with ?highlight=<id>) */
   @keyframes post-highlight-glow {
-    0%   { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); border-color: rgba(255, 215, 0, 0.2); }
-    20%  { box-shadow: 0 0 0 6px rgba(255, 215, 0, 0.35), 0 0 20px 4px rgba(255, 215, 0, 0.2); border-color: rgba(255, 215, 0, 0.9); }
-    60%  { box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.2), 0 0 14px 2px rgba(255, 215, 0, 0.12); border-color: rgba(255, 215, 0, 0.7); }
-    100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); border-color: rgba(255, 215, 0, 0.2); }
+    0%   { box-shadow: 0 0 0 0 rgba(244, 194, 13, 0); border-color: rgba(244, 194, 13, 0.2); }
+    20%  { box-shadow: 0 0 0 6px rgba(244, 194, 13, 0.35), 0 0 20px 4px rgba(244, 194, 13, 0.2); border-color: rgba(244, 194, 13, 0.9); }
+    60%  { box-shadow: 0 0 0 4px rgba(244, 194, 13, 0.2), 0 0 14px 2px rgba(244, 194, 13, 0.12); border-color: rgba(244, 194, 13, 0.7); }
+    100% { box-shadow: 0 0 0 0 rgba(244, 194, 13, 0); border-color: rgba(244, 194, 13, 0.2); }
   }
 
   .post-highlight {
@@ -292,7 +302,7 @@
 
   /* Chart styling */
   .chart-gold {
-    --chart-color: #FFD700;
+    --chart-color: #f4c20d;
   }
 
   /* Mobile tab responsiveness */
