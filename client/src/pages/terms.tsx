@@ -1,13 +1,16 @@
 import type { ReactNode } from "react";
 import { Link } from "wouter";
 import { ArrowLeft } from "lucide-react";
-import { GoldHeading, SfsContainer } from "@/components/sfs";
+import { SfsContainer } from "@/components/sfs";
+import PublicHeader from "@/components/public/PublicHeader";
+import PublicFooter from "@/components/public/PublicFooter";
+import "@/styles/public.css";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-8">
-      <h2 className="text-white font-semibold text-base mb-2">{title}</h2>
-      <div className="space-y-3 text-sm text-neutral-400 leading-relaxed">{children}</div>
+      <h2 className="text-[#f3eee6] font-semibold text-base mb-2">{title}</h2>
+      <div className="space-y-3 text-sm text-[#a89e8d] leading-relaxed">{children}</div>
     </section>
   );
 }
@@ -24,21 +27,23 @@ function Bullets({ items }: { items: string[] }) {
 
 export default function Terms() {
   return (
-    <div className="min-h-screen bg-[var(--sf-black)] text-white" style={{ fontFamily: "'Inter', sans-serif" }}>
+    <div className="em-page min-h-screen">
+      <PublicHeader />
+      <div className="pt-[72px]">
       <SfsContainer className="max-w-3xl mx-auto px-4 py-10">
-        <Link href="/" className="inline-flex items-center gap-2 text-[var(--sf-gold)] hover:text-[var(--sf-gold-2)] transition-colors mb-8">
+        <Link href="/" className="inline-flex items-center gap-2 text-[#f4c20d] hover:text-[#ffd21f] transition-colors mb-8">
           <ArrowLeft className="w-4 h-4" />
           <span>Back to home</span>
         </Link>
 
-        <GoldHeading level={1} className="text-3xl font-bold">Terms of Service</GoldHeading>
-        <p className="text-neutral-500 text-sm mt-2">Last updated: 28 December 2026</p>
+        <h1 className="em-heading text-4xl">Terms of Service</h1>
+        <p className="text-[#6f6656] text-sm mt-2">Last updated: 28 December 2026</p>
 
         <Section title="1. Who we are">
           <p>
             SocialScaleBooster is a service provided by SmartFlow Systems (&ldquo;we&rdquo;, &ldquo;us&rdquo;).
             You can contact us at{" "}
-            <a href="mailto:hello@smartflowsystems.co.uk" className="text-[var(--sf-gold)] hover:underline">
+            <a href="mailto:hello@smartflowsystems.co.uk" className="text-[#f4c20d] hover:underline">
               hello@smartflowsystems.co.uk
             </a>
             . By creating an account or using SocialScaleBooster, you agree to these terms.
@@ -145,14 +150,16 @@ export default function Terms() {
           </p>
         </Section>
 
-        <p className="text-sm text-neutral-500 mt-10">
+        <p className="text-sm text-[#6f6656] mt-10">
           See also our{" "}
-          <Link href="/privacy" className="text-[var(--sf-gold)] hover:underline">
+          <Link href="/privacy" className="text-[#f4c20d] hover:underline">
             Privacy Policy
           </Link>
           .
         </p>
       </SfsContainer>
+      </div>
+      <PublicFooter />
     </div>
   );
 }

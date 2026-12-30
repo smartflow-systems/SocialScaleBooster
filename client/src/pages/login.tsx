@@ -2,8 +2,10 @@ import { useState, useEffect } from "react";
 import { useLocation, Link } from "wouter";
 import { useAuth } from "@/lib/auth-context";
 import { routeAfterAuth } from "@/lib/onboarding";
-import { Bot, Eye, EyeOff, ArrowRight, CheckCircle2 } from "lucide-react";
-import { GlassCard, GoldButton, GoldHeading, SfsContainer } from "@/components/sfs";
+import { Eye, EyeOff, ArrowRight, CheckCircle2 } from "lucide-react";
+import { SfsContainer } from "@/components/sfs";
+import { SsbLogo } from "@/components/public/PublicHeader";
+import "@/styles/public.css";
 
 function GoogleIcon() {
   return (
@@ -105,33 +107,30 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-10" style={{ fontFamily: "'Inter', sans-serif" }}>
+    <div className="em-page min-h-screen flex items-center justify-center px-4 py-10">
       <SfsContainer className="max-w-md w-full">
         {/* Logo */}
         <div className="text-center mb-8">
-          <button onClick={() => setLocation("/")} className="inline-flex flex-col items-center gap-2">
-            <div className="w-12 h-12 rounded-xl bg-[var(--sf-gold)]/10 border border-[var(--sf-gold)]/30 flex items-center justify-center">
-              <Bot className="w-6 h-6 text-[var(--sf-gold)]" />
-            </div>
-            <GoldHeading level={1} className="text-xl">SmartFlow Systems</GoldHeading>
+          <button onClick={() => setLocation("/")} className="inline-flex items-center justify-center" aria-label="SocialScaleBooster home">
+            <SsbLogo />
           </button>
-          <p className="text-neutral-500 text-sm mt-2">
+          <p className="text-[#a89e8d] text-sm mt-3">
             {isLogin ? "Welcome back. Sign in to your account." : "Create your account and get started in minutes."}
           </p>
         </div>
 
         {/* Card */}
-        <GlassCard className="p-8">
+        <div className="em-card p-8">
           {/* Tab toggle */}
-          <div className="flex bg-[var(--sf-black)] rounded-xl p-1 mb-7">
+          <div className="flex bg-[#12100d] border em-hairline rounded-full p-1 mb-7">
             {["Sign In", "Create Account"].map((label, i) => (
               <button
                 key={label}
                 onClick={() => { setIsLogin(i === 0); setError(""); }}
-                className={`flex-1 py-2 rounded-lg text-sm font-semibold transition-all ${
+                className={`flex-1 py-2 rounded-full text-sm font-semibold transition-all ${
                   (i === 0) === isLogin
-                    ? "bg-[var(--sf-gold)] text-[var(--sf-black)]"
-                    : "text-neutral-400 hover:text-white"
+                    ? "bg-[#f4c20d] text-[#171512]"
+                    : "text-[#a89e8d] hover:text-[#f3eee6]"
                 }`}
               >
                 {label}
@@ -149,9 +148,9 @@ export default function Login() {
                 Continue with Google
               </a>
               <div className="flex items-center gap-3 mt-5">
-                <div className="flex-1 h-px bg-white/10" />
-                <span className="text-[11px] text-neutral-500 uppercase tracking-widest">or</span>
-                <div className="flex-1 h-px bg-white/10" />
+                <div className="flex-1 h-px bg-[#2a261f]" />
+                <span className="text-[11px] text-[#6f6656] uppercase tracking-widest">or</span>
+                <div className="flex-1 h-px bg-[#2a261f]" />
               </div>
             </div>
           )}
@@ -159,7 +158,7 @@ export default function Login() {
           <form onSubmit={handleSubmit} className="space-y-4">
             {!isLogin && (
               <div>
-                <label className="block text-xs text-neutral-400 font-medium uppercase tracking-widest mb-1.5">
+                <label className="block text-xs text-[#a89e8d] font-medium uppercase tracking-widest mb-1.5">
                   Username
                 </label>
                 <input
@@ -169,13 +168,13 @@ export default function Login() {
                   placeholder="yourname"
                   value={form.username}
                   onChange={(e) => setForm({ ...form, username: e.target.value })}
-                  className="w-full bg-[var(--sf-black)] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[var(--sf-gold)]/50 transition-colors"
+                  className="em-input"
                 />
               </div>
             )}
 
             <div>
-              <label className="block text-xs text-neutral-400 font-medium uppercase tracking-widest mb-1.5">
+              <label className="block text-xs text-[#a89e8d] font-medium uppercase tracking-widest mb-1.5">
                 Email
               </label>
               <input
@@ -185,12 +184,12 @@ export default function Login() {
                 placeholder="you@company.com"
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                className="w-full bg-[var(--sf-black)] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[var(--sf-gold)]/50 transition-colors"
+                className="em-input"
               />
             </div>
 
             <div>
-              <label className="block text-xs text-neutral-400 font-medium uppercase tracking-widest mb-1.5">
+              <label className="block text-xs text-[#a89e8d] font-medium uppercase tracking-widest mb-1.5">
                 Password
               </label>
               <div className="relative">
@@ -201,18 +200,18 @@ export default function Login() {
                   placeholder="••••••••"
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
-                  className="w-full bg-[var(--sf-black)] border border-white/10 rounded-xl px-4 py-3 pr-11 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[var(--sf-gold)]/50 transition-colors"
+                  className="em-input !pr-11"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-neutral-300"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6f6656] hover:text-[#a89e8d]"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
               {!isLogin && (
-                <p className="text-[11px] text-neutral-500 mt-1.5">At least 8 characters</p>
+                <p className="text-[11px] text-[#6f6656] mt-1.5">At least 8 characters</p>
               )}
             </div>
 
@@ -222,33 +221,33 @@ export default function Login() {
               </div>
             )}
 
-            <GoldButton
+            <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 text-base mt-2 disabled:opacity-60"
+              className="em-btn-primary w-full py-3 text-base mt-2 inline-flex items-center justify-center"
             >
               {loading ? "Please wait..." : isLogin ? "Sign In" : "Create Account"}
               {!loading && <ArrowRight className="ml-2 w-4 h-4" />}
-            </GoldButton>
+            </button>
           </form>
 
           {!isLogin && (
             <div className="mt-5 space-y-2">
               {["No credit card required", "Free to get started", "Cancel any time"].map((item) => (
-                <div key={item} className="flex items-center gap-2 text-xs text-neutral-500">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[var(--sf-gold)]" />
+                <div key={item} className="flex items-center gap-2 text-xs text-[#a89e8d]">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#f4c20d]" />
                   {item}
                 </div>
               ))}
             </div>
           )}
-        </GlassCard>
+        </div>
 
-        <p className="text-center text-xs text-neutral-600 mt-6">
+        <p className="text-center text-xs text-[#6f6656] mt-6">
           By continuing you agree to our{" "}
-          <Link href="/terms" className="text-neutral-400 hover:text-[var(--sf-gold)] underline underline-offset-2 decoration-neutral-700 transition-colors">Terms of Service</Link>{" "}
+          <Link href="/terms" className="text-[#a89e8d] hover:text-[#f4c20d] underline underline-offset-2 decoration-[#3a352c] transition-colors">Terms of Service</Link>{" "}
           and{" "}
-          <Link href="/privacy" className="text-neutral-400 hover:text-[var(--sf-gold)] underline underline-offset-2 decoration-neutral-700 transition-colors">Privacy Policy</Link>.
+          <Link href="/privacy" className="text-[#a89e8d] hover:text-[#f4c20d] underline underline-offset-2 decoration-[#3a352c] transition-colors">Privacy Policy</Link>.
         </p>
       </SfsContainer>
     </div>

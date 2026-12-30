@@ -1,0 +1,177 @@
+/* ─── SocialScaleBooster — public (Emergent) design layer ─────────────
+   Warm near-black editorial look for the public marketing pages only.
+   Palette: bg #171512 · ivory #f3eee6 · taupe body #a89e8d ·
+   hairline #2a261f · single warm yellow accent #f4c20d.
+   Display font: Fraunces (serif). Body: Inter.
+   Class names are prefixed `em-` so nothing here can leak into the
+   logged-in app, which keeps its own SFS theme. */
+
+.em-font-display {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+}
+
+.em-page {
+  background-color: #171512;
+  color: #a89e8d;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.em-heading {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  color: #f3eee6;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.em-accent-word {
+  color: #f4c20d;
+  font-style: italic;
+}
+
+.em-eyebrow {
+  color: #f4c20d;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.em-card {
+  background-color: #1e1b17;
+  border: 1px solid #2a261f;
+  border-radius: 1rem;
+}
+
+.em-hairline {
+  border-color: #2a261f;
+}
+
+.em-btn-primary {
+  background-color: #f4c20d;
+  color: #171512;
+  font-weight: 600;
+  border-radius: 9999px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.em-btn-primary:hover {
+  background-color: #ffd21f;
+}
+.em-btn-primary:disabled {
+  opacity: 0.6;
+}
+
+.em-btn-ghost {
+  border: 1px solid #3a352c;
+  color: #f3eee6;
+  border-radius: 9999px;
+  font-weight: 500;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.em-btn-ghost:hover {
+  border-color: #f4c20d;
+  background-color: rgba(244, 194, 13, 0.06);
+}
+
+.em-input {
+  width: 100%;
+  background-color: #12100d;
+  border: 1px solid #2a261f;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  color: #f3eee6;
+  transition: border-color 0.2s ease;
+}
+.em-input::placeholder {
+  color: #6f6656;
+}
+.em-input:focus {
+  outline: none;
+  border-color: rgba(244, 194, 13, 0.55);
+}
+select.em-input option {
+  background-color: #1e1b17;
+  color: #f3eee6;
+}
+
+/* Header scroll-progress bar */
+.em-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background-color: #f4c20d;
+  z-index: 70;
+  transition: width 0.08s linear;
+}
+
+/* Left drawer (burger menu) */
+.em-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 9, 7, 0.66);
+  backdrop-filter: blur(2px);
+  z-index: 80;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.38s ease;
+}
+.em-drawer-backdrop[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.em-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100dvh;
+  width: min(520px, 94vw);
+  background-color: #1b1815;
+  border-right: 1px solid #2a261f;
+  z-index: 90;
+  transform: translateX(-103%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+}
+.em-drawer[data-open="true"] {
+  transform: translateX(0);
+}
+
+/* Accordion groups inside the drawer / FAQ */
+.em-accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.em-accordion-body[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.em-accordion-inner {
+  overflow: hidden;
+}
+
+.em-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  padding: 0.55rem 0.25rem;
+  color: #a89e8d;
+  font-size: 0.925rem;
+  transition: color 0.15s ease, padding-left 0.15s ease;
+}
+.em-menu-item:hover {
+  color: #f3eee6;
+  padding-left: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .em-drawer,
+  .em-drawer-backdrop,
+  .em-accordion-body {
+    transition: none;
+  }
+}

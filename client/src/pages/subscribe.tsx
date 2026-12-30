@@ -5,7 +5,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/lib/auth-context";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { GlassCard, GoldButton, GhostButton, GoldHeading, GoldText, SfsContainer, SfsSection } from "@/components/sfs";
+import { SfsContainer, SfsSection } from "@/components/sfs";
+import "@/styles/public.css";
 
 const plans = [
   {
@@ -140,72 +141,66 @@ export default function Subscribe() {
   };
 
   return (
-    <div className="min-h-screen" style={{ fontFamily: "'Inter', sans-serif" }}>
+    <div className="em-page min-h-screen">
       <SfsSection>
         <SfsContainer className="max-w-6xl">
 
           <div className="mb-10">
-            <GhostButton
+            <button
               onClick={() => setLocation(user ? "/dashboard" : "/")}
-              className="gap-2"
+              className="em-btn-ghost inline-flex items-center gap-2 px-5 py-2.5 text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
               {user ? "Back to Dashboard" : "Back to Home"}
-            </GhostButton>
+            </button>
           </div>
 
           <div className="text-center mb-14">
-            <div className="inline-flex items-center gap-2 bg-[var(--sf-gold)]/10 text-[var(--sf-gold)] border border-[var(--sf-gold)]/30 rounded-full px-4 py-1.5 mb-4 text-xs font-semibold uppercase tracking-widest">
+            <div className="inline-flex items-center gap-2 bg-[#f4c20d]/10 text-[#f4c20d] border border-[#f4c20d]/30 rounded-full px-4 py-1.5 mb-4 text-xs font-semibold uppercase tracking-widest">
               Simple, Transparent Pricing
             </div>
-            <GoldHeading level={1} className="text-4xl sm:text-5xl mb-4">
-              Choose Your <GoldText>Plan</GoldText>
-            </GoldHeading>
-            <p className="text-lg text-neutral-400 max-w-2xl mx-auto">
+            <h1 className="em-heading text-4xl sm:text-5xl mb-4">
+              Choose Your <span className="em-accent-word">Plan</span>
+            </h1>
+            <p className="text-lg text-[#a89e8d] max-w-2xl mx-auto">
               Start free, scale as you grow. All paid plans include a 14-day free trial — no card charged upfront.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {plans.map((plan) => (
-              <GlassCard
+              <div
                 key={plan.name}
-                className={`relative flex flex-col ${
-                  plan.highlight
-                    ? "ring-1 ring-[var(--sf-gold)]/40 shadow-[0_0_40px_rgba(255,215,0,0.1)] border-[var(--sf-gold)]/40"
-                    : ""
+                className={`em-card p-6 relative flex flex-col ${
+                  plan.highlight ? "!border-[#f4c20d]/60" : ""
                 }`}
               >
                 {plan.badge && (
                   <div className="absolute -top-3 left-0 right-0 flex justify-center">
-                    <span className="bg-[var(--sf-gold)] text-[var(--sf-black)] font-bold px-4 py-1 text-xs rounded-full">
+                    <span className="bg-[#f4c20d] text-[#171512] font-bold px-4 py-1 text-xs rounded-full">
                       {plan.badge}
                     </span>
                   </div>
                 )}
 
                 <div className="pt-4 pb-4">
-                  <GoldHeading
-                    level={3}
-                    className={`text-xl flex items-center gap-2 mb-1 font-bold ${plan.titleGold ? "" : "!text-white !bg-none"}`}
-                    style={plan.titleGold ? undefined : { WebkitTextFillColor: "var(--sf-white)", backgroundClip: "initial" }}
-                  >
-                    <Crown className="w-5 h-5" />
+                  <h3 className={`em-heading text-xl flex items-center gap-2 mb-1 ${plan.titleGold ? "!text-[#f4c20d]" : ""}`}>
+                    <Crown className="w-5 h-5 text-[#f4c20d]" />
                     {plan.name}
-                  </GoldHeading>
+                  </h3>
                   <div className="flex items-end gap-1 mt-2">
-                    <span className="text-4xl font-extrabold text-white">{plan.price}</span>
-                    <span className="text-neutral-500 mb-1">{plan.period}</span>
+                    <span className="em-heading text-4xl">{plan.price}</span>
+                    <span className="text-[#6f6656] mb-1">{plan.period}</span>
                   </div>
-                  <p className="text-neutral-400 text-sm mt-2">{plan.description}</p>
+                  <p className="text-[#a89e8d] text-sm mt-2">{plan.description}</p>
                 </div>
 
                 <div className="flex flex-col flex-1 gap-6">
                   <ul className="space-y-3 flex-1">
                     {plan.features.map(({ text, icon: Icon }) => (
                       <li key={text} className="flex items-center gap-3">
-                        <Icon className="w-4 h-4 text-[var(--sf-gold)] flex-shrink-0" />
-                        <span className="text-neutral-300 text-sm">{text}</span>
+                        <Icon className="w-4 h-4 text-[#f4c20d] flex-shrink-0" />
+                        <span className="text-[#d8d2c4] text-sm">{text}</span>
                       </li>
                     ))}
                   </ul>
@@ -213,7 +208,7 @@ export default function Subscribe() {
                   {isCurrentPlan(plan) ? (
                     <button
                       disabled
-                      className="w-full py-4 text-base bg-white/5 text-neutral-500 border border-white/10 rounded-xl cursor-default"
+                      className="w-full py-4 text-base bg-[#171512] text-[#6f6656] border border-[#2a261f] rounded-xl cursor-default"
                     >
                       Current Plan
                     </button>
@@ -221,48 +216,48 @@ export default function Subscribe() {
                     planState === "premium" ? (
                       <button
                         disabled
-                        className="w-full py-4 text-base bg-white/5 text-neutral-500 border border-white/10 rounded-xl cursor-default"
+                        className="w-full py-4 text-base bg-[#171512] text-[#6f6656] border border-[#2a261f] rounded-xl cursor-default"
                       >
                         Free plan
                       </button>
                     ) : user ? (
                       <button
                         disabled
-                        className="w-full py-4 text-base bg-white/5 text-neutral-500 border border-white/10 rounded-xl cursor-default"
+                        className="w-full py-4 text-base bg-[#171512] text-[#6f6656] border border-[#2a261f] rounded-xl cursor-default"
                       >
                         Loading…
                       </button>
                     ) : (
-                      <GoldButton
+                      <button
                         onClick={() => setLocation("/login")}
-                        className="w-full py-4 text-base"
+                        className="em-btn-primary w-full py-4 text-base"
                       >
                         Get Started
-                      </GoldButton>
+                      </button>
                     )
                   ) : (
-                    <GoldButton
+                    <button
                       onClick={() => handleCta(plan)}
                       disabled={loadingPlan !== null}
-                      className={`w-full py-4 text-base disabled:opacity-60 ${plan.highlight ? "" : "!opacity-90 hover:!opacity-100"}`}
+                      className="em-btn-primary w-full py-4 text-base"
                     >
                       {loadingPlan === plan.id ? (
                         <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Redirecting...</>
                       ) : (
                         plan.cta
                       )}
-                    </GoldButton>
+                    </button>
                   )}
                 </div>
-              </GlassCard>
+              </div>
             ))}
           </div>
 
           <div className="mt-12 text-center space-y-2">
-            <p className="text-neutral-500 text-sm">
+            <p className="text-[#a89e8d] text-sm">
               Secured by Stripe. SSL-encrypted billing. Cancel anytime.
             </p>
-            <p className="text-neutral-600 text-sm">
+            <p className="text-[#6f6656] text-sm">
               Need a custom quote?{" "}
               <button
                 onClick={() => {
@@ -272,17 +267,17 @@ export default function Subscribe() {
                     if (el) el.scrollIntoView({ behavior: "smooth" });
                   }, 100);
                 }}
-                className="text-[var(--sf-gold)]/70 underline hover:no-underline hover:text-[var(--sf-gold)] transition-colors"
+                className="text-[#f4c20d]/80 underline hover:no-underline hover:text-[#f4c20d] transition-colors"
               >
                 Talk to us
               </button>
             </p>
-            <p className="text-neutral-600 text-xs pt-2">
-              <Link href="/terms" className="hover:text-[var(--sf-gold)] transition-colors">
+            <p className="text-[#6f6656] text-xs pt-2">
+              <Link href="/terms" className="hover:text-[#f4c20d] transition-colors">
                 Terms of Service
               </Link>
               {" · "}
-              <Link href="/privacy" className="hover:text-[var(--sf-gold)] transition-colors">
+              <Link href="/privacy" className="hover:text-[#f4c20d] transition-colors">
                 Privacy Policy
               </Link>
             </p>
