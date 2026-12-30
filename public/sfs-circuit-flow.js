@@ -220,12 +220,42 @@ function initSFSCircuitFlow() {
   return cleanup
 }
 
-// Auto-initialize on DOM ready
+// Expose the init function explicitly: App.tsx calls
+// window.initSFSCircuitFlow() once this script has loaded. A top-level
+// function declaration only creates that global implicitly (and only in
+// a classic script), so assign it to make the contract always hold.
+if (typeof window !== 'undefined') {
+  window.initSFSCircuitFlow = initSFSCircuitFlow
+}
+
+// Auto-initialize on DOM ready. If the React-rendered canvas is not in
+// the DOM yet, watch for it and initialise as soon as it appears —
+// checking once and giving up left the background dead whenever this
+// script happened to run before the canvas was rendered.
+function autoInitSFSCircuitFlow() {
+  if (document.getElementById('circuit-canvas')) {
+    initSFSCircuitFlow()
+    return
+  }
+  if (typeof MutationObserver === 'undefined' || !document.body) {
+    return
+  }
+  const observer = new MutationObserver(() => {
+    if (document.getElementById('circuit-canvas')) {
+      observer.disconnect()
+      initSFSCircuitFlow()
+    }
+  })
+  observer.observe(document.body, { childList: true, subtree: true })
+  // Don't watch forever if the canvas never appears.
+  setTimeout(() => observer.disconnect(), 10000)
+}
+
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initSFSCircuitFlow)
+  document.addEventListener('DOMContentLoaded', autoInitSFSCircuitFlow)
 } else {
   // DOM already loaded
-  initSFSCircuitFlow()
+  autoInitSFSCircuitFlow()
 }
 
 // Export for module environments

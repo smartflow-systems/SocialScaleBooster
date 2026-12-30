@@ -93,7 +93,7 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--sf-black)] text-[#f3eee6]" style={{ fontFamily: "'Inter', sans-serif" }}>
+    <div className="min-h-screen text-[#f3eee6]" style={{ fontFamily: "'Inter', sans-serif" }}>
 
       {/* Top bar */}
       <div className="border-b border-white/5 bg-[var(--sf-black)]/80 backdrop-blur px-4 sm:px-6 py-3.5 flex items-center justify-between sticky top-0 z-20">

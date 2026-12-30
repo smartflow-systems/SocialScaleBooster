@@ -249,7 +249,7 @@ export default function Marketplace() {
   });
 
   return (
-    <div className="min-h-screen bg-[var(--sf-black)] text-[#f3eee6]">
+    <div className="min-h-screen text-[#f3eee6]">
       <SfsContainer className="max-w-6xl mx-auto px-4 py-8">
         <Link
           href="/dashboard"

@@ -4,7 +4,7 @@ import { GlassCard, GoldHeading, SfsContainer } from "@/components/sfs";
 
 export default function Templates() {
   return (
-    <div className="min-h-screen bg-[var(--sf-black)] text-[#f3eee6]">
+    <div className="min-h-screen text-[#f3eee6]">
       <SfsContainer className="max-w-4xl mx-auto px-4 py-8">
         <Link href="/dashboard" className="inline-flex items-center gap-2 text-[var(--sf-gold)] hover:text-[var(--sf-gold-2)] transition-colors mb-8">
           <ArrowLeft className="w-4 h-4" />

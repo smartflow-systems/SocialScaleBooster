@@ -109,7 +109,7 @@ export default function DraftsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--sf-black)] text-[#f3eee6]">
+    <div className="min-h-screen text-[#f3eee6]">
       <SfsContainer className="max-w-5xl mx-auto px-4 py-8">
         <div className="flex items-center gap-4 mb-8">
           <div className="w-12 h-12 bg-gradient-to-br from-[var(--sf-gold)] to-[var(--sf-gold-2)] rounded-xl flex items-center justify-center shadow-[var(--sf-glow-gold-sm)]">

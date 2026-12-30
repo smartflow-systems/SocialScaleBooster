@@ -11,7 +11,11 @@
 }
 
 .em-page {
-  background-color: #171512;
+  /* No background here: the page base colour lives on the App shell,
+     BEHIND the fixed circuit canvas. An opaque background on this
+     full-page wrapper painted over the canvas (the canvas sits at
+     z-index 0 inside the z-index 1 content wrapper) and hid the
+     circuit animation entirely. */
   color: #a89e8d;
   font-family: "Inter", system-ui, sans-serif;
 }
