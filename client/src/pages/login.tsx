@@ -213,6 +213,13 @@ export default function Login() {
               {!isLogin && (
                 <p className="text-[11px] text-[#6f6656] mt-1.5">At least 8 characters</p>
               )}
+              {isLogin && (
+                <div className="text-right mt-1.5">
+                  <Link href="/forgot-password" className="text-[11px] text-[#a89e8d] hover:text-[#f4c20d] underline underline-offset-2 decoration-[#3a352c] transition-colors">
+                    Forgot password?
+                  </Link>
+                </div>
+              )}
             </div>
 
             {error && (

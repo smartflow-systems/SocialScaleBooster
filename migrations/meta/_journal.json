@@ -71,6 +71,13 @@
       "when": 1798608000000,
       "tag": "0009_marketplace_honesty",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798694400000,
+      "tag": "0010_password_reset_tokens",
+      "breakpoints": true
     }
   ]
 }

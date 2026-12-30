@@ -1,0 +1,19 @@
+-- Password recovery: one row per reset request. Only the SHA-256 hash of
+-- the token is stored — the raw token exists only in the email link.
+-- Tokens are single-use (used_at set on success) and expire 60 minutes
+-- after creation (expires_at); requesting a new reset invalidates the
+-- user's other outstanding tokens.
+CREATE TABLE IF NOT EXISTS "password_reset_tokens" (
+	"id" serial PRIMARY KEY NOT NULL,
+	"user_id" integer NOT NULL,
+	"token_hash" text NOT NULL,
+	"expires_at" timestamp NOT NULL,
+	"used_at" timestamp,
+	"created_at" timestamp DEFAULT now()
+);
+--> statement-breakpoint
+DO $$ BEGIN
+	ALTER TABLE "password_reset_tokens" ADD CONSTRAINT "password_reset_tokens_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE no action ON UPDATE no action;
+EXCEPTION
+	WHEN duplicate_object THEN null;
+END $$;

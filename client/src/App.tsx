@@ -75,6 +75,8 @@ function SFSCircuitBackground() {
 import NotFound from "@/pages/not-found";
 import Landing from "@/pages/landing";
 import Login from "@/pages/login";
+import ForgotPassword from "@/pages/forgot-password";
+import ResetPassword from "@/pages/reset-password";
 import Terms from "@/pages/terms";
 import Privacy from "@/pages/privacy";
 import Onboarding from "@/pages/onboarding";
@@ -149,6 +151,8 @@ function AppRoutes() {
           {/* Public pages */}
           <Route path="/" component={Landing} />
           <Route path="/login" component={Login} />
+          <Route path="/forgot-password" component={ForgotPassword} />
+          <Route path="/reset-password" component={ResetPassword} />
           <Route path="/terms" component={Terms} />
           <Route path="/privacy" component={Privacy} />
           <Route path="/onboarding" component={Onboarding} />
