@@ -27,8 +27,11 @@ export default defineConfig({
     },
   },
   resolve: {
+    // Mirrors vite.config.ts so tests can import server code that uses
+    // the @shared alias (e.g. server/storage.ts) as well as client code.
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      '@': path.resolve(__dirname, './client/src'),
+      '@shared': path.resolve(__dirname, './shared'),
     },
   },
 })
