@@ -140,7 +140,7 @@ export default function Checkout() {
 
           <GoldHeading level={1} className="text-3xl mb-3">You're all set!</GoldHeading>
           <p className="text-[#a89e8d] mb-2">
-            Welcome to SmartFlow {planName}.
+            Welcome to SocialScaleBooster.
             Your 14-day free trial has started — no charge until the trial ends.
           </p>
           <p className="text-[#8a8071] text-sm mb-8">
