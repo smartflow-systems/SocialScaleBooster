@@ -1,5 +1,5 @@
-import { users, bots, botTemplates, analytics, clients, socialAccounts, scheduledPosts, drafts, aiGenerationUsage, type User, type InsertUser, type Bot, type InsertBot, type BotTemplate, type InsertBotTemplate, type Analytics, type InsertAnalytics, type Client, type InsertClient, type SocialAccount, type InsertSocialAccount, type ScheduledPost, type InsertScheduledPost, type Draft, type InsertDraft } from "@shared/schema";
-import { eq, and, sql, desc } from "drizzle-orm";
+import { users, bots, botTemplates, analytics, clients, socialAccounts, scheduledPosts, drafts, aiGenerationUsage, passwordResetTokens, type User, type InsertUser, type Bot, type InsertBot, type BotTemplate, type InsertBotTemplate, type Analytics, type InsertAnalytics, type Client, type InsertClient, type SocialAccount, type InsertSocialAccount, type ScheduledPost, type InsertScheduledPost, type Draft, type InsertDraft, type PasswordResetToken, type InsertPasswordResetToken } from "@shared/schema";
+import { eq, and, sql, desc, isNull, ne } from "drizzle-orm";
 import { db } from "./db";
 
 export interface IStorage {
@@ -83,6 +83,13 @@ export interface IStorage {
   // Europe/London YYYY-MM-DD day string — see server/ai-generation-limit.ts)
   getAiGenerationCount(userId: number, usageDate: string): Promise<number>;
   incrementAiGenerationCount(userId: number, usageDate: string): Promise<number>;
+
+  // Password reset token methods (see server/auth/password-reset.ts).
+  // Only SHA-256 token hashes are stored, never the raw token.
+  createPasswordResetToken(token: InsertPasswordResetToken): Promise<PasswordResetToken>;
+  getPasswordResetTokenByHash(tokenHash: string): Promise<PasswordResetToken | undefined>;
+  markPasswordResetTokenUsed(id: number): Promise<void>;
+  invalidatePasswordResetTokensForUser(userId: number, exceptId?: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -521,6 +528,38 @@ export class DatabaseStorage implements IStorage {
       })
       .returning();
     return row.generationCount;
+  }
+
+  // Password reset token methods — DB-backed.
+  async createPasswordResetToken(token: InsertPasswordResetToken): Promise<PasswordResetToken> {
+    const [row] = await db.insert(passwordResetTokens).values(token).returning();
+    return row;
+  }
+
+  async getPasswordResetTokenByHash(tokenHash: string): Promise<PasswordResetToken | undefined> {
+    const [row] = await db
+      .select()
+      .from(passwordResetTokens)
+      .where(eq(passwordResetTokens.tokenHash, tokenHash));
+    return row || undefined;
+  }
+
+  async markPasswordResetTokenUsed(id: number): Promise<void> {
+    await db
+      .update(passwordResetTokens)
+      .set({ usedAt: new Date() })
+      .where(eq(passwordResetTokens.id, id));
+  }
+
+  async invalidatePasswordResetTokensForUser(userId: number, exceptId?: number): Promise<void> {
+    const outstanding = and(
+      eq(passwordResetTokens.userId, userId),
+      isNull(passwordResetTokens.usedAt),
+    );
+    await db
+      .update(passwordResetTokens)
+      .set({ usedAt: new Date() })
+      .where(exceptId === undefined ? outstanding : and(outstanding, ne(passwordResetTokens.id, exceptId)));
   }
 }
 
@@ -1191,6 +1230,43 @@ export class MemStorage implements IStorage {
     const next = (this.aiGenerationUsageMap.get(key) ?? 0) + 1;
     this.aiGenerationUsageMap.set(key, next);
     return next;
+  }
+
+  // Password reset token methods (in-memory fallback)
+  private passwordResetTokensMap: Map<number, PasswordResetToken> = new Map();
+  private currentPasswordResetTokenId: number = 1;
+
+  async createPasswordResetToken(token: InsertPasswordResetToken): Promise<PasswordResetToken> {
+    const id = this.currentPasswordResetTokenId++;
+    const row: PasswordResetToken = {
+      id,
+      userId: token.userId,
+      tokenHash: token.tokenHash,
+      expiresAt: token.expiresAt,
+      usedAt: token.usedAt ?? null,
+      createdAt: new Date(),
+    };
+    this.passwordResetTokensMap.set(id, row);
+    return row;
+  }
+
+  async getPasswordResetTokenByHash(tokenHash: string): Promise<PasswordResetToken | undefined> {
+    return Array.from(this.passwordResetTokensMap.values()).find((t) => t.tokenHash === tokenHash);
+  }
+
+  async markPasswordResetTokenUsed(id: number): Promise<void> {
+    const row = this.passwordResetTokensMap.get(id);
+    if (row) {
+      this.passwordResetTokensMap.set(id, { ...row, usedAt: new Date() });
+    }
+  }
+
+  async invalidatePasswordResetTokensForUser(userId: number, exceptId?: number): Promise<void> {
+    for (const [id, row] of this.passwordResetTokensMap) {
+      if (row.userId === userId && row.usedAt === null && id !== exceptId) {
+        this.passwordResetTokensMap.set(id, { ...row, usedAt: new Date() });
+      }
+    }
   }
 }
 

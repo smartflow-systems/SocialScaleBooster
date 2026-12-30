@@ -4,6 +4,7 @@ import rateLimit from 'express-rate-limit';
 import { storage } from '../storage';
 import { generateToken, authenticateToken, type AuthRequest } from '../middleware/auth';
 import { registerGoogleAuthRoutes } from './google';
+import { registerPasswordResetRoutes } from './password-reset';
 import { z } from 'zod';
 
 const registerSchema = z.object({
@@ -191,4 +192,7 @@ export function registerAuthRoutes(app: Express) {
 
   // Google OAuth sign-in (inert unless GOOGLE_CLIENT_ID/SECRET are set)
   registerGoogleAuthRoutes(app);
+
+  // Password recovery: POST /api/auth/forgot-password + /reset-password
+  registerPasswordResetRoutes(app);
 }

@@ -191,6 +191,20 @@ export const aiGenerationUsage = pgTable("ai_generation_usage", {
   uniqueIndex("ai_generation_usage_user_date_unique").on(table.userId, table.usageDate),
 ]);
 
+// Password reset tokens: one row per reset request. Only the SHA-256 hash
+// of the token is stored — the raw token exists only in the email link.
+// A token is single-use (usedAt set on success) and expires 60 minutes
+// after creation; requesting a new reset invalidates the user's other
+// outstanding tokens.
+export const passwordResetTokens = pgTable("password_reset_tokens", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull().references(() => users.id),
+  tokenHash: text("token_hash").notNull(),
+  expiresAt: timestamp("expires_at").notNull(),
+  usedAt: timestamp("used_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 export const insertAiGenerationUsageSchema = createInsertSchema(aiGenerationUsage).omit({
   id: true,
   updatedAt: true,
@@ -211,9 +225,12 @@ export const allTables = [
   scheduledPosts,
   drafts,
   aiGenerationUsage,
+  passwordResetTokens,
 ] as const;
 
 // Types
+export type PasswordResetToken = typeof passwordResetTokens.$inferSelect;
+export type InsertPasswordResetToken = typeof passwordResetTokens.$inferInsert;
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
 export type InsertClient = z.infer<typeof insertClientSchema>;
