@@ -75,7 +75,7 @@ export default function ClientsPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[var(--sf-black)] text-white">
+    <div className="min-h-screen bg-[var(--sf-black)] text-[#f3eee6]">
       <SfsContainer className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-4">
@@ -91,7 +91,7 @@ export default function ClientsPage() {
             </div>
             <div>
               <GoldHeading level={1} className="text-2xl font-bold">Client Management</GoldHeading>
-              <p className="text-neutral-400 text-sm">Manage your e-commerce clients and their social media bots</p>
+              <p className="text-[#a89e8d] text-sm">Manage your e-commerce clients and their social media bots</p>
             </div>
           </div>
           <GoldButton
@@ -107,11 +107,11 @@ export default function ClientsPage() {
           {stats.map(({ label, value, Icon, sub }) => (
             <GlassCard key={label} className="p-5">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-medium text-neutral-400">{label}</span>
+                <span className="text-sm font-medium text-[#a89e8d]">{label}</span>
                 <Icon className="h-4 w-4 text-[var(--sf-gold)]" />
               </div>
-              <div className="text-2xl font-bold text-white">{value}</div>
-              {sub && <p className="text-xs text-neutral-400 mt-1">{sub}</p>}
+              <div className="text-2xl font-bold text-[#f3eee6]">{value}</div>
+              {sub && <p className="text-xs text-[#a89e8d] mt-1">{sub}</p>}
             </GlassCard>
           ))}
         </div>
@@ -119,18 +119,18 @@ export default function ClientsPage() {
         <GlassCard className="p-6">
           <div className="mb-4">
             <GoldHeading level={2} className="text-lg font-semibold">Your Clients</GoldHeading>
-            <p className="text-neutral-400 text-sm mt-1">
+            <p className="text-[#a89e8d] text-sm mt-1">
               Manage your e-commerce clients and their social media bots
             </p>
           </div>
 
           {isLoading ? (
-            <div className="text-center py-8 text-neutral-400">Loading clients...</div>
+            <div className="text-center py-8 text-[#a89e8d]">Loading clients...</div>
           ) : clients.length === 0 ? (
             <div className="text-center py-12">
-              <Users className="mx-auto h-12 w-12 text-neutral-500 mb-4" />
+              <Users className="mx-auto h-12 w-12 text-[#8a8071] mb-4" />
               <GoldHeading level={3} className="text-lg font-medium mb-2">No clients yet</GoldHeading>
-              <p className="text-neutral-400 mb-4">
+              <p className="text-[#a89e8d] mb-4">
                 Add your first client to start managing their social media bots
               </p>
               <GoldButton
@@ -150,32 +150,32 @@ export default function ClientsPage() {
                 >
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-2">
-                      <h3 className="text-lg font-semibold text-white">{client.businessName}</h3>
+                      <h3 className="text-lg font-semibold text-[#f3eee6]">{client.businessName}</h3>
                       <Badge
                         className={
                           client.status === "active"
                             ? "bg-emerald-900/40 text-emerald-300 border border-emerald-500/30"
-                            : "bg-neutral-800 text-neutral-300"
+                            : "bg-[#2a261f] text-[#d8d2c4]"
                         }
                       >
                         {client.status}
                       </Badge>
                     </div>
                     {client.contactEmail && (
-                      <p className="text-sm text-neutral-400">{client.contactEmail}</p>
+                      <p className="text-sm text-[#a89e8d]">{client.contactEmail}</p>
                     )}
                     <div className="flex items-center gap-6 mt-2 flex-wrap">
                       <div className="flex items-center gap-2">
                         <DollarSign className="w-4 h-4 text-[var(--sf-gold)]" />
-                        <span className="text-sm text-white font-semibold">£{client.monthlyFee}/mo</span>
+                        <span className="text-sm text-[#f3eee6] font-semibold">£{client.monthlyFee}/mo</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <Bot className="w-4 h-4 text-[var(--sf-gold)]" />
-                        <span className="text-sm text-neutral-400">{client.botCount || 0} bots</span>
+                        <span className="text-sm text-[#a89e8d]">{client.botCount || 0} bots</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <TrendingUp className="w-4 h-4 text-[var(--sf-gold)]" />
-                        <span className="text-sm text-neutral-400">
+                        <span className="text-sm text-[#a89e8d]">
                           £{(client.totalRevenue || 0).toFixed(2)} revenue
                         </span>
                       </div>
@@ -203,54 +203,54 @@ export default function ClientsPage() {
       </SfsContainer>
 
       <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-        <DialogContent className="bg-[#0e0e0e] border border-[var(--sf-gold)]/20 text-white">
+        <DialogContent className="bg-[#0e0e0e] border border-[var(--sf-gold)]/20 text-[#f3eee6]">
           <DialogHeader>
-            <DialogTitle className="text-white">Add New Client</DialogTitle>
-            <DialogDescription className="text-neutral-400">
+            <DialogTitle className="text-[#f3eee6]">Add New Client</DialogTitle>
+            <DialogDescription className="text-[#a89e8d]">
               Add a new e-commerce business to manage their social media bots
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <Label htmlFor="businessName" className="text-white">Business Name *</Label>
+              <Label htmlFor="businessName" className="text-[#f3eee6]">Business Name *</Label>
               <Input
                 id="businessName"
                 placeholder="Joe's Sneakers"
                 value={formData.businessName}
                 onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
-                className="bg-white/5 border-white/10 text-white"
+                className="bg-white/5 border-white/10 text-[#f3eee6]"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="contactEmail" className="text-white">Contact Email</Label>
+              <Label htmlFor="contactEmail" className="text-[#f3eee6]">Contact Email</Label>
               <Input
                 id="contactEmail"
                 type="email"
                 placeholder="joe@sneakers.com"
                 value={formData.contactEmail}
                 onChange={(e) => setFormData({ ...formData, contactEmail: e.target.value })}
-                className="bg-white/5 border-white/10 text-white"
+                className="bg-white/5 border-white/10 text-[#f3eee6]"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="contactPhone" className="text-white">Contact Phone</Label>
+              <Label htmlFor="contactPhone" className="text-[#f3eee6]">Contact Phone</Label>
               <Input
                 id="contactPhone"
                 placeholder="+44 7700 900000"
                 value={formData.contactPhone}
                 onChange={(e) => setFormData({ ...formData, contactPhone: e.target.value })}
-                className="bg-white/5 border-white/10 text-white"
+                className="bg-white/5 border-white/10 text-[#f3eee6]"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="monthlyFee" className="text-white">Monthly Fee (£) *</Label>
+              <Label htmlFor="monthlyFee" className="text-[#f3eee6]">Monthly Fee (£) *</Label>
               <Input
                 id="monthlyFee"
                 type="number"
                 placeholder="200"
                 value={formData.monthlyFee}
                 onChange={(e) => setFormData({ ...formData, monthlyFee: e.target.value })}
-                className="bg-white/5 border-white/10 text-white"
+                className="bg-white/5 border-white/10 text-[#f3eee6]"
               />
             </div>
           </div>

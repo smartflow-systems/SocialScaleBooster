@@ -41,7 +41,7 @@ function TemplateCard({
               </span>
             )}
             {template.platform && (
-              <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-white/5 text-neutral-300 border border-white/10">
+              <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-white/5 text-[#d8d2c4] border border-white/10">
                 {PLATFORM_LABELS[template.platform] ?? template.platform}
               </span>
             )}
@@ -51,8 +51,8 @@ function TemplateCard({
           )}
         </div>
 
-        <h3 className="text-base font-semibold text-white mb-1">{template.name}</h3>
-        <p className="text-sm text-neutral-400 flex-1 mb-4 line-clamp-3">
+        <h3 className="text-base font-semibold text-[#f3eee6] mb-1">{template.name}</h3>
+        <p className="text-sm text-[#a89e8d] flex-1 mb-4 line-clamp-3">
           {template.description}
         </p>
 
@@ -130,7 +130,7 @@ function UseTemplateModal({
       <GlassCard className="w-full max-w-md p-6 relative">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-neutral-400 hover:text-white transition-colors"
+          className="absolute top-4 right-4 text-[#a89e8d] hover:text-[#f3eee6] transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
@@ -143,30 +143,30 @@ function UseTemplateModal({
             <GoldHeading level={2} className="text-lg font-semibold">
               Use Template
             </GoldHeading>
-            <p className="text-xs text-neutral-400">{template.name}</p>
+            <p className="text-xs text-[#a89e8d]">{template.name}</p>
           </div>
         </div>
 
-        <p className="text-sm text-neutral-400 mb-5">{template.description}</p>
+        <p className="text-sm text-[#a89e8d] mb-5">{template.description}</p>
 
-        <p className="text-xs text-neutral-500 mb-5">
+        <p className="text-xs text-[#8a8071] mb-5">
           Bot running is not yet available — saving this template creates a stored bot setup only.
           It won't post, engage or message anyone.
         </p>
 
         <div className="mb-5">
-          <label className="block text-sm font-medium text-neutral-300 mb-1.5">
+          <label className="block text-sm font-medium text-[#d8d2c4] mb-1.5">
             Bot name
           </label>
           <Input
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Enter a name for your bot"
-            className="bg-white/5 border-white/10 text-white placeholder:text-neutral-500 focus:border-[var(--sf-gold)]/50"
+            className="bg-white/5 border-white/10 text-[#f3eee6] placeholder:text-[#8a8071] focus:border-[var(--sf-gold)]/50"
           />
         </div>
 
-        <div className="flex gap-2 flex-wrap text-xs text-neutral-400 mb-5">
+        <div className="flex gap-2 flex-wrap text-xs text-[#a89e8d] mb-5">
           {template.platform && (
             <span className="px-2 py-0.5 rounded-full bg-white/5 border border-white/10">
               {PLATFORM_LABELS[template.platform] ?? template.platform}
@@ -182,7 +182,7 @@ function UseTemplateModal({
         <div className="flex gap-3">
           <button
             onClick={onClose}
-            className="flex-1 px-4 py-2 rounded-lg border border-white/10 text-neutral-400 hover:text-white hover:border-white/20 transition-colors text-sm"
+            className="flex-1 px-4 py-2 rounded-lg border border-white/10 text-[#a89e8d] hover:text-[#f3eee6] hover:border-white/20 transition-colors text-sm"
           >
             Cancel
           </button>
@@ -249,7 +249,7 @@ export default function Marketplace() {
   });
 
   return (
-    <div className="min-h-screen bg-[var(--sf-black)] text-white">
+    <div className="min-h-screen bg-[var(--sf-black)] text-[#f3eee6]">
       <SfsContainer className="max-w-6xl mx-auto px-4 py-8">
         <Link
           href="/dashboard"
@@ -267,7 +267,7 @@ export default function Marketplace() {
             <GoldHeading level={1} className="text-2xl font-bold">
               Marketplace
             </GoldHeading>
-            <p className="text-neutral-400 text-sm">
+            <p className="text-[#a89e8d] text-sm">
               Browse bot templates and apply them instantly
             </p>
           </div>
@@ -277,17 +277,17 @@ export default function Marketplace() {
         <GlassCard className="p-4 mb-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div className="relative">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500 pointer-events-none" />
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#8a8071] pointer-events-none" />
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search templates..."
-                className="pl-9 bg-white/5 border-white/10 text-white placeholder:text-neutral-500 focus:border-[var(--sf-gold)]/50"
+                className="pl-9 bg-white/5 border-white/10 text-[#f3eee6] placeholder:text-[#8a8071] focus:border-[var(--sf-gold)]/50"
               />
             </div>
 
             <Select value={category} onValueChange={setCategory}>
-              <SelectTrigger className="bg-white/5 border-white/10 text-white">
+              <SelectTrigger className="bg-white/5 border-white/10 text-[#f3eee6]">
                 <SelectValue placeholder="Category" />
               </SelectTrigger>
               <SelectContent>
@@ -300,7 +300,7 @@ export default function Marketplace() {
             </Select>
 
             <Select value={platform} onValueChange={setPlatform}>
-              <SelectTrigger className="bg-white/5 border-white/10 text-white">
+              <SelectTrigger className="bg-white/5 border-white/10 text-[#f3eee6]">
                 <SelectValue placeholder="Platform" />
               </SelectTrigger>
               <SelectContent>
@@ -317,7 +317,7 @@ export default function Marketplace() {
               className={`flex items-center justify-center gap-2 px-4 py-2 rounded-lg border text-sm font-medium transition-colors ${
                 premiumOnly
                   ? "bg-[var(--sf-gold)] text-[var(--sf-black)] border-[var(--sf-gold)]"
-                  : "bg-white/5 text-neutral-300 border-white/10 hover:border-[var(--sf-gold)]/40 hover:text-[var(--sf-gold)]"
+                  : "bg-white/5 text-[#d8d2c4] border-white/10 hover:border-[var(--sf-gold)]/40 hover:text-[var(--sf-gold)]"
               }`}
             >
               <Crown className="w-4 h-4" />
@@ -328,7 +328,7 @@ export default function Marketplace() {
 
         {/* Stats */}
         {templates.length > 0 && (
-          <div className="flex flex-wrap gap-4 mb-6 text-sm text-neutral-400">
+          <div className="flex flex-wrap gap-4 mb-6 text-sm text-[#a89e8d]">
             <span>
               <span className="text-[var(--sf-gold)] font-semibold">{templates.length}</span> total templates
             </span>
@@ -340,7 +340,7 @@ export default function Marketplace() {
             </span>
             {filtered.length !== templates.length && (
               <span>
-                <span className="text-white font-semibold">{filtered.length}</span> matching filters
+                <span className="text-[#f3eee6] font-semibold">{filtered.length}</span> matching filters
               </span>
             )}
           </div>
@@ -355,8 +355,8 @@ export default function Marketplace() {
           </div>
         ) : filtered.length === 0 ? (
           <GlassCard className="p-12 text-center">
-            <Bot className="w-12 h-12 text-neutral-600 mx-auto mb-4" />
-            <p className="text-neutral-400">
+            <Bot className="w-12 h-12 text-[#6f6656] mx-auto mb-4" />
+            <p className="text-[#a89e8d]">
               {templates.length === 0
                 ? "No templates available yet. Check back soon."
                 : "No templates match your filters."}

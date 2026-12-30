@@ -13,7 +13,7 @@ const TUTORIALS = [
 
 export default function Tutorials() {
   return (
-    <div className="min-h-screen bg-[var(--sf-black)] text-white">
+    <div className="min-h-screen bg-[var(--sf-black)] text-[#f3eee6]">
       <SfsContainer className="max-w-6xl mx-auto px-4 py-8">
         <Link href="/dashboard" className="inline-flex items-center gap-2 text-[var(--sf-gold)] hover:text-[var(--sf-gold-2)] transition-colors mb-8">
           <ArrowLeft className="w-4 h-4" />
@@ -25,7 +25,7 @@ export default function Tutorials() {
           </div>
           <div>
             <GoldHeading level={1} className="text-2xl font-bold">Tutorials</GoldHeading>
-            <p className="text-neutral-400 text-sm">Learn how to get the most out of SmartFlow AI</p>
+            <p className="text-[#a89e8d] text-sm">Learn how to get the most out of SocialScaleBooster</p>
           </div>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -37,14 +37,14 @@ export default function Tutorials() {
                   <div className="aspect-video rounded-lg bg-gradient-to-br from-[var(--sf-gold)]/15 to-[var(--sf-gold-2)]/5 border border-[var(--sf-gold)]/20 flex items-center justify-center mb-4">
                     <Play className="w-10 h-10 text-[var(--sf-gold)]" />
                   </div>
-                  <div className="flex items-center justify-between text-xs text-neutral-400 mb-2">
+                  <div className="flex items-center justify-between text-xs text-[#a89e8d] mb-2">
                     <span>{t.level}</span>
                     <span className="inline-flex items-center gap-1">
                       <Clock className="w-3 h-3" /> {t.duration}
                     </span>
                   </div>
-                  <h3 className="text-base font-semibold text-white mb-1">{t.title}</h3>
-                  <p className="text-sm text-neutral-400 flex-1 mb-4">{t.description}</p>
+                  <h3 className="text-base font-semibold text-[#f3eee6] mb-1">{t.title}</h3>
+                  <p className="text-sm text-[#a89e8d] flex-1 mb-4">{t.description}</p>
                   <GhostButton className="w-full inline-flex items-center justify-center">Watch</GhostButton>
                 </GlassCard>
               </FadeInUp>

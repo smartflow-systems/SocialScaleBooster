@@ -67,7 +67,7 @@ export default function AIStudio() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--sf-black)] text-white">
+    <div className="min-h-screen bg-[var(--sf-black)] text-[#f3eee6]">
       <SfsContainer className="max-w-5xl mx-auto px-4 py-8">
         <Link href="/dashboard" className="inline-flex items-center gap-2 text-[var(--sf-gold)] hover:text-[var(--sf-gold-2)] transition-colors mb-8">
           <ArrowLeft className="w-4 h-4" />
@@ -80,35 +80,35 @@ export default function AIStudio() {
           </div>
           <div>
             <GoldHeading level={1} className="text-2xl font-bold">AI Studio</GoldHeading>
-            <p className="text-neutral-400 text-sm">Generate platform-optimized social media posts with AI</p>
+            <p className="text-[#a89e8d] text-sm">Generate platform-optimized social media posts with AI</p>
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <GlassCard className="p-6">
-            <h2 className="text-white font-semibold mb-4 flex items-center gap-2">
+            <h2 className="text-[#f3eee6] font-semibold mb-4 flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[var(--sf-gold)]" />
               Post Generator
             </h2>
 
             <div className="space-y-4">
               <div>
-                <label className="text-sm text-neutral-400 mb-1 block">Topic / Product</label>
+                <label className="text-sm text-[#a89e8d] mb-1 block">Topic / Product</label>
                 <textarea
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
                   placeholder="Describe what you want to post about... e.g. 'New summer collection launch with 20% discount'"
-                  className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-3 text-white placeholder:text-neutral-500 focus:outline-none focus:border-[var(--sf-gold)]/50 resize-none h-24"
+                  className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-3 text-[#f3eee6] placeholder:text-[#8a8071] focus:outline-none focus:border-[var(--sf-gold)]/50 resize-none h-24"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm text-neutral-400 mb-1 block">Platform</label>
+                  <label className="text-sm text-[#a89e8d] mb-1 block">Platform</label>
                   <select
                     value={platform}
                     onChange={(e) => setPlatform(e.target.value)}
-                    className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[var(--sf-gold)]/50"
+                    className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-[#f3eee6] focus:outline-none focus:border-[var(--sf-gold)]/50"
                   >
                     {PLATFORMS.map((p) => (
                       <option key={p.value} value={p.value}>{p.label}</option>
@@ -116,11 +116,11 @@ export default function AIStudio() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-sm text-neutral-400 mb-1 block">Tone</label>
+                  <label className="text-sm text-[#a89e8d] mb-1 block">Tone</label>
                   <select
                     value={tone}
                     onChange={(e) => setTone(e.target.value)}
-                    className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[var(--sf-gold)]/50"
+                    className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-[#f3eee6] focus:outline-none focus:border-[var(--sf-gold)]/50"
                   >
                     {TONES.map((t) => (
                       <option key={t.value} value={t.value}>{t.label}</option>
@@ -130,11 +130,11 @@ export default function AIStudio() {
               </div>
 
               <div>
-                <label className="text-sm text-neutral-400 mb-1 block">Industry (optional)</label>
+                <label className="text-sm text-[#a89e8d] mb-1 block">Industry (optional)</label>
                 <select
                   value={industry}
                   onChange={(e) => setIndustry(e.target.value)}
-                  className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[var(--sf-gold)]/50"
+                  className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-[#f3eee6] focus:outline-none focus:border-[var(--sf-gold)]/50"
                 >
                   <option value="">Select industry...</option>
                   {INDUSTRIES.map((i) => (
@@ -144,12 +144,12 @@ export default function AIStudio() {
               </div>
 
               <div>
-                <label className="text-sm text-neutral-400 mb-1 block">Target Audience (optional)</label>
+                <label className="text-sm text-[#a89e8d] mb-1 block">Target Audience (optional)</label>
                 <input
                   value={targetAudience}
                   onChange={(e) => setTargetAudience(e.target.value)}
                   placeholder="e.g. Women 25-35 interested in skincare"
-                  className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-white placeholder:text-neutral-500 focus:outline-none focus:border-[var(--sf-gold)]/50"
+                  className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-[#f3eee6] placeholder:text-[#8a8071] focus:outline-none focus:border-[var(--sf-gold)]/50"
                 />
               </div>
 
@@ -180,10 +180,10 @@ export default function AIStudio() {
 
           <GlassCard className="p-6 min-h-[400px] flex flex-col">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-white font-semibold">Generated Content</h2>
+              <h2 className="text-[#f3eee6] font-semibold">Generated Content</h2>
               {result && (
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-neutral-400">✓ Generated</span>
+                  <span className="text-xs text-[#a89e8d]">✓ Generated</span>
                   <GhostButton onClick={copyToClipboard} className="!py-1.5 !px-3 text-xs">
                     <Copy className="w-3.5 h-3.5 mr-1" /> Copy
                   </GhostButton>
@@ -198,21 +198,21 @@ export default function AIStudio() {
               <div className="flex-1 flex items-center justify-center">
                 <div className="text-center">
                   <Loader2 className="w-8 h-8 text-[var(--sf-gold)] animate-spin mx-auto mb-3" />
-                  <p className="text-neutral-400 text-sm">AI is crafting your post...</p>
+                  <p className="text-[#a89e8d] text-sm">AI is crafting your post...</p>
                 </div>
               </div>
             ) : result ? (
               <div className="flex-1">
                 <div className="bg-[var(--sf-black)] rounded-lg p-4 border border-[var(--sf-gold)]/10">
-                  <p className="text-white whitespace-pre-wrap leading-relaxed">{result}</p>
+                  <p className="text-[#f3eee6] whitespace-pre-wrap leading-relaxed">{result}</p>
                 </div>
               </div>
             ) : (
               <div className="flex-1 flex items-center justify-center">
                 <div className="text-center">
                   <Bot className="w-12 h-12 text-[var(--sf-gold)]/30 mx-auto mb-3" />
-                  <p className="text-neutral-400 text-sm">Your generated post will appear here</p>
-                  <p className="text-neutral-500 text-xs mt-1">Fill in the details and click Generate</p>
+                  <p className="text-[#a89e8d] text-sm">Your generated post will appear here</p>
+                  <p className="text-[#8a8071] text-xs mt-1">Fill in the details and click Generate</p>
                 </div>
               </div>
             )}

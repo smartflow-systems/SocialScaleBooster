@@ -93,17 +93,17 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--sf-black)] text-white" style={{ fontFamily: "'Inter', sans-serif" }}>
+    <div className="min-h-screen bg-[var(--sf-black)] text-[#f3eee6]" style={{ fontFamily: "'Inter', sans-serif" }}>
 
       {/* Top bar */}
       <div className="border-b border-white/5 bg-[var(--sf-black)]/80 backdrop-blur px-4 sm:px-6 py-3.5 flex items-center justify-between sticky top-0 z-20">
         <div>
-          <p className="text-sm text-neutral-400">
-            {greeting()}, <span className="text-white font-semibold">{user?.businessName || user?.username || "there"}</span>
+          <p className="text-sm text-[#a89e8d]">
+            {greeting()}, <span className="text-[#f3eee6] font-semibold">{user?.businessName || user?.username || "there"}</span>
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <button className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-neutral-400 hover:text-white transition-colors">
+          <button className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-[#a89e8d] hover:text-[#f3eee6] transition-colors">
             <Bell className="w-4 h-4" />
           </button>
           {profileLoading ? null : isPremium ? (
@@ -131,12 +131,12 @@ export default function Dashboard() {
           <GoldHeading level={1} className="text-3xl md:text-4xl font-extrabold mb-1">
             <span className="text-plain-white">{greeting()},</span> {user?.businessName || user?.username || "there"}
           </GoldHeading>
-          <p className="text-neutral-400 text-sm">Here's a snapshot of what you can do today.</p>
+          <p className="text-[#a89e8d] text-sm">Here's a snapshot of what you can do today.</p>
         </div>
 
         {/* Quick Actions */}
         <div>
-          <h2 className="text-xs font-bold uppercase tracking-widest text-neutral-500 mb-4">Quick Actions</h2>
+          <h2 className="text-xs font-bold uppercase tracking-widest text-[#8a8071] mb-4">Quick Actions</h2>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
             {quickActions.map(({ label, desc, icon: Icon, href, tone }) => (
               <GlassCard
@@ -147,9 +147,9 @@ export default function Dashboard() {
                 onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setLocation(href); }}
                 className={`group cursor-pointer p-4 text-left transition-all hover:-translate-y-0.5 hover:shadow-[var(--sf-glow-gold-sm)] ${toneClass[tone]}`}
               >
-                <Icon className="w-5 h-5 text-white mb-2.5" />
-                <p className="text-xs font-semibold text-white leading-tight">{label}</p>
-                <p className="text-[10px] text-neutral-500 mt-0.5 leading-tight">{desc}</p>
+                <Icon className="w-5 h-5 text-[#f3eee6] mb-2.5" />
+                <p className="text-xs font-semibold text-[#f3eee6] leading-tight">{label}</p>
+                <p className="text-[10px] text-[#8a8071] mt-0.5 leading-tight">{desc}</p>
               </GlassCard>
             ))}
           </div>
@@ -158,8 +158,8 @@ export default function Dashboard() {
         {/* Getting Started checklist */}
         <div>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-neutral-500">Getting Started</h2>
-            <span className="text-xs text-neutral-600">4 steps to your first post</span>
+            <h2 className="text-xs font-bold uppercase tracking-widest text-[#8a8071]">Getting Started</h2>
+            <span className="text-xs text-[#6f6656]">4 steps to your first post</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {gettingStarted.map(({ step, label, desc, href, icon: Icon }) => (
@@ -178,10 +178,10 @@ export default function Dashboard() {
                   <div className="flex items-center gap-2 mb-0.5">
                     <span className="text-[10px] font-bold text-[var(--sf-gold)]/60 uppercase tracking-widest">Step {step}</span>
                   </div>
-                  <p className="text-sm font-semibold text-white">{label}</p>
-                  <p className="text-xs text-neutral-500">{desc}</p>
+                  <p className="text-sm font-semibold text-[#f3eee6]">{label}</p>
+                  <p className="text-xs text-[#8a8071]">{desc}</p>
                 </div>
-                <ArrowRight className="w-4 h-4 text-neutral-600 group-hover:text-[var(--sf-gold)] transition-colors flex-shrink-0" />
+                <ArrowRight className="w-4 h-4 text-[#6f6656] group-hover:text-[var(--sf-gold)] transition-colors flex-shrink-0" />
               </GlassCard>
             ))}
           </div>
@@ -189,7 +189,7 @@ export default function Dashboard() {
 
         {/* Stats row */}
         <div>
-          <h2 className="text-xs font-bold uppercase tracking-widest text-neutral-500 mb-4">Your Stats</h2>
+          <h2 className="text-xs font-bold uppercase tracking-widest text-[#8a8071] mb-4">Your Stats</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {stats.map((s, i) => (
               <FadeInUp
@@ -197,9 +197,9 @@ export default function Dashboard() {
                 stagger={(Math.min(i + 1, 4) as 1 | 2 | 3 | 4)}
               >
                 <GlassCard className="p-5 h-full">
-                  <p className="text-xs text-neutral-500 mb-1">{s.label}</p>
-                  <p className={`text-2xl font-extrabold ${s.real ? "text-white" : "text-neutral-500"}`}>{s.value}</p>
-                  <p className="text-[10px] text-neutral-600 mt-1">{s.note}</p>
+                  <p className="text-xs text-[#8a8071] mb-1">{s.label}</p>
+                  <p className={`text-2xl font-extrabold ${s.real ? "text-[#f3eee6]" : "text-[#8a8071]"}`}>{s.value}</p>
+                  <p className="text-[10px] text-[#6f6656] mt-1">{s.note}</p>
                 </GlassCard>
               </FadeInUp>
             ))}
@@ -208,7 +208,7 @@ export default function Dashboard() {
 
         {/* Explore features */}
         <div>
-          <h2 className="text-xs font-bold uppercase tracking-widest text-neutral-500 mb-4">Explore Features</h2>
+          <h2 className="text-xs font-bold uppercase tracking-widest text-[#8a8071] mb-4">Explore Features</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
             {features.map(({ label, desc, href, icon: Icon }) => (
               <GlassCard
@@ -220,10 +220,10 @@ export default function Dashboard() {
                 className="group cursor-pointer p-5 hover:!border-[var(--sf-gold)]/25 transition-all hover:-translate-y-0.5"
               >
                 <div className="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center mb-3">
-                  <Icon className="w-4 h-4 text-neutral-400 group-hover:text-[var(--sf-gold)] transition-colors" />
+                  <Icon className="w-4 h-4 text-[#a89e8d] group-hover:text-[var(--sf-gold)] transition-colors" />
                 </div>
-                <p className="text-sm font-semibold text-white mb-0.5">{label}</p>
-                <p className="text-xs text-neutral-500">{desc}</p>
+                <p className="text-sm font-semibold text-[#f3eee6] mb-0.5">{label}</p>
+                <p className="text-xs text-[#8a8071]">{desc}</p>
               </GlassCard>
             ))}
           </div>
@@ -232,11 +232,11 @@ export default function Dashboard() {
         {/* Plan banner — driven by the signed-in user's real plan state */}
         {profileLoading ? (
           <GlassCard className="p-6">
-            <p className="text-sm text-neutral-400">Loading your plan…</p>
+            <p className="text-sm text-[#a89e8d]">Loading your plan…</p>
           </GlassCard>
         ) : !profile ? (
           <GlassCard className="p-6">
-            <p className="text-sm text-neutral-400">
+            <p className="text-sm text-[#a89e8d]">
               We couldn&apos;t load your plan details. Refresh the page and try again.
             </p>
           </GlassCard>
@@ -244,8 +244,8 @@ export default function Dashboard() {
           <GlassCard className="!border-[var(--sf-gold)]/20 bg-gradient-to-r from-[var(--sf-gold)]/10 to-[var(--sf-black)] p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <p className="text-[var(--sf-gold)] text-xs font-bold uppercase tracking-widest mb-1">You&apos;re on Premium</p>
-              <h3 className="text-lg font-extrabold text-white mb-1">Your Premium plan is active</h3>
-              <p className="text-sm text-neutral-400">Unlimited AI generations and the full post builder &amp; scheduler are included in your plan.</p>
+              <h3 className="text-lg font-extrabold text-[#f3eee6] mb-1">Your Premium plan is active</h3>
+              <p className="text-sm text-[#a89e8d]">Unlimited AI generations and the full post builder &amp; scheduler are included in your plan.</p>
             </div>
             <GoldButton
               onClick={() => setLocation("/settings")}
@@ -258,8 +258,8 @@ export default function Dashboard() {
           <GlassCard className="!border-[var(--sf-gold)]/20 bg-gradient-to-r from-[var(--sf-gold)]/10 to-[var(--sf-black)] p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <p className="text-[var(--sf-gold)] text-xs font-bold uppercase tracking-widest mb-1">You&apos;re on the Free plan</p>
-              <h3 className="text-lg font-extrabold text-white mb-1">Unlock unlimited content planning and AI generation</h3>
-              <p className="text-sm text-neutral-400">Upgrade to Pro — £49/mo. Cancel any time.</p>
+              <h3 className="text-lg font-extrabold text-[#f3eee6] mb-1">Unlock unlimited content planning and AI generation</h3>
+              <p className="text-sm text-[#a89e8d]">Upgrade to Pro — £49/mo. Cancel any time.</p>
             </div>
             <GoldButton
               onClick={() => setLocation("/subscribe")}

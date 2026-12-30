@@ -53,7 +53,7 @@ export default function Hashtags() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--sf-black)] text-white">
+    <div className="min-h-screen bg-[var(--sf-black)] text-[#f3eee6]">
       <SfsContainer className="max-w-5xl mx-auto px-4 py-8">
         <Link href="/dashboard" className="inline-flex items-center gap-2 text-[var(--sf-gold)] hover:text-[var(--sf-gold-2)] transition-colors mb-8">
           <ArrowLeft className="w-4 h-4" />
@@ -66,35 +66,35 @@ export default function Hashtags() {
           </div>
           <div>
             <GoldHeading level={1} className="text-2xl font-bold">Hashtag Research</GoldHeading>
-            <p className="text-neutral-400 text-sm">AI-powered hashtag suggestions to maximize your reach</p>
+            <p className="text-[#a89e8d] text-sm">AI-powered hashtag suggestions to maximize your reach</p>
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <GlassCard className="p-6">
-            <h2 className="text-white font-semibold mb-4 flex items-center gap-2">
+            <h2 className="text-[#f3eee6] font-semibold mb-4 flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[var(--sf-gold)]" />
               Find Hashtags
             </h2>
 
             <div className="space-y-4">
               <div>
-                <label className="text-sm text-neutral-400 mb-1 block">Topic / Niche</label>
+                <label className="text-sm text-[#a89e8d] mb-1 block">Topic / Niche</label>
                 <textarea
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
                   placeholder="What is your content about? e.g. 'Organic skincare products for sensitive skin'"
-                  className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-3 text-white placeholder:text-neutral-500 focus:outline-none focus:border-[var(--sf-gold)]/50 resize-none h-24"
+                  className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-3 text-[#f3eee6] placeholder:text-[#8a8071] focus:outline-none focus:border-[var(--sf-gold)]/50 resize-none h-24"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm text-neutral-400 mb-1 block">Platform</label>
+                  <label className="text-sm text-[#a89e8d] mb-1 block">Platform</label>
                   <select
                     value={platform}
                     onChange={(e) => setPlatform(e.target.value)}
-                    className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[var(--sf-gold)]/50"
+                    className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-[#f3eee6] focus:outline-none focus:border-[var(--sf-gold)]/50"
                   >
                     {PLATFORMS.map((p) => (
                       <option key={p.value} value={p.value}>{p.label}</option>
@@ -102,11 +102,11 @@ export default function Hashtags() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-sm text-neutral-400 mb-1 block">Number of Hashtags</label>
+                  <label className="text-sm text-[#a89e8d] mb-1 block">Number of Hashtags</label>
                   <select
                     value={count}
                     onChange={(e) => setCount(Number(e.target.value))}
-                    className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[var(--sf-gold)]/50"
+                    className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-[#f3eee6] focus:outline-none focus:border-[var(--sf-gold)]/50"
                   >
                     <option value={5}>5 hashtags</option>
                     <option value={10}>10 hashtags</option>
@@ -118,11 +118,11 @@ export default function Hashtags() {
               </div>
 
               <div>
-                <label className="text-sm text-neutral-400 mb-1 block">Industry (optional)</label>
+                <label className="text-sm text-[#a89e8d] mb-1 block">Industry (optional)</label>
                 <select
                   value={industry}
                   onChange={(e) => setIndustry(e.target.value)}
-                  className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[var(--sf-gold)]/50"
+                  className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-[#f3eee6] focus:outline-none focus:border-[var(--sf-gold)]/50"
                 >
                   <option value="">Select industry...</option>
                   {INDUSTRIES.map((i) => (
@@ -147,10 +147,10 @@ export default function Hashtags() {
 
           <GlassCard className="p-6 min-h-[350px] flex flex-col">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-white font-semibold">Suggested Hashtags</h2>
+              <h2 className="text-[#f3eee6] font-semibold">Suggested Hashtags</h2>
               {result && (
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-neutral-400">{tokensUsed} tokens</span>
+                  <span className="text-xs text-[#a89e8d]">{tokensUsed} tokens</span>
                   <GhostButton onClick={copyToClipboard} className="!py-1.5 !px-3 text-xs">
                     <Copy className="w-3.5 h-3.5 mr-1" /> Copy All
                   </GhostButton>
@@ -162,7 +162,7 @@ export default function Hashtags() {
               <div className="flex-1 flex items-center justify-center">
                 <div className="text-center">
                   <Loader2 className="w-8 h-8 text-[var(--sf-gold)] animate-spin mx-auto mb-3" />
-                  <p className="text-neutral-400 text-sm">Finding the best hashtags...</p>
+                  <p className="text-[#a89e8d] text-sm">Finding the best hashtags...</p>
                 </div>
               </div>
             ) : result ? (
@@ -175,8 +175,8 @@ export default function Hashtags() {
               <div className="flex-1 flex items-center justify-center">
                 <div className="text-center">
                   <Hash className="w-12 h-12 text-[var(--sf-gold)]/30 mx-auto mb-3" />
-                  <p className="text-neutral-400 text-sm">Your hashtags will appear here</p>
-                  <p className="text-neutral-500 text-xs mt-1">Enter a topic and click Find Hashtags</p>
+                  <p className="text-[#a89e8d] text-sm">Your hashtags will appear here</p>
+                  <p className="text-[#8a8071] text-xs mt-1">Enter a topic and click Find Hashtags</p>
                 </div>
               </div>
             )}

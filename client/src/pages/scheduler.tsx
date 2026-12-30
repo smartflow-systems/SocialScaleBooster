@@ -127,7 +127,7 @@ function EditPostForm({
 
   return (
     <GlassCard className="p-5 mt-2 !border-[var(--sf-gold)]/40">
-      <h3 className="text-sm font-semibold text-white mb-4">Edit Scheduled Post</h3>
+      <h3 className="text-sm font-semibold text-[#f3eee6] mb-4">Edit Scheduled Post</h3>
       <Form {...editForm}>
         <form onSubmit={editForm.handleSubmit(data => updateMutation.mutate(data))} className="space-y-4">
           <FormField
@@ -135,16 +135,16 @@ function EditPostForm({
             name="platform"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-neutral-400">Platform</FormLabel>
+                <FormLabel className="text-[#a89e8d]">Platform</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
-                    <SelectTrigger className="bg-[var(--sf-black)] border-[var(--sf-gold)]/20 text-white">
+                    <SelectTrigger className="bg-[var(--sf-black)] border-[var(--sf-gold)]/20 text-[#f3eee6]">
                       <SelectValue placeholder="Select platform" />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent className="bg-[var(--sf-black)] border-[var(--sf-gold)]/20">
                     {platforms.map(p => (
-                      <SelectItem key={p.value} value={p.value} disabled={!p.available} className="text-white focus:bg-white/5">
+                      <SelectItem key={p.value} value={p.value} disabled={!p.available} className="text-[#f3eee6] focus:bg-white/5">
                         <div className="flex items-center gap-2">
                           <p.icon className={`w-4 h-4 ${p.color}`} />
                           {p.available ? p.label : `${p.label} (not yet available)`}
@@ -163,12 +163,12 @@ function EditPostForm({
             name="content"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-neutral-400">Post Content</FormLabel>
+                <FormLabel className="text-[#a89e8d]">Post Content</FormLabel>
                 <FormControl>
                   <Textarea
                     {...field}
                     placeholder="Write your post content here..."
-                    className="bg-[var(--sf-black)] border-[var(--sf-gold)]/20 text-white placeholder:text-neutral-400/50 min-h-[100px] resize-none"
+                    className="bg-[var(--sf-black)] border-[var(--sf-gold)]/20 text-[#f3eee6] placeholder:text-[#a89e8d]/50 min-h-[100px] resize-none"
                   />
                 </FormControl>
                 <FormMessage />
@@ -181,12 +181,12 @@ function EditPostForm({
             name="scheduledAt"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-neutral-400">Schedule Date & Time</FormLabel>
+                <FormLabel className="text-[#a89e8d]">Schedule Date & Time</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
                     type="datetime-local"
-                    className="bg-[var(--sf-black)] border-[var(--sf-gold)]/20 text-white"
+                    className="bg-[var(--sf-black)] border-[var(--sf-gold)]/20 text-[#f3eee6]"
                     min={nowDatetimeLocalValue()}
                   />
                 </FormControl>
@@ -208,7 +208,7 @@ function EditPostForm({
               type="button"
               variant="outline"
               onClick={onCancel}
-              className="border-[var(--sf-gold)]/30 text-neutral-400 hover:text-white hover:bg-white/5 gap-2"
+              className="border-[var(--sf-gold)]/30 text-[#a89e8d] hover:text-[#f3eee6] hover:bg-white/5 gap-2"
             >
               <X className="w-4 h-4" />
               Cancel
@@ -268,20 +268,20 @@ function RetryRescheduleForm({
 
   return (
     <GlassCard className="p-5 mt-2 !border-blue-500/40">
-      <h3 className="text-sm font-semibold text-white mb-1">Reschedule & Retry</h3>
-      <p className="text-xs text-neutral-400 mb-4">Pick a new time in the future to re-queue this post. Content and platform stay the same.</p>
+      <h3 className="text-sm font-semibold text-[#f3eee6] mb-1">Reschedule & Retry</h3>
+      <p className="text-xs text-[#a89e8d] mb-4">Pick a new time in the future to re-queue this post. Content and platform stay the same.</p>
 
       <div className="mb-4 space-y-2">
         <div className="flex items-center gap-2">
-          <span className="text-xs text-neutral-500 w-16 shrink-0">Platform</span>
-          <div className="flex items-center gap-1.5 text-xs text-neutral-300">
+          <span className="text-xs text-[#8a8071] w-16 shrink-0">Platform</span>
+          <div className="flex items-center gap-1.5 text-xs text-[#d8d2c4]">
             {platformInfo && <platformInfo.icon className={`w-3.5 h-3.5 ${platformInfo.color}`} />}
             <span className="capitalize">{platformInfo?.label ?? post.platform}</span>
           </div>
         </div>
         <div className="flex items-start gap-2">
-          <span className="text-xs text-neutral-500 w-16 shrink-0 pt-0.5">Content</span>
-          <p className="text-xs text-neutral-300 line-clamp-3 leading-relaxed">{post.content}</p>
+          <span className="text-xs text-[#8a8071] w-16 shrink-0 pt-0.5">Content</span>
+          <p className="text-xs text-[#d8d2c4] line-clamp-3 leading-relaxed">{post.content}</p>
         </div>
       </div>
 
@@ -292,12 +292,12 @@ function RetryRescheduleForm({
             name="scheduledAt"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-neutral-400">New Scheduled Date & Time</FormLabel>
+                <FormLabel className="text-[#a89e8d]">New Scheduled Date & Time</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
                     type="datetime-local"
-                    className="bg-[var(--sf-black)] border-[var(--sf-gold)]/20 text-white"
+                    className="bg-[var(--sf-black)] border-[var(--sf-gold)]/20 text-[#f3eee6]"
                     min={nowDatetimeLocalValue()}
                   />
                 </FormControl>
@@ -310,7 +310,7 @@ function RetryRescheduleForm({
             <Button
               type="submit"
               disabled={retryWithRescheduleMutation.isPending}
-              className="bg-blue-500 hover:bg-blue-600 text-white font-semibold gap-2"
+              className="bg-blue-500 hover:bg-blue-600 text-[#f3eee6] font-semibold gap-2"
             >
               <RotateCcw className="w-4 h-4" />
               {retryWithRescheduleMutation.isPending ? "Rescheduling..." : "Reschedule & Retry"}
@@ -319,7 +319,7 @@ function RetryRescheduleForm({
               type="button"
               variant="outline"
               onClick={onCancel}
-              className="border-[var(--sf-gold)]/30 text-neutral-400 hover:text-white hover:bg-white/5 gap-2"
+              className="border-[var(--sf-gold)]/30 text-[#a89e8d] hover:text-[#f3eee6] hover:bg-white/5 gap-2"
             >
               <X className="w-4 h-4" />
               Cancel
@@ -400,7 +400,7 @@ function SortablePostCard({
           <button
             {...attributes}
             {...listeners}
-            className="cursor-grab active:cursor-grabbing p-0.5 text-neutral-400/50 hover:text-[var(--sf-gold)] transition-colors rounded"
+            className="cursor-grab active:cursor-grabbing p-0.5 text-[#a89e8d]/50 hover:text-[var(--sf-gold)] transition-colors rounded"
             title="Drag to reorder"
             aria-label="Drag to reorder"
           >
@@ -411,7 +411,7 @@ function SortablePostCard({
             size="icon"
             onClick={() => onMovePost(index, "up")}
             disabled={index === 0 || isReordering}
-            className="h-5 w-5 text-neutral-400 hover:text-[var(--sf-gold)] hover:bg-[var(--sf-gold)]/10 disabled:opacity-20"
+            className="h-5 w-5 text-[#a89e8d] hover:text-[var(--sf-gold)] hover:bg-[var(--sf-gold)]/10 disabled:opacity-20"
             title="Move up"
           >
             <ChevronUp className="w-3 h-3" />
@@ -421,7 +421,7 @@ function SortablePostCard({
             size="icon"
             onClick={() => onMovePost(index, "down")}
             disabled={index === total - 1 || isReordering}
-            className="h-5 w-5 text-neutral-400 hover:text-[var(--sf-gold)] hover:bg-[var(--sf-gold)]/10 disabled:opacity-20"
+            className="h-5 w-5 text-[#a89e8d] hover:text-[var(--sf-gold)] hover:bg-[var(--sf-gold)]/10 disabled:opacity-20"
             title="Move down"
           >
             <ChevronDown className="w-3 h-3" />
@@ -431,9 +431,9 @@ function SortablePostCard({
           <PlatformIcon platform={post.platform} />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-white text-sm line-clamp-2 mb-2">{post.content}</p>
+          <p className="text-[#f3eee6] text-sm line-clamp-2 mb-2">{post.content}</p>
           <div className="flex items-center gap-3 flex-wrap">
-            <span className="flex items-center gap-1 text-xs text-neutral-400">
+            <span className="flex items-center gap-1 text-xs text-[#a89e8d]">
               <Clock className="w-3 h-3" />
               {formatScheduledAt(post.scheduledAt)}
             </span>
@@ -453,7 +453,7 @@ function SortablePostCard({
                 {post.status}
               </Badge>
             )}
-            <span className="text-xs text-neutral-400 capitalize">
+            <span className="text-xs text-[#a89e8d] capitalize">
               {platforms.find(p => p.value === post.platform)?.label ?? post.platform}
             </span>
           </div>
@@ -470,7 +470,7 @@ function SortablePostCard({
                 onSetEditingPostId(null);
                 onSetRetryingPostId(isRetrying ? null : post.id);
               }}
-              className={`flex-shrink-0 ${isRetrying ? "text-blue-400 bg-blue-400/10" : "text-neutral-400 hover:text-blue-400 hover:bg-blue-400/10"}`}
+              className={`flex-shrink-0 ${isRetrying ? "text-blue-400 bg-blue-400/10" : "text-[#a89e8d] hover:text-blue-400 hover:bg-blue-400/10"}`}
               title="Reschedule & retry"
             >
               <RotateCcw className="w-4 h-4" />
@@ -483,7 +483,7 @@ function SortablePostCard({
               onSetRetryingPostId(null);
               onSetEditingPostId(isEditing ? null : post.id);
             }}
-            className={`hover:bg-[var(--sf-gold)]/10 flex-shrink-0 ${isEditing ? "text-[var(--sf-gold)]" : "text-neutral-400 hover:text-[var(--sf-gold)]"}`}
+            className={`hover:bg-[var(--sf-gold)]/10 flex-shrink-0 ${isEditing ? "text-[var(--sf-gold)]" : "text-[#a89e8d] hover:text-[var(--sf-gold)]"}`}
             title="Edit post"
           >
             <Pencil className="w-4 h-4" />
@@ -493,7 +493,7 @@ function SortablePostCard({
             size="icon"
             onClick={() => onDelete(post.id)}
             disabled={deletePending}
-            className="text-neutral-400 hover:text-red-400 hover:bg-red-400/10 flex-shrink-0"
+            className="text-[#a89e8d] hover:text-red-400 hover:bg-red-400/10 flex-shrink-0"
             title="Delete post"
           >
             <Trash2 className="w-4 h-4" />
@@ -541,9 +541,9 @@ function DragOverlayCard({ post }: { post: ScheduledPost }) {
           <PlatformIcon platform={post.platform} />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-white text-sm line-clamp-2 mb-2">{post.content}</p>
+          <p className="text-[#f3eee6] text-sm line-clamp-2 mb-2">{post.content}</p>
           <div className="flex items-center gap-3 flex-wrap">
-            <span className="flex items-center gap-1 text-xs text-neutral-400">
+            <span className="flex items-center gap-1 text-xs text-[#a89e8d]">
               <Clock className="w-3 h-3" />
               {formatScheduledAt(post.scheduledAt)}
             </span>
@@ -563,7 +563,7 @@ function DragOverlayCard({ post }: { post: ScheduledPost }) {
                 {post.status}
               </Badge>
             )}
-            <span className="text-xs text-neutral-400 capitalize">
+            <span className="text-xs text-[#a89e8d] capitalize">
               {platforms.find(p => p.value === post.platform)?.label ?? post.platform}
             </span>
           </div>
@@ -592,13 +592,13 @@ function PublishedPostCard({
           <PlatformIcon platform={post.platform} />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-white text-sm line-clamp-2 mb-2">{post.content}</p>
+          <p className="text-[#f3eee6] text-sm line-clamp-2 mb-2">{post.content}</p>
           <div className="flex items-center gap-3 flex-wrap">
-            <span className="flex items-center gap-1 text-xs text-neutral-400">
+            <span className="flex items-center gap-1 text-xs text-[#a89e8d]">
               <CheckCircle2 className="w-3 h-3 text-green-400" />
               Published {formatScheduledAt(post.scheduledAt)}
             </span>
-            <span className="text-xs text-neutral-400 capitalize">
+            <span className="text-xs text-[#a89e8d] capitalize">
               {platforms.find(p => p.value === post.platform)?.label ?? post.platform}
             </span>
           </div>
@@ -608,7 +608,7 @@ function PublishedPostCard({
           size="icon"
           onClick={() => onDelete(post.id)}
           disabled={deletePending}
-          className="text-neutral-400 hover:text-red-400 hover:bg-red-400/10 flex-shrink-0"
+          className="text-[#a89e8d] hover:text-red-400 hover:bg-red-400/10 flex-shrink-0"
           title="Remove from history"
         >
           <Trash2 className="w-4 h-4" />
@@ -791,7 +791,7 @@ export default function Scheduler() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--sf-black)] text-white">
+    <div className="min-h-screen bg-[var(--sf-black)] text-[#f3eee6]">
       <SfsContainer className="max-w-4xl mx-auto px-4 py-8">
         <Link href="/dashboard" className="inline-flex items-center gap-2 text-[var(--sf-gold)] hover:text-[var(--sf-gold-2)] transition-colors mb-8">
             <ArrowLeft className="w-4 h-4" />
@@ -805,7 +805,7 @@ export default function Scheduler() {
             </div>
             <div>
               <GoldHeading level={1} className="text-2xl font-bold">Post Scheduler</GoldHeading>
-              <p className="text-neutral-400 text-sm">Schedule posts for optimal engagement times</p>
+              <p className="text-[#a89e8d] text-sm">Schedule posts for optimal engagement times</p>
             </div>
           </div>
           <Button
@@ -819,7 +819,7 @@ export default function Scheduler() {
 
         {showForm && (
           <GlassCard className="p-6 mb-8 !border-[var(--sf-gold)]/30">
-            <h2 className="text-lg font-semibold text-white mb-4">New Scheduled Post</h2>
+            <h2 className="text-lg font-semibold text-[#f3eee6] mb-4">New Scheduled Post</h2>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                 <FormField
@@ -827,16 +827,16 @@ export default function Scheduler() {
                   name="platform"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-neutral-400">Platform</FormLabel>
+                      <FormLabel className="text-[#a89e8d]">Platform</FormLabel>
                       <Select onValueChange={field.onChange} value={field.value}>
                         <FormControl>
-                          <SelectTrigger className="bg-[var(--sf-black)] border-[var(--sf-gold)]/20 text-white">
+                          <SelectTrigger className="bg-[var(--sf-black)] border-[var(--sf-gold)]/20 text-[#f3eee6]">
                             <SelectValue placeholder="Select platform" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent className="bg-[var(--sf-black)] border-[var(--sf-gold)]/20">
                           {platforms.map(p => (
-                            <SelectItem key={p.value} value={p.value} disabled={!p.available} className="text-white focus:bg-white/5">
+                            <SelectItem key={p.value} value={p.value} disabled={!p.available} className="text-[#f3eee6] focus:bg-white/5">
                               <div className="flex items-center gap-2">
                                 <p.icon className={`w-4 h-4 ${p.color}`} />
                                 {p.available ? p.label : `${p.label} (not yet available)`}
@@ -855,12 +855,12 @@ export default function Scheduler() {
                   name="content"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-neutral-400">Post Content</FormLabel>
+                      <FormLabel className="text-[#a89e8d]">Post Content</FormLabel>
                       <FormControl>
                         <Textarea
                           {...field}
                           placeholder="Write your post content here..."
-                          className="bg-[var(--sf-black)] border-[var(--sf-gold)]/20 text-white placeholder:text-neutral-400/50 min-h-[100px] resize-none"
+                          className="bg-[var(--sf-black)] border-[var(--sf-gold)]/20 text-[#f3eee6] placeholder:text-[#a89e8d]/50 min-h-[100px] resize-none"
                         />
                       </FormControl>
                       <FormMessage />
@@ -873,12 +873,12 @@ export default function Scheduler() {
                   name="scheduledAt"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-neutral-400">Schedule Date & Time</FormLabel>
+                      <FormLabel className="text-[#a89e8d]">Schedule Date & Time</FormLabel>
                       <FormControl>
                         <Input
                           {...field}
                           type="datetime-local"
-                          className="bg-[var(--sf-black)] border-[var(--sf-gold)]/20 text-white"
+                          className="bg-[var(--sf-black)] border-[var(--sf-gold)]/20 text-[#f3eee6]"
                           min={nowDatetimeLocalValue()}
                         />
                       </FormControl>
@@ -899,7 +899,7 @@ export default function Scheduler() {
                     type="button"
                     variant="outline"
                     onClick={() => { setShowForm(false); form.reset(); }}
-                    className="border-[var(--sf-gold)]/30 text-neutral-400 hover:text-white hover:bg-white/5"
+                    className="border-[var(--sf-gold)]/30 text-[#a89e8d] hover:text-[#f3eee6] hover:bg-white/5"
                   >
                     Cancel
                   </Button>
@@ -913,7 +913,7 @@ export default function Scheduler() {
           <TabsList className="bg-white/5 border border-[var(--sf-gold)]/20 mb-6 w-full sm:w-auto">
             <TabsTrigger
               value="upcoming"
-              className="data-[state=active]:bg-[var(--sf-gold)] data-[state=active]:text-[var(--sf-black)] text-neutral-400 flex-1 sm:flex-none gap-2"
+              className="data-[state=active]:bg-[var(--sf-gold)] data-[state=active]:text-[var(--sf-black)] text-[#a89e8d] flex-1 sm:flex-none gap-2"
             >
               <Clock className="w-4 h-4" />
               Upcoming
@@ -925,7 +925,7 @@ export default function Scheduler() {
             </TabsTrigger>
             <TabsTrigger
               value="published"
-              className="data-[state=active]:bg-green-500 data-[state=active]:text-white text-neutral-400 flex-1 sm:flex-none gap-2"
+              className="data-[state=active]:bg-green-500 data-[state=active]:text-[#f3eee6] text-[#a89e8d] flex-1 sm:flex-none gap-2"
             >
               <CheckCircle2 className="w-4 h-4" />
               Published
@@ -940,19 +940,19 @@ export default function Scheduler() {
           <TabsContent value="upcoming">
             <div>
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-lg font-semibold text-white">
+                <h2 className="text-lg font-semibold text-[#f3eee6]">
                   Scheduled Queue
-                  <span className="ml-2 text-sm font-normal text-neutral-400">({upcomingPosts.length} post{upcomingPosts.length !== 1 ? "s" : ""})</span>
+                  <span className="ml-2 text-sm font-normal text-[#a89e8d]">({upcomingPosts.length} post{upcomingPosts.length !== 1 ? "s" : ""})</span>
                 </h2>
                 {upcomingPosts.length > 1 && (
                   <div className="flex items-center gap-3">
-                    <p className="text-xs text-neutral-400 hidden sm:block">Drag or use arrows to reorder</p>
+                    <p className="text-xs text-[#a89e8d] hidden sm:block">Drag or use arrows to reorder</p>
                     <Button
                       variant="outline"
                       size="sm"
                       onClick={() => setShowSortConfirm(true)}
                       disabled={sortByDateMutation.isPending || reorderMutation.isPending}
-                      className="border-[var(--sf-gold)]/30 text-neutral-400 hover:text-[var(--sf-gold)] hover:border-[var(--sf-gold)]/60 hover:bg-[var(--sf-gold)]/5 gap-1.5 text-xs h-7 px-3"
+                      className="border-[var(--sf-gold)]/30 text-[#a89e8d] hover:text-[var(--sf-gold)] hover:border-[var(--sf-gold)]/60 hover:bg-[var(--sf-gold)]/5 gap-1.5 text-xs h-7 px-3"
                       title="Reset to chronological order"
                     >
                       <ArrowUpDown className="w-3 h-3" />
@@ -971,7 +971,7 @@ export default function Scheduler() {
               ) : upcomingPosts.length === 0 ? (
                 <GlassCard className="p-10 text-center">
                   <Clock className="w-12 h-12 text-[var(--sf-gold)]/30 mx-auto mb-3" />
-                  <p className="text-neutral-400">No posts scheduled yet. Click "Schedule Post" to add one.</p>
+                  <p className="text-[#a89e8d]">No posts scheduled yet. Click "Schedule Post" to add one.</p>
                 </GlassCard>
               ) : (
                 <DndContext
@@ -1016,9 +1016,9 @@ export default function Scheduler() {
           <TabsContent value="published">
             <div>
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-lg font-semibold text-white">
+                <h2 className="text-lg font-semibold text-[#f3eee6]">
                   Published History
-                  <span className="ml-2 text-sm font-normal text-neutral-400">({publishedPosts.length} post{publishedPosts.length !== 1 ? "s" : ""})</span>
+                  <span className="ml-2 text-sm font-normal text-[#a89e8d]">({publishedPosts.length} post{publishedPosts.length !== 1 ? "s" : ""})</span>
                 </h2>
                 {!isLoading && publishedPosts.length > 0 && (
                   <Button
@@ -1039,8 +1039,8 @@ export default function Scheduler() {
                     onClick={() => setPublishedPlatformFilter("all")}
                     className={`px-3 py-1 rounded-full text-sm font-medium transition-colors border ${
                       publishedPlatformFilter === "all"
-                        ? "bg-white/10 border-white/30 text-white"
-                        : "bg-transparent border-white/10 text-neutral-400 hover:border-white/20 hover:text-neutral-300"
+                        ? "bg-white/10 border-white/30 text-[#f3eee6]"
+                        : "bg-transparent border-white/10 text-[#a89e8d] hover:border-white/20 hover:text-[#d8d2c4]"
                     }`}
                   >
                     All
@@ -1056,8 +1056,8 @@ export default function Scheduler() {
                           onClick={() => setPublishedPlatformFilter(p.value)}
                           className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium transition-colors border ${
                             isActive
-                              ? "bg-white/10 border-white/30 text-white"
-                              : "bg-transparent border-white/10 text-neutral-400 hover:border-white/20 hover:text-neutral-300"
+                              ? "bg-white/10 border-white/30 text-[#f3eee6]"
+                              : "bg-transparent border-white/10 text-[#a89e8d] hover:border-white/20 hover:text-[#d8d2c4]"
                           }`}
                         >
                           <Icon className={`w-3.5 h-3.5 ${p.color}`} />
@@ -1077,8 +1077,8 @@ export default function Scheduler() {
               ) : publishedPosts.length === 0 ? (
                 <GlassCard className="p-10 text-center !border-green-500/20 !bg-green-500/5">
                   <CheckCircle2 className="w-12 h-12 text-green-400/30 mx-auto mb-3" />
-                  <p className="text-neutral-400">No posts published yet.</p>
-                  <p className="text-neutral-500 text-sm mt-1">Posts will appear here once they go live automatically.</p>
+                  <p className="text-[#a89e8d]">No posts published yet.</p>
+                  <p className="text-[#8a8071] text-sm mt-1">Posts will appear here once they go live automatically.</p>
                 </GlassCard>
               ) : (
                 <div className="space-y-3">
@@ -1095,7 +1095,7 @@ export default function Scheduler() {
                   {publishedPosts.filter(post => publishedPlatformFilter !== "all" && post.platform === publishedPlatformFilter).length === 0 && publishedPlatformFilter !== "all" && (
                     <GlassCard className="p-10 text-center !border-green-500/20 !bg-green-500/5">
                       <CheckCircle2 className="w-12 h-12 text-green-400/30 mx-auto mb-3" />
-                      <p className="text-neutral-400">No published posts for this platform.</p>
+                      <p className="text-[#a89e8d]">No published posts for this platform.</p>
                     </GlassCard>
                   )}
                 </div>
@@ -1106,15 +1106,15 @@ export default function Scheduler() {
       </SfsContainer>
 
       <AlertDialog open={showSortConfirm} onOpenChange={setShowSortConfirm}>
-        <AlertDialogContent className="bg-[var(--sf-black)] border border-[var(--sf-gold)]/30 text-white">
+        <AlertDialogContent className="bg-[var(--sf-black)] border border-[var(--sf-gold)]/30 text-[#f3eee6]">
           <AlertDialogHeader>
-            <AlertDialogTitle className="text-white">Reset to chronological order?</AlertDialogTitle>
-            <AlertDialogDescription className="text-neutral-400">
+            <AlertDialogTitle className="text-[#f3eee6]">Reset to chronological order?</AlertDialogTitle>
+            <AlertDialogDescription className="text-[#a89e8d]">
               This will sort all queued posts by their scheduled date, overwriting your current manual arrangement. This action cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel className="border-[var(--sf-gold)]/30 text-neutral-400 hover:text-white hover:bg-white/5 bg-transparent">
+            <AlertDialogCancel className="border-[var(--sf-gold)]/30 text-[#a89e8d] hover:text-[#f3eee6] hover:bg-white/5 bg-transparent">
               Cancel
             </AlertDialogCancel>
             <AlertDialogAction
@@ -1128,21 +1128,21 @@ export default function Scheduler() {
       </AlertDialog>
 
       <AlertDialog open={showClearHistoryConfirm} onOpenChange={setShowClearHistoryConfirm}>
-        <AlertDialogContent className="bg-[var(--sf-black)] border border-red-500/30 text-white">
+        <AlertDialogContent className="bg-[var(--sf-black)] border border-red-500/30 text-[#f3eee6]">
           <AlertDialogHeader>
-            <AlertDialogTitle className="text-white">Clear all published history?</AlertDialogTitle>
-            <AlertDialogDescription className="text-neutral-400">
+            <AlertDialogTitle className="text-[#f3eee6]">Clear all published history?</AlertDialogTitle>
+            <AlertDialogDescription className="text-[#a89e8d]">
               This will permanently delete all {publishedPosts.length} published post{publishedPosts.length !== 1 ? "s" : ""} from your history. This action cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel className="border-white/10 text-neutral-400 hover:text-white hover:bg-white/5 bg-transparent">
+            <AlertDialogCancel className="border-white/10 text-[#a89e8d] hover:text-[#f3eee6] hover:bg-white/5 bg-transparent">
               Cancel
             </AlertDialogCancel>
             <AlertDialogAction
               onClick={() => clearHistoryMutation.mutate()}
               disabled={clearHistoryMutation.isPending}
-              className="bg-red-600 hover:bg-red-700 text-white font-semibold"
+              className="bg-red-600 hover:bg-red-700 text-[#f3eee6] font-semibold"
             >
               {clearHistoryMutation.isPending ? "Clearing..." : "Clear History"}
             </AlertDialogAction>

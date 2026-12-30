@@ -26,7 +26,7 @@ function getPlatform(value: string) {
     value,
     label: value,
     Icon: Globe,
-    color: "#FFD700",
+    color: "#f4c20d",
   };
 }
 
@@ -73,10 +73,10 @@ function MetaConnectButton() {
         )}
       </div>
       <div className="text-left flex-1">
-        <p className="text-white text-sm font-semibold">Connect with Meta</p>
-        <p className="text-neutral-400 text-xs">Facebook Pages</p>
+        <p className="text-[#f3eee6] text-sm font-semibold">Connect with Meta</p>
+        <p className="text-[#a89e8d] text-xs">Facebook Pages</p>
       </div>
-      <ExternalLink className="w-3.5 h-3.5 text-neutral-500 group-hover:text-[#1877F2] transition-colors" />
+      <ExternalLink className="w-3.5 h-3.5 text-[#8a8071] group-hover:text-[#1877F2] transition-colors" />
     </button>
   );
 }
@@ -111,7 +111,7 @@ function StatusBadge({ status, tokenHealth }: { status: string | null; tokenHeal
     );
   }
   return (
-    <span className="flex items-center gap-1.5 text-xs font-medium text-neutral-400">
+    <span className="flex items-center gap-1.5 text-xs font-medium text-[#a89e8d]">
       <AlertCircle className="w-3.5 h-3.5" /> Disconnected
     </span>
   );
@@ -159,15 +159,15 @@ function AddAccountModal({ onClose }: { onClose: () => void }) {
             <div className="w-9 h-9 rounded-lg bg-[var(--sf-gold)]/10 border border-[var(--sf-gold)]/30 flex items-center justify-center">
               <Globe className="w-4 h-4 text-[var(--sf-gold)]" />
             </div>
-            <h2 className="text-white font-semibold text-lg">Connect Account</h2>
+            <h2 className="text-[#f3eee6] font-semibold text-lg">Connect Account</h2>
           </div>
-          <button onClick={onClose} className="text-neutral-500 hover:text-white transition-colors text-xl leading-none">&times;</button>
+          <button onClick={onClose} className="text-[#8a8071] hover:text-[#f3eee6] transition-colors text-xl leading-none">&times;</button>
         </div>
 
         <div className="space-y-4">
           {/* Platform */}
           <div>
-            <label className="text-xs text-neutral-400 uppercase tracking-wider mb-2 block">Platform</label>
+            <label className="text-xs text-[#a89e8d] uppercase tracking-wider mb-2 block">Platform</label>
             <div className="grid grid-cols-3 gap-2">
               {PLATFORMS.map(({ value, label, Icon, color }) => {
                 const available = value === "facebook";
@@ -178,16 +178,16 @@ function AddAccountModal({ onClose }: { onClose: () => void }) {
                     disabled={!available}
                     className={`flex flex-col items-center gap-1.5 p-3 rounded-lg border transition-all text-xs font-medium ${
                       !available
-                        ? "border-white/5 text-neutral-600 cursor-not-allowed opacity-60"
+                        ? "border-white/5 text-[#6f6656] cursor-not-allowed opacity-60"
                         : platform === value
-                          ? "border-[var(--sf-gold)]/60 bg-[var(--sf-gold)]/10 text-white"
-                          : "border-white/10 text-neutral-400 hover:border-white/20 hover:text-white"
+                          ? "border-[var(--sf-gold)]/60 bg-[var(--sf-gold)]/10 text-[#f3eee6]"
+                          : "border-white/10 text-[#a89e8d] hover:border-white/20 hover:text-[#f3eee6]"
                     }`}
                   >
                     <Icon size={18} style={{ color: available && platform === value ? color : undefined }} />
                     {label}
                     {!available && (
-                      <span className="text-[10px] font-normal text-neutral-500">(not yet available)</span>
+                      <span className="text-[10px] font-normal text-[#8a8071]">(not yet available)</span>
                     )}
                   </button>
                 );
@@ -197,25 +197,25 @@ function AddAccountModal({ onClose }: { onClose: () => void }) {
 
           {/* Account name */}
           <div>
-            <label className="text-sm text-neutral-400 mb-1.5 block">Account Label *</label>
+            <label className="text-sm text-[#a89e8d] mb-1.5 block">Account Label *</label>
             <input
               value={accountName}
               onChange={(e) => setAccountName(e.target.value)}
               placeholder="e.g. Main Store, Personal Brand"
-              className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-white placeholder:text-neutral-400/50 focus:outline-none focus:border-[var(--sf-gold)]/50"
+              className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-[#f3eee6] placeholder:text-[#a89e8d]/50 focus:outline-none focus:border-[var(--sf-gold)]/50"
             />
           </div>
 
           {/* Handle */}
           <div>
-            <label className="text-sm text-neutral-400 mb-1.5 flex items-center gap-1.5">
-              <AtSign className="w-3.5 h-3.5" /> Username / Handle <span className="text-neutral-400/50 text-xs">(optional)</span>
+            <label className="text-sm text-[#a89e8d] mb-1.5 flex items-center gap-1.5">
+              <AtSign className="w-3.5 h-3.5" /> Username / Handle <span className="text-[#a89e8d]/50 text-xs">(optional)</span>
             </label>
             <input
               value={accountHandle}
               onChange={(e) => setAccountHandle(e.target.value)}
               placeholder="@yourbrand"
-              className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-white placeholder:text-neutral-400/50 focus:outline-none focus:border-[var(--sf-gold)]/50"
+              className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-[#f3eee6] placeholder:text-[#a89e8d]/50 focus:outline-none focus:border-[var(--sf-gold)]/50"
             />
           </div>
 
@@ -232,11 +232,11 @@ function AddAccountModal({ onClose }: { onClose: () => void }) {
             {showCreds && (
               <div className="space-y-3 bg-[var(--sf-black)]/50 border border-[var(--sf-gold)]/10 rounded-xl p-4">
                 <div>
-                  <label className="text-sm text-neutral-400 mb-1.5 block">Credential Type</label>
+                  <label className="text-sm text-[#a89e8d] mb-1.5 block">Credential Type</label>
                   <select
                     value={credentialType}
                     onChange={(e) => setCredentialType(e.target.value)}
-                    className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[var(--sf-gold)]/50"
+                    className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-[#f3eee6] focus:outline-none focus:border-[var(--sf-gold)]/50"
                   >
                     <option value="api_key">API Key</option>
                     <option value="access_token">Access Token</option>
@@ -245,34 +245,34 @@ function AddAccountModal({ onClose }: { onClose: () => void }) {
                 </div>
                 {credentialType === "api_key" && (
                   <div>
-                    <label className="text-sm text-neutral-400 mb-1.5 block">API Key *</label>
+                    <label className="text-sm text-[#a89e8d] mb-1.5 block">API Key *</label>
                     <input
                       type="password"
                       value={apiKey}
                       onChange={(e) => setApiKey(e.target.value)}
                       placeholder="Paste your API key here"
-                      className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-white placeholder:text-neutral-400/50 focus:outline-none focus:border-[var(--sf-gold)]/50 font-mono text-sm"
+                      className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-[#f3eee6] placeholder:text-[#a89e8d]/50 focus:outline-none focus:border-[var(--sf-gold)]/50 font-mono text-sm"
                     />
                   </div>
                 )}
                 {credentialType === "access_token" && (
                   <div>
-                    <label className="text-sm text-neutral-400 mb-1.5 block">Access Token *</label>
+                    <label className="text-sm text-[#a89e8d] mb-1.5 block">Access Token *</label>
                     <input
                       type="password"
                       value={accessToken}
                       onChange={(e) => setAccessToken(e.target.value)}
                       placeholder="Paste your access token here"
-                      className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-white placeholder:text-neutral-400/50 focus:outline-none focus:border-[var(--sf-gold)]/50 font-mono text-sm"
+                      className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-[#f3eee6] placeholder:text-[#a89e8d]/50 focus:outline-none focus:border-[var(--sf-gold)]/50 font-mono text-sm"
                     />
                   </div>
                 )}
                 {credentialType === "oauth" && (
-                  <p className="text-xs text-neutral-400 bg-neutral-900/60 rounded-lg px-4 py-3">
+                  <p className="text-xs text-[#a89e8d] bg-[#12100d]/60 rounded-lg px-4 py-3">
                     OAuth connections will be set up via the platform's authorisation flow. Credentials will be stored securely after you complete the flow.
                   </p>
                 )}
-                <p className="text-[10px] text-neutral-400/50">
+                <p className="text-[10px] text-[#a89e8d]/50">
                   Credentials are encrypted with AES-256-GCM before storage and never exposed in plain text.
                 </p>
               </div>
@@ -337,15 +337,15 @@ function AccountCard({ account }: { account: SafeAccount }) {
             <Icon size={22} style={{ color }} />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-white font-semibold text-sm truncate">{account.accountName}</p>
+            <p className="text-[#f3eee6] font-semibold text-sm truncate">{account.accountName}</p>
             {account.accountHandle && (
-              <p className="text-neutral-400 text-xs mt-0.5 truncate">@{account.accountHandle.replace(/^@/, "")}</p>
+              <p className="text-[#a89e8d] text-xs mt-0.5 truncate">@{account.accountHandle.replace(/^@/, "")}</p>
             )}
             <div className="flex items-center gap-3 mt-1.5">
               <StatusBadge status={account.status} tokenHealth={account.tokenHealth} />
-              <span className="text-neutral-400/50 text-xs">{plat.label}</span>
+              <span className="text-[#a89e8d]/50 text-xs">{plat.label}</span>
               {account.lastVerified && (
-                <span className="text-neutral-400/40 text-xs hidden sm:block">
+                <span className="text-[#a89e8d]/40 text-xs hidden sm:block">
                   Verified {new Date(account.lastVerified).toLocaleDateString()}
                 </span>
               )}
@@ -427,7 +427,7 @@ export default function Accounts() {
   const activeCount = accounts.filter((a) => a.status === "active").length;
 
   return (
-    <div className="min-h-screen bg-[var(--sf-black)] text-white">
+    <div className="min-h-screen bg-[var(--sf-black)] text-[#f3eee6]">
       <SfsContainer className="max-w-4xl mx-auto px-4 py-8">
         <Link href="/dashboard" className="inline-flex items-center gap-2 text-[var(--sf-gold)] hover:text-[var(--sf-gold-2)] transition-colors mb-8">
             <ArrowLeft className="w-4 h-4" />
@@ -442,7 +442,7 @@ export default function Accounts() {
             </div>
             <div>
               <GoldHeading level={1} className="text-2xl font-bold">Connected Accounts</GoldHeading>
-              <p className="text-neutral-400 text-sm">
+              <p className="text-[#a89e8d] text-sm">
                 {accounts.length > 0
                   ? `${accounts.length} account${accounts.length !== 1 ? "s" : ""} · ${activeCount} active`
                   : "Link your social media profiles to get started"}
@@ -469,7 +469,7 @@ export default function Accounts() {
             ].map(({ label, value }) => (
               <GlassCard key={label} className="p-4 text-center">
                 <p className="text-2xl font-bold text-[var(--sf-gold)]">{value}</p>
-                <p className="text-neutral-400 text-xs mt-1">{label}</p>
+                <p className="text-[#a89e8d] text-xs mt-1">{label}</p>
               </GlassCard>
             ))}
           </div>
@@ -477,9 +477,9 @@ export default function Accounts() {
 
         {/* Quick-connect: Meta OAuth */}
         <div className="mb-6 border border-white/8 rounded-xl p-4 bg-white/[0.02]">
-          <p className="text-xs text-neutral-500 uppercase tracking-wider mb-3 font-medium">One-click connect</p>
+          <p className="text-xs text-[#8a8071] uppercase tracking-wider mb-3 font-medium">One-click connect</p>
           <MetaConnectButton />
-          <p className="text-[11px] text-neutral-600 mt-2 px-1">
+          <p className="text-[11px] text-[#6f6656] mt-2 px-1">
             Securely authorise SmartFlow to manage your Facebook Pages via Meta's official OAuth.
           </p>
         </div>
@@ -494,12 +494,12 @@ export default function Accounts() {
             <div className="flex justify-center gap-3 mb-5">
               {[SiInstagram, SiTiktok, SiFacebook, SiX].map((Icon, i) => (
                 <div key={i} className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center">
-                  <Icon size={18} className="text-neutral-500" />
+                  <Icon size={18} className="text-[#8a8071]" />
                 </div>
               ))}
             </div>
             <GoldHeading level={2} className="text-xl font-semibold mb-2">No accounts connected yet</GoldHeading>
-            <p className="text-neutral-400 max-w-sm mx-auto mb-6 text-sm">
+            <p className="text-[#a89e8d] max-w-sm mx-auto mb-6 text-sm">
               Use "Connect with Meta" above to link Facebook Pages instantly. Other platforms are not yet available.
             </p>
             <GoldButton
@@ -521,7 +521,7 @@ export default function Accounts() {
         {/* Platform tiles */}
         {accounts.length > 0 && (
           <div className="mt-10">
-            <h2 className="text-white font-semibold mb-4">Platforms</h2>
+            <h2 className="text-[#f3eee6] font-semibold mb-4">Platforms</h2>
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
               {PLATFORMS.map(({ value, label, Icon, color }) => {
                 const connected = byPlatform[value]?.length ?? 0;
@@ -536,9 +536,9 @@ export default function Accounts() {
                       : "flex flex-col items-center gap-2 p-4 border border-white/5 rounded-xl opacity-60 cursor-not-allowed"}
                   >
                     <Icon size={24} style={{ color }} className={available ? "opacity-80 group-hover:opacity-100 transition-opacity" : "opacity-50"} />
-                    <span className={`text-xs ${available ? "text-neutral-400 group-hover:text-white transition-colors" : "text-neutral-500"}`}>{label}</span>
+                    <span className={`text-xs ${available ? "text-[#a89e8d] group-hover:text-[#f3eee6] transition-colors" : "text-[#8a8071]"}`}>{label}</span>
                     {!available && (
-                      <span className="text-[10px] text-neutral-500">(not yet available)</span>
+                      <span className="text-[10px] text-[#8a8071]">(not yet available)</span>
                     )}
                     {connected > 0 && (
                       <span className="text-[10px] text-emerald-400 font-medium">{connected} linked</span>

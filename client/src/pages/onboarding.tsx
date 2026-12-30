@@ -88,7 +88,7 @@ export default function Onboarding() {
           <GoldHeading level={2} className="text-2xl mb-1">
             Let&apos;s set you up
           </GoldHeading>
-          <p className="text-sm text-neutral-500">
+          <p className="text-sm text-[#8a8071]">
             Tell us your business name — it&apos;s saved to your account and
             used across your workspace.
           </p>
@@ -97,7 +97,7 @@ export default function Onboarding() {
         {/* Card */}
         <GlassCard className="p-7 mb-5">
           <div>
-            <label className="block text-xs text-neutral-400 font-medium uppercase tracking-widest mb-1.5">
+            <label className="block text-xs text-[#a89e8d] font-medium uppercase tracking-widest mb-1.5">
               Business Name
             </label>
             <input
@@ -109,7 +109,7 @@ export default function Onboarding() {
               onKeyDown={(e) => {
                 if (e.key === "Enter" && canSave) handleFinish();
               }}
-              className="w-full bg-[var(--sf-black)] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[var(--sf-gold)]/50 transition-colors"
+              className="w-full bg-[var(--sf-black)] border border-white/10 rounded-xl px-4 py-3 text-sm text-[#f3eee6] placeholder-neutral-600 focus:outline-none focus:border-[var(--sf-gold)]/50 transition-colors"
             />
           </div>
 
@@ -132,7 +132,7 @@ export default function Onboarding() {
 
         <button
           onClick={handleSkip}
-          className="block w-full text-center text-xs text-neutral-600 hover:text-neutral-400 mt-4 transition-colors"
+          className="block w-full text-center text-xs text-[#6f6656] hover:text-[#a89e8d] mt-4 transition-colors"
         >
           Skip for now →
         </button>

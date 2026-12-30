@@ -328,7 +328,7 @@ export default function CreatePost() {
   const minDateTime = new Date(Date.now() + 5 * 60 * 1000).toISOString().slice(0, 16);
 
   return (
-    <div className="min-h-screen bg-[var(--sf-black)] text-white">
+    <div className="min-h-screen bg-[var(--sf-black)] text-[#f3eee6]">
       <SfsContainer className="max-w-4xl mx-auto px-4 py-8">
         <Link href="/dashboard" className="inline-flex items-center gap-2 text-[var(--sf-gold)] hover:text-[var(--sf-gold-2)] transition-colors mb-8">
             <ArrowLeft className="w-4 h-4" />
@@ -342,12 +342,12 @@ export default function CreatePost() {
             </div>
             <div>
               <GoldHeading level={1} className="text-2xl font-bold">Create Post</GoldHeading>
-              <p className="text-neutral-400 text-sm">AI-powered post builder — ready to copy and publish</p>
+              <p className="text-[#a89e8d] text-sm">AI-powered post builder — ready to copy and publish</p>
             </div>
           </div>
 
           {draftsLoading ? (
-            <div className="flex items-center gap-2 text-sm text-neutral-400 border border-[var(--sf-gold)]/20 rounded-lg px-3 py-2">
+            <div className="flex items-center gap-2 text-sm text-[#a89e8d] border border-[var(--sf-gold)]/20 rounded-lg px-3 py-2">
               <Loader2 className="w-4 h-4 animate-spin" />
               Loading drafts...
             </div>
@@ -365,7 +365,7 @@ export default function CreatePost() {
 
         {showDrafts && drafts.length > 0 && (
           <GlassCard className="mb-6 p-4 space-y-3">
-            <h3 className="text-white font-semibold text-sm mb-3">Saved Drafts</h3>
+            <h3 className="text-[#f3eee6] font-semibold text-sm mb-3">Saved Drafts</h3>
             {drafts.map((draft) => (
               <div key={draft.id} className="flex items-start gap-3 bg-[var(--sf-black)] rounded-lg p-3 border border-[var(--sf-gold)]/10">
                 <div className="flex-1 min-w-0">
@@ -379,7 +379,7 @@ export default function CreatePost() {
                           if (e.key === "Enter") commitRename(draft.id);
                           if (e.key === "Escape") cancelRename();
                         }}
-                        className="flex-1 bg-white/5 border border-[var(--sf-gold)]/40 rounded px-2 py-0.5 text-white text-sm focus:outline-none focus:border-[var(--sf-gold)]/70"
+                        className="flex-1 bg-white/5 border border-[var(--sf-gold)]/40 rounded px-2 py-0.5 text-[#f3eee6] text-sm focus:outline-none focus:border-[var(--sf-gold)]/70"
                       />
                       <button
                         onClick={() => commitRename(draft.id)}
@@ -391,7 +391,7 @@ export default function CreatePost() {
                       </button>
                       <button
                         onClick={cancelRename}
-                        className="text-neutral-400 hover:text-white transition-colors"
+                        className="text-[#a89e8d] hover:text-[#f3eee6] transition-colors"
                         title="Cancel"
                       >
                         <X className="w-3.5 h-3.5" />
@@ -399,20 +399,20 @@ export default function CreatePost() {
                     </div>
                   ) : (
                     <div className="flex items-center gap-1 group">
-                      <p className="text-white text-sm font-medium truncate">{draft.topic}</p>
+                      <p className="text-[#f3eee6] text-sm font-medium truncate">{draft.topic}</p>
                       <button
                         onClick={() => handleRename(draft)}
-                        className="opacity-0 group-hover:opacity-100 transition-opacity text-neutral-400 hover:text-[var(--sf-gold)] ml-1 shrink-0"
+                        className="opacity-0 group-hover:opacity-100 transition-opacity text-[#a89e8d] hover:text-[var(--sf-gold)] ml-1 shrink-0"
                         title="Rename draft"
                       >
                         <Pencil className="w-3 h-3" />
                       </button>
                     </div>
                   )}
-                  <p className="text-neutral-400 text-xs mt-0.5">
+                  <p className="text-[#a89e8d] text-xs mt-0.5">
                     {draft.platform} · {draft.tone} · {new Date(draft.createdAt!).toLocaleDateString()}
                   </p>
-                  <p className="text-neutral-400/70 text-xs mt-1 line-clamp-2">{draft.content}</p>
+                  <p className="text-[#a89e8d]/70 text-xs mt-1 line-clamp-2">{draft.content}</p>
                 </div>
                 <div className="flex gap-2 shrink-0">
                   <button
@@ -424,14 +424,14 @@ export default function CreatePost() {
                   </button>
                   <button
                     onClick={() => loadDraft(draft)}
-                    className="text-xs text-neutral-400 hover:text-white transition-colors border border-white/10 rounded px-2 py-1"
+                    className="text-xs text-[#a89e8d] hover:text-[#f3eee6] transition-colors border border-white/10 rounded px-2 py-1"
                   >
                     Load
                   </button>
                   <button
                     onClick={() => deleteDraftMutation.mutate(draft.id)}
                     disabled={deleteDraftMutation.isPending}
-                    className="text-neutral-400 hover:text-red-400 transition-colors"
+                    className="text-[#a89e8d] hover:text-red-400 transition-colors"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -443,29 +443,29 @@ export default function CreatePost() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <GlassCard className="p-6">
-            <h2 className="text-white font-semibold mb-4 flex items-center gap-2">
+            <h2 className="text-[#f3eee6] font-semibold mb-4 flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[var(--sf-gold)]" />
               Post Details
             </h2>
 
             <div className="space-y-4">
               <div>
-                <label className="text-sm text-neutral-400 mb-1 block">Topic / Product *</label>
+                <label className="text-sm text-[#a89e8d] mb-1 block">Topic / Product *</label>
                 <textarea
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
                   placeholder="Describe what you want to post about… e.g. 'New summer collection launch with 20% discount'"
-                  className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-3 text-white placeholder:text-neutral-400/50 focus:outline-none focus:border-[var(--sf-gold)]/50 resize-none h-24"
+                  className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-3 text-[#f3eee6] placeholder:text-[#a89e8d]/50 focus:outline-none focus:border-[var(--sf-gold)]/50 resize-none h-24"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm text-neutral-400 mb-1 block">Platform</label>
+                  <label className="text-sm text-[#a89e8d] mb-1 block">Platform</label>
                   <select
                     value={platform}
                     onChange={(e) => setPlatform(e.target.value)}
-                    className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[var(--sf-gold)]/50"
+                    className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-[#f3eee6] focus:outline-none focus:border-[var(--sf-gold)]/50"
                   >
                     {PLATFORMS.map((p) => (
                       <option key={p.value} value={p.value} disabled={!p.available}>{p.available ? p.label : `${p.label} (not yet available)`}</option>
@@ -473,11 +473,11 @@ export default function CreatePost() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-sm text-neutral-400 mb-1 block">Tone</label>
+                  <label className="text-sm text-[#a89e8d] mb-1 block">Tone</label>
                   <select
                     value={tone}
                     onChange={(e) => setTone(e.target.value)}
-                    className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[var(--sf-gold)]/50"
+                    className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-[#f3eee6] focus:outline-none focus:border-[var(--sf-gold)]/50"
                   >
                     {TONES.map((t) => (
                       <option key={t.value} value={t.value}>{t.label}</option>
@@ -487,11 +487,11 @@ export default function CreatePost() {
               </div>
 
               <div>
-                <label className="text-sm text-neutral-400 mb-1 block">Industry (optional)</label>
+                <label className="text-sm text-[#a89e8d] mb-1 block">Industry (optional)</label>
                 <select
                   value={industry}
                   onChange={(e) => setIndustry(e.target.value)}
-                  className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[var(--sf-gold)]/50"
+                  className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-[#f3eee6] focus:outline-none focus:border-[var(--sf-gold)]/50"
                 >
                   <option value="">Select industry…</option>
                   {INDUSTRIES.map((i) => (
@@ -501,12 +501,12 @@ export default function CreatePost() {
               </div>
 
               <div>
-                <label className="text-sm text-neutral-400 mb-1 block">Target Audience (optional)</label>
+                <label className="text-sm text-[#a89e8d] mb-1 block">Target Audience (optional)</label>
                 <input
                   value={targetAudience}
                   onChange={(e) => setTargetAudience(e.target.value)}
                   placeholder="e.g. Women 25–35 interested in skincare"
-                  className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-white placeholder:text-neutral-400/50 focus:outline-none focus:border-[var(--sf-gold)]/50"
+                  className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-[#f3eee6] placeholder:text-[#a89e8d]/50 focus:outline-none focus:border-[var(--sf-gold)]/50"
                 />
               </div>
 
@@ -527,7 +527,7 @@ export default function CreatePost() {
           <GlassCard className="p-6 flex flex-col min-h-[420px]">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <h2 className="text-white font-semibold">Generated Post</h2>
+                <h2 className="text-[#f3eee6] font-semibold">Generated Post</h2>
                 {editingDraftId && (
                   <span className="text-xs bg-[var(--sf-gold)]/20 text-[var(--sf-gold)] border border-[var(--sf-gold)]/30 px-2 py-0.5 rounded-full flex items-center gap-1">
                     <Pencil className="w-3 h-3" />
@@ -536,7 +536,7 @@ export default function CreatePost() {
                 )}
               </div>
               {result && !editingDraftId && (
-                <span className="text-xs text-neutral-400 bg-[var(--sf-black)] px-2 py-1 rounded border border-[var(--sf-gold)]/10">
+                <span className="text-xs text-[#a89e8d] bg-[var(--sf-black)] px-2 py-1 rounded border border-[var(--sf-gold)]/10">
                   {platformLabel} · {tokensUsed} tokens
                 </span>
               )}
@@ -546,7 +546,7 @@ export default function CreatePost() {
               <div className="flex-1 flex items-center justify-center">
                 <div className="text-center">
                   <Loader2 className="w-8 h-8 text-[var(--sf-gold)] animate-spin mx-auto mb-3" />
-                  <p className="text-neutral-400 text-sm">AI is crafting your post…</p>
+                  <p className="text-[#a89e8d] text-sm">AI is crafting your post…</p>
                 </div>
               </div>
             ) : result ? (
@@ -557,7 +557,7 @@ export default function CreatePost() {
                 return (
                   <div className="flex-1 flex flex-col gap-4">
                     <div className={`flex-1 bg-[var(--sf-black)] rounded-lg p-4 border ${isTooLong ? "border-amber-500/50" : "border-[var(--sf-gold)]/10"}`}>
-                      <p className="text-white whitespace-pre-wrap leading-relaxed text-sm">{result}</p>
+                      <p className="text-[#f3eee6] whitespace-pre-wrap leading-relaxed text-sm">{result}</p>
                     </div>
                     <div className="flex items-center justify-between px-1">
                       {isTooLong ? (
@@ -566,7 +566,7 @@ export default function CreatePost() {
                           Too long for {platformLabel} — {charCount.toLocaleString()} / {charLimit.toLocaleString()} chars
                         </span>
                       ) : (
-                        <span className="text-xs text-neutral-500">
+                        <span className="text-xs text-[#8a8071]">
                           {charCount.toLocaleString()}{charLimit ? ` / ${charLimit.toLocaleString()}` : ""} chars
                         </span>
                       )}
@@ -636,8 +636,8 @@ export default function CreatePost() {
               <div className="flex-1 flex items-center justify-center">
                 <div className="text-center">
                   <FileText className="w-12 h-12 text-[var(--sf-gold)]/30 mx-auto mb-3" />
-                  <p className="text-neutral-400 text-sm">Your generated post will appear here</p>
-                  <p className="text-neutral-400/60 text-xs mt-1">Fill in the details on the left and click Generate</p>
+                  <p className="text-[#a89e8d] text-sm">Your generated post will appear here</p>
+                  <p className="text-[#a89e8d]/60 text-xs mt-1">Fill in the details on the left and click Generate</p>
                 </div>
               </div>
             )}
@@ -654,33 +654,33 @@ export default function CreatePost() {
                 <CalendarClock className="w-4 h-4 text-[var(--sf-gold)]" />
               </div>
               <div>
-                <h2 className="text-white font-semibold">Schedule Post</h2>
-                <p className="text-xs text-neutral-400">{platformLabel}</p>
+                <h2 className="text-[#f3eee6] font-semibold">Schedule Post</h2>
+                <p className="text-xs text-[#a89e8d]">{platformLabel}</p>
               </div>
             </div>
 
             <div className="mb-5">
-              <label className="text-sm text-neutral-400 mb-2 block">Date &amp; Time</label>
+              <label className="text-sm text-[#a89e8d] mb-2 block">Date &amp; Time</label>
               <input
                 type="datetime-local"
                 value={scheduleDate}
                 min={minDateTime}
                 onChange={(e) => setScheduleDate(e.target.value)}
-                className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[var(--sf-gold)]/50 [color-scheme:dark]"
+                className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-3 text-[#f3eee6] focus:outline-none focus:border-[var(--sf-gold)]/50 [color-scheme:dark]"
               />
             </div>
 
             <div className="mb-5">
-              <label className="text-sm text-neutral-400 mb-2 block">Post Content</label>
+              <label className="text-sm text-[#a89e8d] mb-2 block">Post Content</label>
               <textarea
                 value={scheduleContent}
                 onChange={(e) => setScheduleContent(e.target.value)}
                 rows={5}
-                className={`w-full bg-[var(--sf-black)] border rounded-lg px-3 py-2.5 text-white text-xs leading-relaxed resize-none focus:outline-none placeholder:text-neutral-400/40 ${scheduleContent.length > (PLATFORM_CHAR_LIMITS[platform] ?? 3000) ? "border-red-500/60 focus:border-red-500" : "border-[var(--sf-gold)]/20 focus:border-[var(--sf-gold)]/50"}`}
+                className={`w-full bg-[var(--sf-black)] border rounded-lg px-3 py-2.5 text-[#f3eee6] text-xs leading-relaxed resize-none focus:outline-none placeholder:text-[#a89e8d]/40 ${scheduleContent.length > (PLATFORM_CHAR_LIMITS[platform] ?? 3000) ? "border-red-500/60 focus:border-red-500" : "border-[var(--sf-gold)]/20 focus:border-[var(--sf-gold)]/50"}`}
                 placeholder="Edit your post content here…"
               />
               <div className="flex justify-end mt-1">
-                <span className={`text-xs ${scheduleContent.length > (PLATFORM_CHAR_LIMITS[platform] ?? 3000) ? "text-red-400" : "text-neutral-400/60"}`}>
+                <span className={`text-xs ${scheduleContent.length > (PLATFORM_CHAR_LIMITS[platform] ?? 3000) ? "text-red-400" : "text-[#a89e8d]/60"}`}>
                   {scheduleContent.length} / {PLATFORM_CHAR_LIMITS[platform] ?? 3000}
                 </span>
               </div>

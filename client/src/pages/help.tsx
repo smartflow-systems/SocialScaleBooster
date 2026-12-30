@@ -27,7 +27,7 @@ const FAQS = [
 
 export default function HelpCenter() {
   return (
-    <div className="min-h-screen bg-[var(--sf-black)] text-white">
+    <div className="min-h-screen bg-[var(--sf-black)] text-[#f3eee6]">
       <SfsContainer className="max-w-4xl mx-auto px-4 py-8">
         <Link href="/dashboard" className="inline-flex items-center gap-2 text-[var(--sf-gold)] hover:text-[var(--sf-gold-2)] transition-colors mb-8">
           <ArrowLeft className="w-4 h-4" />
@@ -39,7 +39,7 @@ export default function HelpCenter() {
           </div>
           <div>
             <GoldHeading level={1} className="text-2xl font-bold">Help Center</GoldHeading>
-            <p className="text-neutral-400 text-sm">Find answers to common questions and get support</p>
+            <p className="text-[#a89e8d] text-sm">Find answers to common questions and get support</p>
           </div>
         </div>
         <div className="space-y-3">
@@ -50,10 +50,10 @@ export default function HelpCenter() {
                 <GlassCard className="p-0 overflow-hidden">
                   <details className="group">
                     <summary className="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none">
-                      <span className="text-sm font-semibold text-white">{f.q}</span>
+                      <span className="text-sm font-semibold text-[#f3eee6]">{f.q}</span>
                       <ChevronDown className="w-4 h-4 text-[var(--sf-gold)] transition-transform group-open:rotate-180 flex-shrink-0" />
                     </summary>
-                    <div className="px-5 pb-5 text-sm text-neutral-400">{f.a}</div>
+                    <div className="px-5 pb-5 text-sm text-[#a89e8d]">{f.a}</div>
                   </details>
                 </GlassCard>
               </FadeInUp>

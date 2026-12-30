@@ -4,7 +4,7 @@ import { GlassCard, GoldHeading, SfsContainer } from "@/components/sfs";
 
 export default function Templates() {
   return (
-    <div className="min-h-screen bg-[var(--sf-black)] text-white">
+    <div className="min-h-screen bg-[var(--sf-black)] text-[#f3eee6]">
       <SfsContainer className="max-w-4xl mx-auto px-4 py-8">
         <Link href="/dashboard" className="inline-flex items-center gap-2 text-[var(--sf-gold)] hover:text-[var(--sf-gold-2)] transition-colors mb-8">
           <ArrowLeft className="w-4 h-4" />
@@ -16,13 +16,13 @@ export default function Templates() {
           </div>
           <div>
             <GoldHeading level={1} className="text-2xl font-bold">Templates</GoldHeading>
-            <p className="text-neutral-400 text-sm">Browse and use pre-built content templates</p>
+            <p className="text-[#a89e8d] text-sm">Browse and use pre-built content templates</p>
           </div>
         </div>
         <GlassCard className="p-8 text-center">
           <FileText className="w-16 h-16 text-[var(--sf-gold)]/40 mx-auto mb-4" />
           <GoldHeading level={2} className="text-xl font-semibold mb-2">Coming Soon</GoldHeading>
-          <p className="text-neutral-400 max-w-md mx-auto">
+          <p className="text-[#a89e8d] max-w-md mx-auto">
             This feature is under development. Browse and use pre-built content templates will be available soon.
           </p>
         </GlassCard>

@@ -97,7 +97,7 @@ export default function ContentCalendar() {
   const weekLabel = `${weekDays[0].toLocaleDateString(undefined, { month: "short", day: "numeric" })} – ${weekDays[6].toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}`;
 
   return (
-    <div className="min-h-screen bg-[var(--sf-black)] text-white">
+    <div className="min-h-screen bg-[var(--sf-black)] text-[#f3eee6]">
       <SfsContainer className="max-w-5xl mx-auto px-4 py-8">
         <Link href="/dashboard" className="inline-flex items-center gap-2 text-[var(--sf-gold)] hover:text-[var(--sf-gold-2)] transition-colors mb-8">
           <ArrowLeft className="w-4 h-4" />
@@ -111,7 +111,7 @@ export default function ContentCalendar() {
             </div>
             <div>
               <GoldHeading level={1} className="text-2xl font-bold">Content Calendar</GoldHeading>
-              <p className="text-neutral-400 text-sm">View your scheduled posts at a glance</p>
+              <p className="text-[#a89e8d] text-sm">View your scheduled posts at a glance</p>
             </div>
           </div>
 
@@ -119,13 +119,13 @@ export default function ContentCalendar() {
             <div className="flex rounded-lg border border-[var(--sf-gold)]/20 overflow-hidden">
               <button
                 onClick={() => setView("month")}
-                className={`px-4 py-2 text-sm font-medium transition-colors ${view === "month" ? "bg-[var(--sf-gold)] text-[var(--sf-black)]" : "text-neutral-400 hover:text-white hover:bg-white/5"}`}
+                className={`px-4 py-2 text-sm font-medium transition-colors ${view === "month" ? "bg-[var(--sf-gold)] text-[var(--sf-black)]" : "text-[#a89e8d] hover:text-[#f3eee6] hover:bg-white/5"}`}
               >
                 Month
               </button>
               <button
                 onClick={() => setView("week")}
-                className={`px-4 py-2 text-sm font-medium transition-colors ${view === "week" ? "bg-[var(--sf-gold)] text-[var(--sf-black)]" : "text-neutral-400 hover:text-white hover:bg-white/5"}`}
+                className={`px-4 py-2 text-sm font-medium transition-colors ${view === "week" ? "bg-[var(--sf-gold)] text-[var(--sf-black)]" : "text-[#a89e8d] hover:text-[#f3eee6] hover:bg-white/5"}`}
               >
                 Week
               </button>
@@ -142,18 +142,18 @@ export default function ContentCalendar() {
               variant="ghost"
               size="icon"
               onClick={view === "month" ? prevMonth : prevWeek}
-              className="text-neutral-400 hover:text-white hover:bg-white/5"
+              className="text-[#a89e8d] hover:text-[#f3eee6] hover:bg-white/5"
             >
               <ChevronLeft className="w-5 h-5" />
             </Button>
-            <span className="text-white font-semibold text-lg">
+            <span className="text-[#f3eee6] font-semibold text-lg">
               {view === "month" ? monthYear : weekLabel}
             </span>
             <Button
               variant="ghost"
               size="icon"
               onClick={view === "month" ? nextMonth : nextWeek}
-              className="text-neutral-400 hover:text-white hover:bg-white/5"
+              className="text-[#a89e8d] hover:text-[#f3eee6] hover:bg-white/5"
             >
               <ChevronRight className="w-5 h-5" />
             </Button>
@@ -163,7 +163,7 @@ export default function ContentCalendar() {
             <>
               <div className="grid grid-cols-7 border-b border-[var(--sf-gold)]/10">
                 {DAY_NAMES.map(d => (
-                  <div key={d} className="py-2 text-center text-xs font-medium text-neutral-400 uppercase tracking-wider">
+                  <div key={d} className="py-2 text-center text-xs font-medium text-[#a89e8d] uppercase tracking-wider">
                     {d}
                   </div>
                 ))}
@@ -182,7 +182,7 @@ export default function ContentCalendar() {
                       {day && (
                         <>
                           <div className={`text-xs font-medium mb-1 w-6 h-6 flex items-center justify-center rounded-full ${
-                            isToday ? "bg-[var(--sf-gold)] text-[var(--sf-black)]" : "text-neutral-400"
+                            isToday ? "bg-[var(--sf-gold)] text-[var(--sf-black)]" : "text-[#a89e8d]"
                           }`}>
                             {day.getDate()}
                           </div>
@@ -199,7 +199,7 @@ export default function ContentCalendar() {
                                 </div>
                               ))}
                               {dayPosts.length > 3 && (
-                                <div className="text-xs text-neutral-400 pl-1">+{dayPosts.length - 3} more</div>
+                                <div className="text-xs text-[#a89e8d] pl-1">+{dayPosts.length - 3} more</div>
                               )}
                             </div>
                           )}
@@ -217,9 +217,9 @@ export default function ContentCalendar() {
                   const isToday = isSameDay(day, today);
                   return (
                     <div key={i} className="py-3 text-center border-r border-[var(--sf-gold)]/10 last:border-r-0">
-                      <div className="text-xs text-neutral-400 uppercase tracking-wider mb-1">{DAY_NAMES[day.getDay()]}</div>
+                      <div className="text-xs text-[#a89e8d] uppercase tracking-wider mb-1">{DAY_NAMES[day.getDay()]}</div>
                       <div className={`text-sm font-semibold w-8 h-8 rounded-full flex items-center justify-center mx-auto ${
-                        isToday ? "bg-[var(--sf-gold)] text-[var(--sf-black)]" : "text-white"
+                        isToday ? "bg-[var(--sf-gold)] text-[var(--sf-black)]" : "text-[#f3eee6]"
                       }`}>
                         {day.getDate()}
                       </div>
@@ -260,7 +260,7 @@ export default function ContentCalendar() {
         </GlassCard>
 
         {!isLoading && posts.length === 0 && (
-          <p className="text-center text-neutral-400 text-sm mt-6">
+          <p className="text-center text-[#a89e8d] text-sm mt-6">
             No scheduled posts yet.{" "}
             <Link href="/scheduler" className="text-[var(--sf-gold)] hover:underline">Schedule your first post</Link>
           </p>

@@ -53,7 +53,7 @@ export default function Captions() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--sf-black)] text-white">
+    <div className="min-h-screen bg-[var(--sf-black)] text-[#f3eee6]">
       <SfsContainer className="max-w-5xl mx-auto px-4 py-8">
         <Link href="/dashboard" className="inline-flex items-center gap-2 text-[var(--sf-gold)] hover:text-[var(--sf-gold-2)] transition-colors mb-8">
           <ArrowLeft className="w-4 h-4" />
@@ -66,35 +66,35 @@ export default function Captions() {
           </div>
           <div>
             <GoldHeading level={1} className="text-2xl font-bold">Caption Generator</GoldHeading>
-            <p className="text-neutral-400 text-sm">Create engaging captions powered by AI</p>
+            <p className="text-[#a89e8d] text-sm">Create engaging captions powered by AI</p>
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <GlassCard className="p-6">
-            <h2 className="text-white font-semibold mb-4 flex items-center gap-2">
+            <h2 className="text-[#f3eee6] font-semibold mb-4 flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[var(--sf-gold)]" />
               Describe Your Content
             </h2>
 
             <div className="space-y-4">
               <div>
-                <label className="text-sm text-neutral-400 mb-1 block">What is this caption for?</label>
+                <label className="text-sm text-[#a89e8d] mb-1 block">What is this caption for?</label>
                 <textarea
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Describe your photo, video, or product... e.g. 'A flat-lay photo of our new organic skincare line with roses and candles'"
-                  className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-3 text-white placeholder:text-neutral-500 focus:outline-none focus:border-[var(--sf-gold)]/50 resize-none h-32"
+                  className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-3 text-[#f3eee6] placeholder:text-[#8a8071] focus:outline-none focus:border-[var(--sf-gold)]/50 resize-none h-32"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm text-neutral-400 mb-1 block">Platform</label>
+                  <label className="text-sm text-[#a89e8d] mb-1 block">Platform</label>
                   <select
                     value={platform}
                     onChange={(e) => setPlatform(e.target.value)}
-                    className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[var(--sf-gold)]/50"
+                    className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-[#f3eee6] focus:outline-none focus:border-[var(--sf-gold)]/50"
                   >
                     {PLATFORMS.map((p) => (
                       <option key={p.value} value={p.value}>{p.label}</option>
@@ -102,11 +102,11 @@ export default function Captions() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-sm text-neutral-400 mb-1 block">Tone</label>
+                  <label className="text-sm text-[#a89e8d] mb-1 block">Tone</label>
                   <select
                     value={tone}
                     onChange={(e) => setTone(e.target.value)}
-                    className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[var(--sf-gold)]/50"
+                    className="w-full bg-[var(--sf-black)] border border-[var(--sf-gold)]/20 rounded-lg px-4 py-2.5 text-[#f3eee6] focus:outline-none focus:border-[var(--sf-gold)]/50"
                   >
                     {TONES.map((t) => (
                       <option key={t.value} value={t.value}>{t.label}</option>
@@ -131,10 +131,10 @@ export default function Captions() {
 
           <GlassCard className="p-6 min-h-[350px] flex flex-col">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-white font-semibold">Your Caption</h2>
+              <h2 className="text-[#f3eee6] font-semibold">Your Caption</h2>
               {result && (
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-neutral-400">✓ Generated</span>
+                  <span className="text-xs text-[#a89e8d]">✓ Generated</span>
                   <GhostButton onClick={handleGenerate} disabled={loading} className="!py-1.5 !px-3 text-xs">↻ Redo</GhostButton>
                   <GhostButton onClick={copyToClipboard} className="!py-1.5 !px-3 text-xs">
                     <Copy className="w-3.5 h-3.5 mr-1" /> Copy
@@ -147,21 +147,21 @@ export default function Captions() {
               <div className="flex-1 flex items-center justify-center">
                 <div className="text-center">
                   <Loader2 className="w-8 h-8 text-[var(--sf-gold)] animate-spin mx-auto mb-3" />
-                  <p className="text-neutral-400 text-sm">Crafting your perfect caption...</p>
+                  <p className="text-[#a89e8d] text-sm">Crafting your perfect caption...</p>
                 </div>
               </div>
             ) : result ? (
               <div className="flex-1">
                 <div className="bg-[var(--sf-black)] rounded-lg p-4 border border-[var(--sf-gold)]/10">
-                  <p className="text-white whitespace-pre-wrap leading-relaxed">{result}</p>
+                  <p className="text-[#f3eee6] whitespace-pre-wrap leading-relaxed">{result}</p>
                 </div>
               </div>
             ) : (
               <div className="flex-1 flex items-center justify-center">
                 <div className="text-center">
                   <MessageSquare className="w-12 h-12 text-[var(--sf-gold)]/30 mx-auto mb-3" />
-                  <p className="text-neutral-400 text-sm">Your caption will appear here</p>
-                  <p className="text-neutral-500 text-xs mt-1">Describe your content and click Generate</p>
+                  <p className="text-[#a89e8d] text-sm">Your caption will appear here</p>
+                  <p className="text-[#8a8071] text-xs mt-1">Describe your content and click Generate</p>
                 </div>
               </div>
             )}

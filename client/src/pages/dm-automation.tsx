@@ -10,7 +10,7 @@ const FLOWS = [
 
 export default function DMAutomation() {
   return (
-    <div className="min-h-screen bg-[var(--sf-black)] text-white">
+    <div className="min-h-screen bg-[var(--sf-black)] text-[#f3eee6]">
       <SfsContainer className="max-w-4xl mx-auto px-4 py-8">
         <Link href="/dashboard" className="inline-flex items-center gap-2 text-[var(--sf-gold)] hover:text-[var(--sf-gold-2)] transition-colors mb-8">
           <ArrowLeft className="w-4 h-4" />
@@ -22,12 +22,12 @@ export default function DMAutomation() {
           </div>
           <div>
             <GoldHeading level={1} className="text-2xl font-bold">DM Automation</GoldHeading>
-            <p className="text-neutral-400 text-sm">Automated direct-message replies — not yet available</p>
+            <p className="text-[#a89e8d] text-sm">Automated direct-message replies — not yet available</p>
           </div>
         </div>
         <GlassCard className="p-6 mb-6">
           <GoldHeading level={2} className="text-lg font-semibold mb-2">Not yet available</GoldHeading>
-          <p className="text-sm text-neutral-400">
+          <p className="text-sm text-[#a89e8d]">
             DM Automation doesn't run yet. The flows below are a preview of what's planned — nothing here
             sends or replies to messages, and no settings are saved.
           </p>
@@ -45,14 +45,14 @@ export default function DMAutomation() {
                         <Icon className="w-5 h-5 text-[var(--sf-gold)]" />
                       </div>
                       <div className="min-w-0">
-                        <h3 className="text-base font-semibold text-white">{f.name}</h3>
-                        <p className="text-sm text-neutral-400">{f.description}</p>
+                        <h3 className="text-base font-semibold text-[#f3eee6]">{f.name}</h3>
+                        <p className="text-sm text-[#a89e8d]">{f.description}</p>
                       </div>
                     </div>
                     <button
                       type="button"
                       disabled
-                      className="px-4 py-2 rounded-lg border border-white/10 text-neutral-500 cursor-not-allowed text-sm whitespace-nowrap"
+                      className="px-4 py-2 rounded-lg border border-white/10 text-[#8a8071] cursor-not-allowed text-sm whitespace-nowrap"
                     >
                       Enable (not yet available)
                     </button>

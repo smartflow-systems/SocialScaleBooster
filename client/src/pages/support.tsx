@@ -36,7 +36,7 @@ export default function Support() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--sf-black)] text-white">
+    <div className="min-h-screen bg-[var(--sf-black)] text-[#f3eee6]">
       <SfsContainer className="max-w-2xl mx-auto px-4 py-8">
         <Link href="/dashboard" className="inline-flex items-center gap-2 text-[var(--sf-gold)] hover:text-[var(--sf-gold-2)] transition-colors mb-8">
           <ArrowLeft className="w-4 h-4" />
@@ -48,28 +48,28 @@ export default function Support() {
           </div>
           <div>
             <GoldHeading level={1} className="text-2xl font-bold">Contact Support</GoldHeading>
-            <p className="text-neutral-400 text-sm">Get in touch with our support team</p>
+            <p className="text-[#a89e8d] text-sm">Get in touch with our support team</p>
           </div>
         </div>
         <GlassCard className="p-6">
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="name" className="text-white">Your name</Label>
-                <Input id="name" placeholder="Jane Doe" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="bg-white/5 border-white/10 text-white" />
+                <Label htmlFor="name" className="text-[#f3eee6]">Your name</Label>
+                <Input id="name" placeholder="Jane Doe" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="bg-white/5 border-white/10 text-[#f3eee6]" />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="email" className="text-white">Email *</Label>
-                <Input id="email" type="email" required placeholder="you@example.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="bg-white/5 border-white/10 text-white" />
+                <Label htmlFor="email" className="text-[#f3eee6]">Email *</Label>
+                <Input id="email" type="email" required placeholder="you@example.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="bg-white/5 border-white/10 text-[#f3eee6]" />
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="subject" className="text-white">Subject</Label>
-              <Input id="subject" placeholder="How can we help?" value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} className="bg-white/5 border-white/10 text-white" />
+              <Label htmlFor="subject" className="text-[#f3eee6]">Subject</Label>
+              <Input id="subject" placeholder="How can we help?" value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} className="bg-white/5 border-white/10 text-[#f3eee6]" />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="message" className="text-white">Message *</Label>
-              <Textarea id="message" required rows={6} placeholder="Tell us what you need help with..." value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="bg-white/5 border-white/10 text-white" />
+              <Label htmlFor="message" className="text-[#f3eee6]">Message *</Label>
+              <Textarea id="message" required rows={6} placeholder="Tell us what you need help with..." value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="bg-white/5 border-white/10 text-[#f3eee6]" />
             </div>
             <div className="flex gap-3 justify-end pt-2">
               <GhostButton type="button" onClick={reset} disabled={submitting}>Cancel</GhostButton>

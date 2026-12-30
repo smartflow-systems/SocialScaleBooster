@@ -69,7 +69,7 @@ export default function Checkout() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
         <Loader2 className="w-8 h-8 text-[var(--sf-gold)] animate-spin" />
-        <p className="text-neutral-400 text-sm">Confirming your payment with Stripe…</p>
+        <p className="text-[#a89e8d] text-sm">Confirming your payment with Stripe…</p>
       </div>
     );
   }
@@ -83,7 +83,7 @@ export default function Checkout() {
               <Clock className="w-8 h-8 text-[var(--sf-gold)]" />
             </div>
             <GoldHeading level={1} className="text-2xl mb-2">Payment received — still confirming</GoldHeading>
-            <p className="text-neutral-400 mb-8">
+            <p className="text-[#a89e8d] mb-8">
               We're still confirming your payment — this can take a few seconds. Check your
               dashboard in a moment; if your plan hasn't updated within a few minutes,
               contact support.
@@ -106,7 +106,7 @@ export default function Checkout() {
               <XCircle className="w-8 h-8 text-red-400" />
             </div>
             <GoldHeading level={1} className="text-2xl mb-2">Payment Cancelled</GoldHeading>
-            <p className="text-neutral-400 mb-8">
+            <p className="text-[#a89e8d] mb-8">
               No worries — your free plan is still active. You can upgrade whenever you're ready.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -139,16 +139,16 @@ export default function Checkout() {
           </div>
 
           <GoldHeading level={1} className="text-3xl mb-3">You're all set!</GoldHeading>
-          <p className="text-neutral-400 mb-2">
+          <p className="text-[#a89e8d] mb-2">
             Welcome to SmartFlow {planName}.
             Your 14-day free trial has started — no charge until the trial ends.
           </p>
-          <p className="text-neutral-500 text-sm mb-8">
+          <p className="text-[#8a8071] text-sm mb-8">
             {user?.email ? `A confirmation will be sent to ${user.email}.` : "Check your email for a confirmation receipt."}
           </p>
 
           <div className="bg-black/30 border border-white/5 rounded-2xl p-6 mb-8 text-left space-y-3">
-            <p className="text-xs font-bold uppercase tracking-widest text-neutral-500 mb-4">What's unlocked</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-[#8a8071] mb-4">What's unlocked</p>
             {plan === "agency" ? (
               <>
                 <Feature text="Everything in Pro" />
@@ -184,7 +184,7 @@ function Feature({ text }: { text: string }) {
   return (
     <div className="flex items-center gap-3">
       <CheckCircle2 className="w-4 h-4 text-[var(--sf-gold)] flex-shrink-0" />
-      <span className="text-sm text-neutral-300">{text}</span>
+      <span className="text-sm text-[#d8d2c4]">{text}</span>
     </div>
   );
 }

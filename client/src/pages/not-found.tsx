@@ -12,7 +12,7 @@ export default function NotFound() {
             <AlertCircle className="h-7 w-7 text-[hsl(var(--destructive))]" />
             <GoldHeading level={1} className="text-3xl">404</GoldHeading>
           </div>
-          <p className="text-sm text-neutral-400 mb-6">
+          <p className="text-sm text-[#a89e8d] mb-6">
             We couldn't find the page you were looking for.
           </p>
           <GhostButton onClick={() => setLocation("/")}>Go home</GhostButton>

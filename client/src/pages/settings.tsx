@@ -203,7 +203,7 @@ export default function SettingsPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[var(--sf-black)] text-white">
+    <div className="min-h-screen bg-[var(--sf-black)] text-[#f3eee6]">
       <SfsContainer className="max-w-4xl mx-auto px-4 py-8">
         <Link href="/dashboard" className="inline-flex items-center gap-2 text-[var(--sf-gold)] hover:text-[var(--sf-gold-2)] transition-colors mb-8">
           <ArrowLeft className="w-4 h-4" />
@@ -216,7 +216,7 @@ export default function SettingsPage() {
           </div>
           <div>
             <GoldHeading level={1} className="text-2xl font-bold">Settings</GoldHeading>
-            <p className="text-neutral-400 text-sm">Manage your account settings and preferences</p>
+            <p className="text-[#a89e8d] text-sm">Manage your account settings and preferences</p>
           </div>
         </div>
 
@@ -235,11 +235,11 @@ export default function SettingsPage() {
                 <User className="w-5 h-5 text-[var(--sf-gold)]" />
                 <div>
                   <GoldHeading level={3} className="text-base font-semibold">Profile Information</GoldHeading>
-                  <p className="text-neutral-400 text-xs mt-0.5">Update your display name, email address, and business name</p>
+                  <p className="text-[#a89e8d] text-xs mt-0.5">Update your display name, email address, and business name</p>
                 </div>
               </div>
               {profileLoading ? (
-                <div className="px-6 py-8 text-center text-neutral-400 text-sm">Loading profile…</div>
+                <div className="px-6 py-8 text-center text-[#a89e8d] text-sm">Loading profile…</div>
               ) : (
                 <Form {...profileForm}>
                   <form onSubmit={profileForm.handleSubmit((v) => profileMutation.mutate(v))}>
@@ -249,7 +249,7 @@ export default function SettingsPage() {
                         name="username"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-sm text-neutral-300 flex items-center gap-2">
+                            <FormLabel className="text-sm text-[#d8d2c4] flex items-center gap-2">
                               <User className="w-3.5 h-3.5 text-[var(--sf-gold)]" />
                               Username
                             </FormLabel>
@@ -257,7 +257,7 @@ export default function SettingsPage() {
                               <Input
                                 {...field}
                                 placeholder="Your username"
-                                className="bg-white/5 border-white/10 text-white placeholder:text-neutral-500 focus:border-[var(--sf-gold)]/50"
+                                className="bg-white/5 border-white/10 text-[#f3eee6] placeholder:text-[#8a8071] focus:border-[var(--sf-gold)]/50"
                               />
                             </FormControl>
                             <FormMessage className="text-red-400 text-xs" />
@@ -269,7 +269,7 @@ export default function SettingsPage() {
                         name="email"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-sm text-neutral-300 flex items-center gap-2">
+                            <FormLabel className="text-sm text-[#d8d2c4] flex items-center gap-2">
                               <User className="w-3.5 h-3.5 text-[var(--sf-gold)]" />
                               Email address
                             </FormLabel>
@@ -278,7 +278,7 @@ export default function SettingsPage() {
                                 {...field}
                                 type="email"
                                 placeholder="you@example.com"
-                                className="bg-white/5 border-white/10 text-white placeholder:text-neutral-500 focus:border-[var(--sf-gold)]/50"
+                                className="bg-white/5 border-white/10 text-[#f3eee6] placeholder:text-[#8a8071] focus:border-[var(--sf-gold)]/50"
                               />
                             </FormControl>
                             <FormMessage className="text-red-400 text-xs" />
@@ -290,7 +290,7 @@ export default function SettingsPage() {
                         name="businessName"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-sm text-neutral-300 flex items-center gap-2">
+                            <FormLabel className="text-sm text-[#d8d2c4] flex items-center gap-2">
                               <Building2 className="w-3.5 h-3.5 text-[var(--sf-gold)]" />
                               Business name
                             </FormLabel>
@@ -298,7 +298,7 @@ export default function SettingsPage() {
                               <Input
                                 {...field}
                                 placeholder="Your business or brand name"
-                                className="bg-white/5 border-white/10 text-white placeholder:text-neutral-500 focus:border-[var(--sf-gold)]/50"
+                                className="bg-white/5 border-white/10 text-[#f3eee6] placeholder:text-[#8a8071] focus:border-[var(--sf-gold)]/50"
                               />
                             </FormControl>
                             <FormMessage className="text-red-400 text-xs" />
@@ -331,39 +331,39 @@ export default function SettingsPage() {
                 <CreditCard className="w-5 h-5 text-[var(--sf-gold)]" />
                 <div>
                   <GoldHeading level={3} className="text-base font-semibold">Plan &amp; Billing</GoldHeading>
-                  <p className="text-neutral-400 text-xs mt-0.5">Your current plan, and how to change or cancel it</p>
+                  <p className="text-[#a89e8d] text-xs mt-0.5">Your current plan, and how to change or cancel it</p>
                 </div>
               </div>
               {profileLoading ? (
-                <div className="px-6 py-8 text-center text-neutral-400 text-sm">Loading your plan…</div>
+                <div className="px-6 py-8 text-center text-[#a89e8d] text-sm">Loading your plan…</div>
               ) : !profile ? (
-                <div className="px-6 py-8 text-center text-neutral-400 text-sm">
+                <div className="px-6 py-8 text-center text-[#a89e8d] text-sm">
                   We couldn&apos;t load your plan details. Refresh the page and try again.
                 </div>
               ) : (
                 <>
                   <div className="px-6 py-6 space-y-4">
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-neutral-300">Current plan</span>
-                      <span className="text-sm font-semibold text-white">
+                      <span className="text-sm text-[#d8d2c4]">Current plan</span>
+                      <span className="text-sm font-semibold text-[#f3eee6]">
                         {profile.isPremium ? "Premium" : "Free plan"}
                       </span>
                     </div>
                     {profile.isPremium ? (
                       cancellationScheduled ? (
-                        <p className="text-sm text-neutral-300">
+                        <p className="text-sm text-[#d8d2c4]">
                           Cancellation scheduled — your Premium access continues until{" "}
                           {cancellationEndsOn ?? "the end of the current paid period"}, then your
                           account moves to the Free plan. You won&apos;t be charged again.
                         </p>
                       ) : (
-                        <p className="text-sm text-neutral-400">
+                        <p className="text-sm text-[#a89e8d]">
                           Your Premium subscription is active and renews automatically through
                           Stripe until you cancel.
                         </p>
                       )
                     ) : (
-                      <p className="text-sm text-neutral-400">
+                      <p className="text-sm text-[#a89e8d]">
                         You&apos;re on the Free plan, so there&apos;s no subscription to cancel.
                         Upgrade to Premium any time from the plans page.
                       </p>
@@ -379,7 +379,7 @@ export default function SettingsPage() {
                     <div className="px-6 py-4 border-t border-[var(--sf-gold)]/10">
                       {!confirmingCancel ? (
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                          <p className="text-xs text-neutral-400 max-w-md">
+                          <p className="text-xs text-[#a89e8d] max-w-md">
                             If you cancel, your Premium access continues until the end of the
                             current paid period, and you won&apos;t be charged again after that.
                           </p>
@@ -392,10 +392,10 @@ export default function SettingsPage() {
                         </div>
                       ) : (
                         <div className="space-y-3">
-                          <p className="text-sm font-medium text-white">
+                          <p className="text-sm font-medium text-[#f3eee6]">
                             Are you sure you want to cancel?
                           </p>
-                          <p className="text-xs text-neutral-400 max-w-md">
+                          <p className="text-xs text-[#a89e8d] max-w-md">
                             Your Premium access will continue until the end of the current paid
                             period. After that, your account moves to the Free plan and you
                             won&apos;t be charged again.
@@ -411,7 +411,7 @@ export default function SettingsPage() {
                               type="button"
                               onClick={() => cancelMutation.mutate()}
                               disabled={cancelMutation.isPending}
-                              className="inline-flex items-center justify-center rounded-lg bg-red-500/90 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-500 disabled:opacity-50"
+                              className="inline-flex items-center justify-center rounded-lg bg-red-500/90 px-4 py-2 text-sm font-medium text-[#f3eee6] transition-colors hover:bg-red-500 disabled:opacity-50"
                             >
                               {cancelMutation.isPending ? "Cancelling…" : "Yes, cancel my subscription"}
                             </button>
@@ -432,7 +432,7 @@ export default function SettingsPage() {
                 <Lock className="w-5 h-5 text-[var(--sf-gold)]" />
                 <div>
                   <GoldHeading level={3} className="text-base font-semibold">Change Password</GoldHeading>
-                  <p className="text-neutral-400 text-xs mt-0.5">Set a new password for your account</p>
+                  <p className="text-[#a89e8d] text-xs mt-0.5">Set a new password for your account</p>
                 </div>
               </div>
               <Form {...passwordForm}>
@@ -443,13 +443,13 @@ export default function SettingsPage() {
                       name="currentPassword"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-sm text-neutral-300">Current password</FormLabel>
+                          <FormLabel className="text-sm text-[#d8d2c4]">Current password</FormLabel>
                           <FormControl>
                             <Input
                               {...field}
                               type="password"
                               placeholder="Enter your current password"
-                              className="bg-white/5 border-white/10 text-white placeholder:text-neutral-500 focus:border-[var(--sf-gold)]/50"
+                              className="bg-white/5 border-white/10 text-[#f3eee6] placeholder:text-[#8a8071] focus:border-[var(--sf-gold)]/50"
                             />
                           </FormControl>
                           <FormMessage className="text-red-400 text-xs" />
@@ -461,13 +461,13 @@ export default function SettingsPage() {
                       name="newPassword"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-sm text-neutral-300">New password</FormLabel>
+                          <FormLabel className="text-sm text-[#d8d2c4]">New password</FormLabel>
                           <FormControl>
                             <Input
                               {...field}
                               type="password"
                               placeholder="At least 8 characters"
-                              className="bg-white/5 border-white/10 text-white placeholder:text-neutral-500 focus:border-[var(--sf-gold)]/50"
+                              className="bg-white/5 border-white/10 text-[#f3eee6] placeholder:text-[#8a8071] focus:border-[var(--sf-gold)]/50"
                             />
                           </FormControl>
                           <FormMessage className="text-red-400 text-xs" />
@@ -479,13 +479,13 @@ export default function SettingsPage() {
                       name="confirmPassword"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-sm text-neutral-300">Confirm new password</FormLabel>
+                          <FormLabel className="text-sm text-[#d8d2c4]">Confirm new password</FormLabel>
                           <FormControl>
                             <Input
                               {...field}
                               type="password"
                               placeholder="Re-enter your new password"
-                              className="bg-white/5 border-white/10 text-white placeholder:text-neutral-500 focus:border-[var(--sf-gold)]/50"
+                              className="bg-white/5 border-white/10 text-[#f3eee6] placeholder:text-[#8a8071] focus:border-[var(--sf-gold)]/50"
                             />
                           </FormControl>
                           <FormMessage className="text-red-400 text-xs" />
@@ -513,7 +513,7 @@ export default function SettingsPage() {
                 <Bell className="w-5 h-5 text-[var(--sf-gold)]" />
                 <div>
                   <GoldHeading level={3} className="text-base font-semibold">Notification Preferences</GoldHeading>
-                  <p className="text-neutral-400 text-xs mt-0.5">Choose which events trigger badge and toast notifications</p>
+                  <p className="text-[#a89e8d] text-xs mt-0.5">Choose which events trigger badge and toast notifications</p>
                 </div>
               </div>
               <div className="divide-y divide-[var(--sf-gold)]/10">
@@ -521,8 +521,8 @@ export default function SettingsPage() {
                   <div className="flex items-start gap-3">
                     <Zap className="w-4 h-4 text-[var(--sf-gold)] mt-0.5 flex-shrink-0" />
                     <div>
-                      <p className="text-sm font-medium text-white">Badge pulse animation</p>
-                      <p className="text-xs text-neutral-400 mt-0.5">
+                      <p className="text-sm font-medium text-[#f3eee6]">Badge pulse animation</p>
+                      <p className="text-xs text-[#a89e8d] mt-0.5">
                         Animate the scheduler badge when the scheduled post count changes
                       </p>
                     </div>
@@ -536,8 +536,8 @@ export default function SettingsPage() {
                   <div className="flex items-start gap-3">
                     <Bell className="w-4 h-4 text-[var(--sf-gold)] mt-0.5 flex-shrink-0" />
                     <div>
-                      <p className="text-sm font-medium text-white">Toast notifications</p>
-                      <p className="text-xs text-neutral-400 mt-0.5">
+                      <p className="text-sm font-medium text-[#f3eee6]">Toast notifications</p>
+                      <p className="text-xs text-[#a89e8d] mt-0.5">
                         Show a pop-up toast when posts are published or newly scheduled
                       </p>
                     </div>

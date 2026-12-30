@@ -109,7 +109,7 @@ export default function DraftsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--sf-black)] text-white">
+    <div className="min-h-screen bg-[var(--sf-black)] text-[#f3eee6]">
       <SfsContainer className="max-w-5xl mx-auto px-4 py-8">
         <div className="flex items-center gap-4 mb-8">
           <div className="w-12 h-12 bg-gradient-to-br from-[var(--sf-gold)] to-[var(--sf-gold-2)] rounded-xl flex items-center justify-center shadow-[var(--sf-glow-gold-sm)]">
@@ -117,7 +117,7 @@ export default function DraftsPage() {
           </div>
           <div>
             <GoldHeading level={1} className="text-2xl font-bold">Drafts</GoldHeading>
-            <p className="text-neutral-400 text-sm">Your saved post drafts — edit inline or load into the editor to continue</p>
+            <p className="text-[#a89e8d] text-sm">Your saved post drafts — edit inline or load into the editor to continue</p>
           </div>
         </div>
 
@@ -128,8 +128,8 @@ export default function DraftsPage() {
         ) : drafts.length === 0 ? (
           <GlassCard className="flex flex-col items-center justify-center py-24 text-center">
             <FileText className="w-16 h-16 text-[var(--sf-gold)]/20 mb-4" />
-            <p className="text-white font-semibold text-lg mb-1">No drafts yet</p>
-            <p className="text-neutral-400 text-sm max-w-xs">
+            <p className="text-[#f3eee6] font-semibold text-lg mb-1">No drafts yet</p>
+            <p className="text-[#a89e8d] text-sm max-w-xs">
               Generate a post on the Create Post page and hit "Save Draft" to store it here.
             </p>
           </GlassCard>
@@ -141,13 +141,13 @@ export default function DraftsPage() {
                 className="p-5 flex flex-col gap-3 hover:!border-[var(--sf-gold)]/40 transition-colors"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <p className="text-white font-semibold text-sm leading-snug line-clamp-2 flex-1">
+                  <p className="text-[#f3eee6] font-semibold text-sm leading-snug line-clamp-2 flex-1">
                     {draft.topic}
                   </p>
                   <div className="flex items-center gap-1 flex-shrink-0 mt-0.5">
                     <button
                       onClick={() => openEdit(draft)}
-                      className="text-neutral-400 hover:text-[var(--sf-gold)] transition-colors"
+                      className="text-[#a89e8d] hover:text-[var(--sf-gold)] transition-colors"
                       title="Edit draft"
                     >
                       <Pencil className="w-4 h-4" />
@@ -155,7 +155,7 @@ export default function DraftsPage() {
                     <button
                       onClick={() => deleteDraftMutation.mutate(draft.id)}
                       disabled={deleteDraftMutation.isPending}
-                      className="text-neutral-400 hover:text-red-400 transition-colors"
+                      className="text-[#a89e8d] hover:text-red-400 transition-colors"
                       title="Delete draft"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -167,17 +167,17 @@ export default function DraftsPage() {
                   <span className="text-[10px] font-medium bg-[var(--sf-gold)]/10 text-[var(--sf-gold)] border border-[var(--sf-gold)]/20 rounded px-2 py-0.5">
                     {PLATFORM_LABELS[draft.platform] ?? draft.platform}
                   </span>
-                  <span className="text-[10px] font-medium bg-white/5 text-neutral-400 border border-white/10 rounded px-2 py-0.5">
+                  <span className="text-[10px] font-medium bg-white/5 text-[#a89e8d] border border-white/10 rounded px-2 py-0.5">
                     {TONE_LABELS[draft.tone] ?? draft.tone}
                   </span>
                 </div>
 
-                <p className="text-neutral-400/80 text-xs leading-relaxed line-clamp-4 flex-1">
+                <p className="text-[#a89e8d]/80 text-xs leading-relaxed line-clamp-4 flex-1">
                   {draft.content}
                 </p>
 
                 <div className="flex items-center justify-between pt-1 border-t border-[var(--sf-gold)]/10">
-                  <span className="text-[10px] text-neutral-500">
+                  <span className="text-[10px] text-[#8a8071]">
                     {new Date(draft.createdAt!).toLocaleDateString(undefined, {
                       month: "short",
                       day: "numeric",
@@ -199,47 +199,47 @@ export default function DraftsPage() {
       </SfsContainer>
 
       <Dialog open={!!editingDraft} onOpenChange={(open) => { if (!open) setEditingDraft(null); }}>
-        <DialogContent className="glass-card border-[var(--sf-gold)]/20 text-white max-w-lg">
+        <DialogContent className="glass-card border-[var(--sf-gold)]/20 text-[#f3eee6] max-w-lg">
           <DialogHeader>
-            <DialogTitle className="text-white text-lg font-semibold">Edit Draft</DialogTitle>
+            <DialogTitle className="text-[#f3eee6] text-lg font-semibold">Edit Draft</DialogTitle>
           </DialogHeader>
 
           <div className="flex flex-col gap-4 py-2">
             <div className="flex flex-col gap-1.5">
-              <Label className="text-neutral-400 text-sm">Topic</Label>
+              <Label className="text-[#a89e8d] text-sm">Topic</Label>
               <Input
                 value={editForm.topic}
                 onChange={(e) => setEditForm((f) => ({ ...f, topic: e.target.value }))}
                 placeholder="Post topic or title"
                 disabled={updateDraftMutation.isPending}
-                className="bg-white/5 border-white/10 text-white placeholder:text-neutral-500 focus-visible:ring-[var(--sf-gold)]/50"
+                className="bg-white/5 border-white/10 text-[#f3eee6] placeholder:text-[#8a8071] focus-visible:ring-[var(--sf-gold)]/50"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div className="flex flex-col gap-1.5">
-                <Label className="text-neutral-400 text-sm">Platform</Label>
+                <Label className="text-[#a89e8d] text-sm">Platform</Label>
                 <Select value={editForm.platform} onValueChange={(v) => setEditForm((f) => ({ ...f, platform: v }))} disabled={updateDraftMutation.isPending}>
-                  <SelectTrigger className="bg-white/5 border-white/10 text-white focus:ring-[var(--sf-gold)]/50">
+                  <SelectTrigger className="bg-white/5 border-white/10 text-[#f3eee6] focus:ring-[var(--sf-gold)]/50">
                     <SelectValue placeholder="Platform" />
                   </SelectTrigger>
-                  <SelectContent className="bg-[var(--sf-surface)] border-white/10 text-white">
+                  <SelectContent className="bg-[var(--sf-surface)] border-white/10 text-[#f3eee6]">
                     {Object.entries(PLATFORM_LABELS).map(([value, label]) => (
-                      <SelectItem key={value} value={value} className="focus:bg-[var(--sf-gold)]/10 focus:text-white">{label}</SelectItem>
+                      <SelectItem key={value} value={value} className="focus:bg-[var(--sf-gold)]/10 focus:text-[#f3eee6]">{label}</SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <Label className="text-neutral-400 text-sm">Tone</Label>
+                <Label className="text-[#a89e8d] text-sm">Tone</Label>
                 <Select value={editForm.tone} onValueChange={(v) => setEditForm((f) => ({ ...f, tone: v }))} disabled={updateDraftMutation.isPending}>
-                  <SelectTrigger className="bg-white/5 border-white/10 text-white focus:ring-[var(--sf-gold)]/50">
+                  <SelectTrigger className="bg-white/5 border-white/10 text-[#f3eee6] focus:ring-[var(--sf-gold)]/50">
                     <SelectValue placeholder="Tone" />
                   </SelectTrigger>
-                  <SelectContent className="bg-[var(--sf-surface)] border-white/10 text-white">
+                  <SelectContent className="bg-[var(--sf-surface)] border-white/10 text-[#f3eee6]">
                     {Object.entries(TONE_LABELS).map(([value, label]) => (
-                      <SelectItem key={value} value={value} className="focus:bg-[var(--sf-gold)]/10 focus:text-white">{label}</SelectItem>
+                      <SelectItem key={value} value={value} className="focus:bg-[var(--sf-gold)]/10 focus:text-[#f3eee6]">{label}</SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
@@ -247,14 +247,14 @@ export default function DraftsPage() {
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <Label className="text-neutral-400 text-sm">Content</Label>
+              <Label className="text-[#a89e8d] text-sm">Content</Label>
               <Textarea
                 value={editForm.content}
                 onChange={(e) => setEditForm((f) => ({ ...f, content: e.target.value }))}
                 placeholder="Post content..."
                 rows={6}
                 disabled={updateDraftMutation.isPending}
-                className="bg-white/5 border-white/10 text-white placeholder:text-neutral-500 focus-visible:ring-[var(--sf-gold)]/50 resize-none"
+                className="bg-white/5 border-white/10 text-[#f3eee6] placeholder:text-[#8a8071] focus-visible:ring-[var(--sf-gold)]/50 resize-none"
               />
             </div>
           </div>

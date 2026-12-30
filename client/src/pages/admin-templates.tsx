@@ -97,9 +97,9 @@ function TemplateForm({
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-white">Name</FormLabel>
+              <FormLabel className="text-[#f3eee6]">Name</FormLabel>
               <FormControl>
-                <Input {...field} className="bg-[var(--sf-black)] border-white/10 text-white" placeholder="Instagram Growth Bot" />
+                <Input {...field} className="bg-[var(--sf-black)] border-white/10 text-[#f3eee6]" placeholder="Instagram Growth Bot" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -111,12 +111,12 @@ function TemplateForm({
           name="description"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-white">Description</FormLabel>
+              <FormLabel className="text-[#f3eee6]">Description</FormLabel>
               <FormControl>
                 <Textarea
                   {...field}
                   value={field.value ?? ""}
-                  className="bg-[var(--sf-black)] border-white/10 text-white resize-none"
+                  className="bg-[var(--sf-black)] border-white/10 text-[#f3eee6] resize-none"
                   placeholder="Describe what this template does..."
                   rows={3}
                 />
@@ -132,16 +132,16 @@ function TemplateForm({
             name="platform"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-white">Platform</FormLabel>
+                <FormLabel className="text-[#f3eee6]">Platform</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
-                    <SelectTrigger className="bg-[var(--sf-black)] border-white/10 text-white">
+                    <SelectTrigger className="bg-[var(--sf-black)] border-white/10 text-[#f3eee6]">
                       <SelectValue placeholder="Select platform" />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent className="bg-[var(--sf-black)] border-white/10">
                     {PLATFORMS.map((p) => (
-                      <SelectItem key={p} value={p} className="text-white capitalize">
+                      <SelectItem key={p} value={p} className="text-[#f3eee6] capitalize">
                         {p.charAt(0).toUpperCase() + p.slice(1)}
                       </SelectItem>
                     ))}
@@ -157,16 +157,16 @@ function TemplateForm({
             name="category"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-white">Category</FormLabel>
+                <FormLabel className="text-[#f3eee6]">Category</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
-                    <SelectTrigger className="bg-[var(--sf-black)] border-white/10 text-white">
+                    <SelectTrigger className="bg-[var(--sf-black)] border-white/10 text-[#f3eee6]">
                       <SelectValue placeholder="Select category" />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent className="bg-[var(--sf-black)] border-white/10">
                     {CATEGORIES.map((c) => (
-                      <SelectItem key={c} value={c} className="text-white capitalize">
+                      <SelectItem key={c} value={c} className="text-[#f3eee6] capitalize">
                         {c.charAt(0).toUpperCase() + c.slice(1)}
                       </SelectItem>
                     ))}
@@ -184,7 +184,7 @@ function TemplateForm({
             name="isPremium"
             render={({ field }) => (
               <FormItem className="flex flex-row items-center justify-between rounded-lg border border-white/10 p-3">
-                <FormLabel className="text-white cursor-pointer">Premium template</FormLabel>
+                <FormLabel className="text-[#f3eee6] cursor-pointer">Premium template</FormLabel>
                 <FormControl>
                   <Switch checked={field.value} onCheckedChange={field.onChange} />
                 </FormControl>
@@ -197,12 +197,12 @@ function TemplateForm({
             name="price"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-white">Price (USD, optional)</FormLabel>
+                <FormLabel className="text-[#f3eee6]">Price (USD, optional)</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
                     value={field.value ?? ""}
-                    className="bg-[var(--sf-black)] border-white/10 text-white"
+                    className="bg-[var(--sf-black)] border-white/10 text-[#f3eee6]"
                     placeholder="29.00"
                     type="number"
                     step="0.01"
@@ -220,12 +220,12 @@ function TemplateForm({
           name="imageUrl"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-white">Image URL (optional)</FormLabel>
+              <FormLabel className="text-[#f3eee6]">Image URL (optional)</FormLabel>
               <FormControl>
                 <Input
                   {...field}
                   value={field.value ?? ""}
-                  className="bg-[var(--sf-black)] border-white/10 text-white"
+                  className="bg-[var(--sf-black)] border-white/10 text-[#f3eee6]"
                   placeholder="https://images.unsplash.com/..."
                 />
               </FormControl>
@@ -239,12 +239,12 @@ function TemplateForm({
           name="config"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-white">Config JSON (optional)</FormLabel>
+              <FormLabel className="text-[#f3eee6]">Config JSON (optional)</FormLabel>
               <FormControl>
                 <Textarea
                   {...field}
                   value={field.value ?? ""}
-                  className="bg-[var(--sf-black)] border-white/10 text-white font-mono text-sm resize-none"
+                  className="bg-[var(--sf-black)] border-white/10 text-[#f3eee6] font-mono text-sm resize-none"
                   placeholder='{"engageFrequency": "high", "targetHashtags": ["growth"]}'
                   rows={3}
                 />
@@ -291,7 +291,7 @@ function AdminClaimSection({ onSuccess }: { onSuccess: (token: string) => void }
     <GlassCard className="p-8 text-center max-w-md mx-auto">
       <ShieldAlert className="w-16 h-16 text-[var(--sf-gold)]/40 mx-auto mb-4" />
       <GoldHeading level={2} className="text-xl font-semibold mb-2">Admin Access Required</GoldHeading>
-      <p className="text-neutral-400 mb-6 text-sm">
+      <p className="text-[#a89e8d] mb-6 text-sm">
         Enter the admin secret to claim admin privileges for your account.
         The secret must be configured in your Replit Secrets panel as{" "}
         <code className="text-[var(--sf-gold)] bg-black/30 px-1 rounded">ADMIN_SECRET</code> — never share or commit it.
@@ -302,7 +302,7 @@ function AdminClaimSection({ onSuccess }: { onSuccess: (token: string) => void }
           placeholder="Enter admin secret..."
           value={secret}
           onChange={(e) => setSecret(e.target.value)}
-          className="bg-[var(--sf-black)] border-white/10 text-white flex-1"
+          className="bg-[var(--sf-black)] border-white/10 text-[#f3eee6] flex-1"
           onKeyDown={(e) => e.key === "Enter" && claimMutation.mutate()}
         />
         <GoldButton
@@ -393,7 +393,7 @@ export default function AdminTemplates() {
 
   if (!user.isAdmin) {
     return (
-      <div className="min-h-screen bg-[var(--sf-black)] text-white">
+      <div className="min-h-screen bg-[var(--sf-black)] text-[#f3eee6]">
         <SfsContainer className="max-w-4xl mx-auto px-4 py-8">
           <Link href="/dashboard" className="inline-flex items-center gap-2 text-[var(--sf-gold)] hover:text-[var(--sf-gold-2)] transition-colors mb-8">
             <ArrowLeft className="w-4 h-4" />
@@ -405,7 +405,7 @@ export default function AdminTemplates() {
             </div>
             <div>
               <GoldHeading level={1} className="text-2xl font-bold">Admin — Template Manager</GoldHeading>
-              <p className="text-neutral-400 text-sm">Manage marketplace bot templates</p>
+              <p className="text-[#a89e8d] text-sm">Manage marketplace bot templates</p>
             </div>
           </div>
           <AdminClaimSection onSuccess={(newToken: string) => {
@@ -417,7 +417,7 @@ export default function AdminTemplates() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--sf-black)] text-white">
+    <div className="min-h-screen bg-[var(--sf-black)] text-[#f3eee6]">
       <SfsContainer className="max-w-6xl mx-auto px-4 py-8">
         <Link href="/dashboard" className="inline-flex items-center gap-2 text-[var(--sf-gold)] hover:text-[var(--sf-gold-2)] transition-colors mb-8">
           <ArrowLeft className="w-4 h-4" />
@@ -431,7 +431,7 @@ export default function AdminTemplates() {
             </div>
             <div>
               <GoldHeading level={1} className="text-2xl font-bold">Admin — Template Manager</GoldHeading>
-              <p className="text-neutral-400 text-sm">{templates.length} template{templates.length !== 1 ? "s" : ""} in marketplace</p>
+              <p className="text-[#a89e8d] text-sm">{templates.length} template{templates.length !== 1 ? "s" : ""} in marketplace</p>
             </div>
           </div>
           <GoldButton
@@ -449,7 +449,7 @@ export default function AdminTemplates() {
           </div>
         ) : templates.length === 0 ? (
           <GlassCard className="p-12 text-center">
-            <p className="text-neutral-400 mb-4">No templates yet. Add the first one!</p>
+            <p className="text-[#a89e8d] mb-4">No templates yet. Add the first one!</p>
             <GoldButton onClick={() => setCreateOpen(true)} className="inline-flex items-center justify-center gap-2">
               <Plus className="w-4 h-4" /> Add Template
             </GoldButton>
@@ -459,12 +459,12 @@ export default function AdminTemplates() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-white/5 border-b border-white/10">
-                  <th className="text-left px-4 py-3 text-[#A0A0A0] font-medium">Name</th>
-                  <th className="text-left px-4 py-3 text-[#A0A0A0] font-medium">Platform</th>
-                  <th className="text-left px-4 py-3 text-[#A0A0A0] font-medium">Category</th>
-                  <th className="text-left px-4 py-3 text-[#A0A0A0] font-medium">Tier</th>
-                  <th className="text-left px-4 py-3 text-[#A0A0A0] font-medium">Price</th>
-                  <th className="text-right px-4 py-3 text-[#A0A0A0] font-medium">Actions</th>
+                  <th className="text-left px-4 py-3 text-[#a89e8d] font-medium">Name</th>
+                  <th className="text-left px-4 py-3 text-[#a89e8d] font-medium">Platform</th>
+                  <th className="text-left px-4 py-3 text-[#a89e8d] font-medium">Category</th>
+                  <th className="text-left px-4 py-3 text-[#a89e8d] font-medium">Tier</th>
+                  <th className="text-left px-4 py-3 text-[#a89e8d] font-medium">Price</th>
+                  <th className="text-right px-4 py-3 text-[#a89e8d] font-medium">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">
@@ -472,26 +472,26 @@ export default function AdminTemplates() {
                   <tr key={template.id} className="hover:bg-white/3 transition-colors">
                     <td className="px-4 py-3">
                       <div>
-                        <p className="text-white font-medium">{template.name}</p>
+                        <p className="text-[#f3eee6] font-medium">{template.name}</p>
                         {template.description && (
-                          <p className="text-[#A0A0A0] text-xs mt-0.5 line-clamp-1">{template.description}</p>
+                          <p className="text-[#a89e8d] text-xs mt-0.5 line-clamp-1">{template.description}</p>
                         )}
                       </div>
                     </td>
                     <td className="px-4 py-3">
-                      <span className="text-white capitalize">{template.platform}</span>
+                      <span className="text-[#f3eee6] capitalize">{template.platform}</span>
                     </td>
                     <td className="px-4 py-3">
-                      <span className="text-white capitalize">{template.category}</span>
+                      <span className="text-[#f3eee6] capitalize">{template.category}</span>
                     </td>
                     <td className="px-4 py-3">
                       {template.isPremium ? (
                         <Badge className="bg-[var(--sf-gold)]/20 text-[var(--sf-gold)] border-[var(--sf-gold)]/30 text-xs">Premium</Badge>
                       ) : (
-                        <Badge className="bg-white/10 text-[#A0A0A0] border-white/10 text-xs">Free</Badge>
+                        <Badge className="bg-white/10 text-[#a89e8d] border-white/10 text-xs">Free</Badge>
                       )}
                     </td>
-                    <td className="px-4 py-3 text-white">
+                    <td className="px-4 py-3 text-[#f3eee6]">
                       {template.price ? `$${template.price}` : "—"}
                     </td>
                     <td className="px-4 py-3">
@@ -500,7 +500,7 @@ export default function AdminTemplates() {
                           size="sm"
                           variant="ghost"
                           onClick={() => setEditTemplate(template)}
-                          className="text-[#A0A0A0] hover:text-white hover:bg-white/10 h-8 w-8 p-0"
+                          className="text-[#a89e8d] hover:text-[#f3eee6] hover:bg-white/10 h-8 w-8 p-0"
                         >
                           <Pencil className="w-3.5 h-3.5" />
                         </Button>
@@ -524,9 +524,9 @@ export default function AdminTemplates() {
 
       {/* Create dialog */}
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
-        <DialogContent className="bg-[var(--sf-black)] border-white/10 text-white max-w-lg">
+        <DialogContent className="bg-[var(--sf-black)] border-white/10 text-[#f3eee6] max-w-lg">
           <DialogHeader>
-            <DialogTitle className="text-white">Add New Template</DialogTitle>
+            <DialogTitle className="text-[#f3eee6]">Add New Template</DialogTitle>
           </DialogHeader>
           <TemplateForm
             onSubmit={(data) => createMutation.mutate(data)}
@@ -537,9 +537,9 @@ export default function AdminTemplates() {
 
       {/* Edit dialog */}
       <Dialog open={!!editTemplate} onOpenChange={(open) => !open && setEditTemplate(null)}>
-        <DialogContent className="bg-[var(--sf-black)] border-white/10 text-white max-w-lg">
+        <DialogContent className="bg-[var(--sf-black)] border-white/10 text-[#f3eee6] max-w-lg">
           <DialogHeader>
-            <DialogTitle className="text-white">Edit Template</DialogTitle>
+            <DialogTitle className="text-[#f3eee6]">Edit Template</DialogTitle>
           </DialogHeader>
           {editTemplate && (
             <TemplateForm
@@ -564,17 +564,17 @@ export default function AdminTemplates() {
       <AlertDialog open={!!deleteTemplate} onOpenChange={(open) => !open && setDeleteTemplate(null)}>
         <AlertDialogContent className="bg-[var(--sf-black)] border-white/10">
           <AlertDialogHeader>
-            <AlertDialogTitle className="text-white">Delete Template</AlertDialogTitle>
-            <AlertDialogDescription className="text-[#A0A0A0]">
-              Are you sure you want to delete <strong className="text-white">{deleteTemplate?.name}</strong>? This action cannot be undone.
+            <AlertDialogTitle className="text-[#f3eee6]">Delete Template</AlertDialogTitle>
+            <AlertDialogDescription className="text-[#a89e8d]">
+              Are you sure you want to delete <strong className="text-[#f3eee6]">{deleteTemplate?.name}</strong>? This action cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel className="bg-white/10 border-white/10 text-white hover:bg-white/20">Cancel</AlertDialogCancel>
+            <AlertDialogCancel className="bg-white/10 border-white/10 text-[#f3eee6] hover:bg-white/20">Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => deleteTemplate && deleteMutation.mutate(deleteTemplate.id)}
               disabled={deleteMutation.isPending}
-              className="bg-red-600 hover:bg-red-700 text-white"
+              className="bg-red-600 hover:bg-red-700 text-[#f3eee6]"
             >
               {deleteMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
               Delete
